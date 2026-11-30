@@ -1,0 +1,9 @@
+name: PayloadProof
+description: Fail a workflow when a local API contract regresses
+inputs:
+  baseline: { required: true, description: Baseline JSON Schema path }
+  candidate: { required: true, description: Candidate JSON Schema path }
+  direction: { required: false, default: response, description: request or response }
+runs:
+  using: node20
+  main: dist/index.js
