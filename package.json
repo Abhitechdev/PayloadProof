@@ -8,5 +8,8 @@
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "dev": "pnpm --filter @payloadproof/web dev"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
   }
 }

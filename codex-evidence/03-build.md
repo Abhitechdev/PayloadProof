@@ -16,7 +16,8 @@ Create a shared offline JSON Schema regression engine and three delivery adapter
 - `vitest run` in core — 4 tests passed.
 - CLI synthetic enum expansion comparison — returned `fail`, `PP-ENUM`, proof `"refunded"`.
 - Vite production build — passed; output emitted under `apps/web/dist`.
+- Playwright: 2/2 passed against a loopback-only Vite preview. This included a screenshot-backed regression workflow and cached-shell reload after the context was set offline.
 
 ## Limitations
 
-Browser automation, offline service-worker verification, full OpenAPI normalization, and benchmark suite are not yet implemented. Publishing and deployment have not been attempted.
+OpenAPI support is intentionally restricted to tested inline OpenAPI 3.0/3.1 JSON media schemas. Full OpenAPI normalization and the benchmark suite are not yet implemented. Publishing and deployment have not been attempted.
