@@ -21,6 +21,10 @@ These are synthetic examples for testing, not claims about a specific production
 
 Competition pages, competitor documentation, package-name and public repository availability were not accessed in this initial local pass. No current competition requirements are asserted here. External research will be performed and cited before release preparation.
 
+## Follow-up research
+
+On 2026-12-01, the official GeeksforGeeks page was accessible and describes an invite-only build program for working technology professionals, a live build, and submission-linked certification. The linked Google form was not accessible through the available browser tool, so no form-specific requirement is claimed.
+
 ## Scope decision
 
 Prioritize a bounded, verifiable JSON Schema subset over broad unsupported API-format claims. OpenAPI support is deferred until its supported extraction path is tested.
