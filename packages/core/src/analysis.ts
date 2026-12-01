@@ -54,8 +54,9 @@ export function validatePayload(schema: Schema, value: unknown): Report {
 						id: "PP-INVALID-PAYLOAD",
 						severity: "BREAKING",
 						path: "$",
-						message: "Payload violates the supplied contract.",
-						proof: value,
+						message:
+							"Payload violates the supplied contract. " +
+							check.errors?.[0]?.message,
 					},
 				],
 			};

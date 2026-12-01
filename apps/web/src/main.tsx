@@ -130,6 +130,7 @@ function App() {
 					>
 						<option value="compare">Schema comparison</option>
 						<option value="validate">Validate payload</option>
+						<option value="samples">Compare payload samples</option>
 					</select>
 				</label>
 				{mode === "compare" && (
@@ -152,13 +153,23 @@ function App() {
 						? "Analyzing…"
 						: mode === "compare"
 							? "Analyze contracts"
-							: "Validate payload"}
+							: mode === "samples"
+								? "Compare samples"
+								: "Validate payload"}
 				</button>
 			</div>
 			<div className="editors">
-				{editor("Trusted baseline", baseline, setBaseline)}
 				{editor(
-					mode === "compare" ? "Candidate contract" : "Payload",
+					mode === "samples" ? "Baseline sample" : "Trusted baseline",
+					baseline,
+					setBaseline,
+				)}
+				{editor(
+					mode === "compare"
+						? "Candidate contract"
+						: mode === "samples"
+							? "Candidate sample"
+							: "Payload",
 					candidate,
 					setCandidate,
 				)}

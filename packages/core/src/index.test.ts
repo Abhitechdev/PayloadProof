@@ -1,6 +1,30 @@
 import { describe, expect, it } from "vitest";
-import { compare, generateTypeScript, parseJson } from "./index.js";
+import {
+	compare,
+	generateTypeScript,
+	inferSamples,
+	parseJson,
+	validatePayload,
+} from "./index.js";
 describe("directional compatibility", () => {
+	it("inference covers every observed nested array item and keeps object fields optional", () => {
+		const samples = [{ tags: [1, "a"] }, { tags: [null, 0.5] }, {}];
+		const inferred = inferSamples(samples);
+		expect(inferred).toEqual({
+			type: "object",
+			properties: {
+				tags: { type: "array", items: { type: ["null", "number", "string"] } },
+			},
+			additionalProperties: true,
+		});
+		for (const value of samples)
+			expect(validatePayload(inferred, value).status).toBe("pass");
+	});
+	it("reports a rejected payload without a two-contract witness", () => {
+		const report = validatePayload({ type: "integer" }, "amount");
+		expect(report.status).toBe("fail");
+		expect(report.findings[0]).not.toHaveProperty("proof");
+	});
 	it("proves a response enum expansion breaks old consumers", () => {
 		const r = compare(
 			{ type: "string", enum: ["paid"] },

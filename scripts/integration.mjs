@@ -43,7 +43,36 @@ try {
 		assert.equal(action.status, code, action.stderr);
 	}
 	for (const flag of ["--help", "--version"]) assert.equal(cli(flag).status, 0);
+	const hook = (type) =>
+		JSON.stringify({
+			openapi: "3.1.0",
+			webhooks: {
+				event: {
+					post: {
+						requestBody: {
+							content: { "application/json": { schema: { type } } },
+						},
+					},
+				},
+			},
+		});
+	writeFileSync(file, hook("integer"));
+	writeFileSync(generated, hook("number"));
+	const delivery = cli(
+		"openapi",
+		file,
+		generated,
+		"--role",
+		"webhook",
+		"--webhook",
+		"event",
+		"--json",
+	);
+	assert.equal(delivery.status, 1, delivery.stderr);
+	assert.equal(JSON.parse(delivery.stdout).direction, "response");
+	unlinkSync(generated);
 	writeFileSync(file, '"paid"');
+	assert.equal(cli("samples", file, file, "--json").status, 3);
 	assert.equal(cli("validate", "fixtures/baseline.json", file).status, 0);
 	assert.equal(JSON.parse(cli("infer", file).stdout).type, "string");
 	assert.equal(

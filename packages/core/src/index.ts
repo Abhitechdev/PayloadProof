@@ -19,25 +19,69 @@ export type Schema = Record<string, unknown>;
 
 export { parseJson } from "./parse.js";
 export function inferSchema(value: unknown): Schema {
-	if (value === null) return { type: "null" };
-	if (Array.isArray(value))
-		return { type: "array", items: value.length ? inferSchema(value[0]) : {} };
-	if (typeof value === "object") {
-		const o = value as Record<string, unknown>;
-		return {
-			type: "object",
-			properties: Object.fromEntries(
-				Object.entries(o).map(([k, v]) => [k, inferSchema(v)]),
-			),
-			additionalProperties: true,
-		};
+	return inferSamples([value]);
+}
+
+export function inferSamples(samples: readonly unknown[]): Schema {
+	if (!samples.length) return {};
+	const types = new Set<string>();
+	const items: unknown[] = [];
+	const fields = new Map<string, unknown[]>();
+	for (const value of samples) {
+		if (Array.isArray(value)) {
+			types.add("array");
+			for (const element of value) items.push(element);
+		} else if (value !== null && typeof value === "object") {
+			types.add("object");
+			for (const [name, field] of Object.entries(value)) {
+				if (!fields.has(name)) fields.set(name, []);
+				fields.get(name)!.push(field);
+			}
+		} else {
+			types.add(
+				value === null
+					? "null"
+					: Number.isInteger(value)
+						? "integer"
+						: typeof value,
+			);
+		}
 	}
-	return {
-		type:
-			typeof value === "number" && Number.isInteger(value)
-				? "integer"
-				: typeof value,
-	};
+	if (types.has("number")) types.delete("integer");
+	const list = [...types].sort();
+	const schema: Schema = { type: list.length === 1 ? list[0] : list };
+	if (types.has("array")) schema.items = inferSamples(items);
+	if (types.has("object")) {
+		schema.properties = Object.fromEntries(
+			[...fields.keys()]
+				.sort()
+				.map((name) => [name, inferSamples(fields.get(name)!)]),
+		);
+		schema.additionalProperties = true;
+	}
+	return schema;
 }
 
 export { generateTypeScript, generateZod } from "./generate.js";
+
+export function compareObservedShapes(
+	baseline: Schema,
+	candidate: Schema,
+	direction: Direction,
+): Report {
+	const same = JSON.stringify(baseline) === JSON.stringify(candidate);
+	return {
+		direction,
+		status: "incomplete",
+		findings: [
+			{
+				id: "PP-SAMPLES",
+				path: "$",
+				severity: "WARNING",
+				message: same
+					? "Observed shapes match. Supply contracts to verify compatibility."
+					: "Observed shapes differ. Inspect the inferred schemas and supply contracts to verify compatibility.",
+			},
+		],
+	};
+}

@@ -18,7 +18,11 @@ const result = await build({
 	metafile: true,
 	outfile: dir + "/command.cjs",
 });
-copyFileSync("scripts/launch.cjs", dir + "/cli.cjs");
+const launcher = readFileSync("scripts/launch.cjs", "utf8").replace(
+	/\r\n/g,
+	"\n",
+);
+writeFileSync(dir + "/cli.cjs", launcher);
 await build({
 	entryPoints: ["packages/github-action/src/index.ts"],
 	bundle: true,
@@ -27,7 +31,7 @@ await build({
 	target: "node22",
 	outfile: "packages/github-action/dist/command.cjs",
 });
-copyFileSync("scripts/launch.cjs", "packages/github-action/dist/launch.cjs");
+writeFileSync("packages/github-action/dist/launch.cjs", launcher);
 copyFileSync("LICENSE", dir + "/LICENSE");
 const notices = new Map();
 for (const input of Object.keys(result.metafile.inputs).filter((p) =>

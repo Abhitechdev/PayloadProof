@@ -3,11 +3,13 @@ import { Command, Option } from "commander";
 import { readFileSync, writeFileSync, statSync } from "node:fs";
 import {
 	compare,
+	compareObservedShapes,
+	inferSchema,
 	validatePayload,
 	extractOpenApiSchema,
 	generateTypeScript,
 	generateZod,
-	inferSchema,
+	inferSamples,
 	parseJson,
 	type Schema,
 	type Report,
@@ -44,12 +46,26 @@ cli
 	.option("--json")
 	.action((a, b, o) => show(compare(json(a), json(b), o.direction), o.json));
 cli
+	.command("samples <baseline> <candidate>")
+	.option("--json")
+	.action((a, b, o) =>
+		show(
+			compareObservedShapes(
+				inferSchema(json(a)),
+				inferSchema(json(b)),
+				"response",
+			),
+			o.json,
+		),
+	);
+cli
 	.command("validate <schema> <payload>")
 	.option("--json")
 	.action((a, b, o) => show(validatePayload(json(a), json(b)), o.json));
-cli
-	.command("infer <payload>")
-	.action((p) => console.log(JSON.stringify(inferSchema(json(p)), null, 2)));
+cli.command("infer <payloads...>").action((paths: string[]) => {
+	if (paths.length > 16) throw Error("Inference supports up to 16 files");
+	console.log(JSON.stringify(inferSamples(paths.map(json)), null, 2));
+});
 cli
 	.command("generate <kind> <schema>")
 	.option("-n, --name <name>", "Type name", "Payload")
@@ -66,21 +82,26 @@ cli
 	});
 cli
 	.command("openapi <baseline> <candidate>")
-	.requiredOption("--path <path>")
+	.option("--path <path>")
+	.option("--webhook <name>", "OpenAPI 3.1 webhook name")
 	.option("--method <method>", "Method", "get")
 	.addOption(
 		new Option("--role <role>")
-			.choices(["request", "response"])
+			.choices(["request", "response", "webhook"])
 			.default("response"),
 	)
 	.option("--status <status>", "Status", "200")
 	.option("--json")
 	.action((a, b, o) => {
+		if (o.role === "webhook" ? !o.webhook || o.path : !o.path || o.webhook)
+			throw Error(
+				"Select a webhook name or operation path for the chosen role",
+			);
 		show(
 			compare(
 				extractOpenApiSchema(read(a), { ...o, role: o.role }),
 				extractOpenApiSchema(read(b), { ...o, role: o.role }),
-				o.role,
+				o.role === "webhook" ? "response" : o.role,
 			),
 			o.json,
 		);
