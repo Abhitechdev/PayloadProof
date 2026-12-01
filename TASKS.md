@@ -9,4 +9,5 @@
 | P0-06 | Build | Restricted OpenAPI extraction | P0 | VERIFIED |
 | P0-07 | Test | Browser and offline regression checks | P0 | VERIFIED |
 | P0-08 | Test | Security and benchmark suite | P0 | IN_PROGRESS |
+| P0-09 | Review | Independent core/evidence review | P0 | VERIFIED |
 | P0-05 | Ship | Public publishing | P0 | BLOCKED (authorization) |
