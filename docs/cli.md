@@ -9,3 +9,5 @@ payloadproof openapi old-openapi.yaml new-openapi.yaml --path /charges --method 
 ```
 
 Exit codes: `0` pass, `1` breaking policy failure, `2` invalid input, `3` incomplete analysis.
+
+Use `payloadproof validate schema.json payload.json --json` for authoritative payload validation. Generate writes a new file exclusively and returns an error for an existing output file. The local standalone package is prepared with `pnpm run pack`. For installation use the tarball described in README.

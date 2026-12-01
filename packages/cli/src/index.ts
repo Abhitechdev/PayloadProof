@@ -1,11 +1,95 @@
 #!/usr/bin/env node
-import { Command } from "commander";
-import { readFileSync, writeFileSync } from "node:fs";
-import { compare, extractOpenApiSchema, generateTypeScript, generateZod, inferSchema, parseJson } from "@payloadproof/core";
-const program = new Command().name("payloadproof").description("Offline API contract regression guard").version("0.1.0");
-const json = (file:string) => parseJson(readFileSync(file,"utf8")) as Record<string,unknown>;
-program.command("compare <baseline> <candidate>").option("-d, --direction <direction>","request or response","response").option("--json","machine output").action((baseline,candidate,opts)=>{try {const r=compare(json(baseline),json(candidate),opts.direction); console.log(opts.json?JSON.stringify(r,null,2):r.findings.map(f=>`${f.severity} ${f.id} ${f.path}: ${f.message}`).join("\n")||"SAFE: no supported semantic change"); process.exitCode=r.status==="pass"?0:r.status==="incomplete"?3:1;}catch(e){console.error(`Error: ${(e as Error).message}`);process.exitCode=2;}});
-program.command("infer <payload>").action(file=>console.log(JSON.stringify(inferSchema(json(file)),null,2)));
-program.command("generate <kind> <schema>").option("-n, --name <name>","type name","Payload").option("-o, --output <file>").action((kind,file,o)=>{const result=kind==="typescript"?generateTypeScript(json(file),o.name):kind==="zod"?generateZod(json(file),o.name):undefined;if(!result)throw new Error("kind must be typescript or zod");if(o.output)writeFileSync(o.output,result);else console.log(result);});
-program.command("openapi <baseline> <candidate>").requiredOption("--path <path>","OpenAPI path").option("--method <method>","HTTP method","get").option("--role <role>","request or response","response").option("--status <status>","response status","200").option("--json","machine output").action((baseline,candidate,o)=>{try{const selection={path:o.path,method:o.method,role:o.role,status:o.status} as const;const r=compare(extractOpenApiSchema(readFileSync(baseline,"utf8"),selection),extractOpenApiSchema(readFileSync(candidate,"utf8"),selection),o.role);console.log(o.json?JSON.stringify(r,null,2):r.findings.map(f=>`${f.severity} ${f.id} ${f.path}: ${f.message}`).join("\n")||"SAFE: no supported semantic change");process.exitCode=r.status==="pass"?0:r.status==="incomplete"?3:1;}catch(e){console.error(`Error: ${(e as Error).message}`);process.exitCode=2;}});
-program.parse();
+import { Command, Option } from "commander";
+import { readFileSync, writeFileSync, statSync } from "node:fs";
+import {
+	compare,
+	validatePayload,
+	extractOpenApiSchema,
+	generateTypeScript,
+	generateZod,
+	inferSchema,
+	parseJson,
+	type Schema,
+	type Report,
+} from "@payloadproof/core";
+function read(path: string) {
+	const stat = statSync(path);
+	if (!stat.isFile() || stat.size > 1_000_000)
+		throw Error("Expected file up to 1 MB");
+	return readFileSync(path, "utf8");
+}
+const json = (path: string) => parseJson(read(path)) as Schema;
+function show(report: Report, machine: boolean) {
+	console.log(
+		machine
+			? JSON.stringify(report, null, 2)
+			: report.findings
+					.map((f) => f.severity + " " + f.id + " " + f.path + " " + f.message)
+					.join("\n") || "SAFE",
+	);
+	process.exitCode =
+		report.status === "pass" ? 0 : report.status === "incomplete" ? 3 : 1;
+}
+const cli = new Command()
+	.name("payloadproof")
+	.version("0.1.0-rc.1")
+	.exitOverride();
+cli
+	.command("compare <baseline> <candidate>")
+	.addOption(
+		new Option("-d, --direction <direction>")
+			.choices(["request", "response"])
+			.default("response"),
+	)
+	.option("--json")
+	.action((a, b, o) => show(compare(json(a), json(b), o.direction), o.json));
+cli
+	.command("validate <schema> <payload>")
+	.option("--json")
+	.action((a, b, o) => show(validatePayload(json(a), json(b)), o.json));
+cli
+	.command("infer <payload>")
+	.action((p) => console.log(JSON.stringify(inferSchema(json(p)), null, 2)));
+cli
+	.command("generate <kind> <schema>")
+	.option("-n, --name <name>", "Type name", "Payload")
+	.option("-o, --output <path>")
+	.action((kind, path, o) => {
+		if (!["typescript", "zod"].includes(kind))
+			throw Error("Expected typescript or zod");
+		const result = (kind === "zod" ? generateZod : generateTypeScript)(
+			json(path),
+			o.name,
+		);
+		if (o.output) writeFileSync(o.output, result, { flag: "wx" });
+		else console.log(result);
+	});
+cli
+	.command("openapi <baseline> <candidate>")
+	.requiredOption("--path <path>")
+	.option("--method <method>", "Method", "get")
+	.addOption(
+		new Option("--role <role>")
+			.choices(["request", "response"])
+			.default("response"),
+	)
+	.option("--status <status>", "Status", "200")
+	.option("--json")
+	.action((a, b, o) => {
+		show(
+			compare(
+				extractOpenApiSchema(read(a), { ...o, role: o.role }),
+				extractOpenApiSchema(read(b), { ...o, role: o.role }),
+				o.role,
+			),
+			o.json,
+		);
+	});
+try {
+	cli.parse();
+} catch (error) {
+	if ((error as { exitCode?: number }).exitCode !== 0) {
+		console.error("Invalid input or execution error");
+		process.exitCode = 2;
+	}
+}

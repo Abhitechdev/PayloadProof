@@ -1,0 +1,67 @@
+import { test, expect } from "@playwright/test";
+import { createServer } from "node:http";
+import { readFileSync } from "node:fs";
+import type { AddressInfo } from "node:net";
+test("new shell activates after previous tabs close", async ({ context }) => {
+	let revision = 1;
+	const server = createServer((req, res) => {
+		const path = req.url === "/" ? "index.html" : (req.url ?? "").slice(1);
+		if (!/^(index\.html|sw\.js|assets\/[\w.-]+)$/.test(path)) {
+			res.writeHead(404).end();
+			return;
+		}
+		try {
+			let body = readFileSync("apps/web/dist/" + path, "utf8");
+			if (path === "sw.js")
+				body = body.replace(
+					"payloadproof-",
+					"payloadproof-test" + revision + "-",
+				);
+			if (path === "index.html")
+				body = body.replace(
+					"<html ",
+					'<html data-revision="' + revision + '" ',
+				);
+			res
+				.writeHead(200, {
+					"Cache-Control": "no-store",
+					"Content-Type": path.endsWith(".html")
+						? "text/html"
+						: path.endsWith(".css")
+							? "text/css"
+							: "application/javascript",
+				})
+				.end(body);
+		} catch {
+			res.writeHead(404).end();
+		}
+	});
+	await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+	try {
+		const origin = "http://127.0.0.1:" + (server.address() as AddressInfo).port;
+		const first = await context.newPage();
+		await first.goto(origin);
+		await first.evaluate(() => navigator.serviceWorker.ready);
+		revision = 2;
+		await first.evaluate(async () => {
+			const reg = await navigator.serviceWorker.ready;
+			await reg.update();
+		});
+		await first.waitForFunction(
+			async () => !!(await navigator.serviceWorker.ready).waiting,
+		);
+		await first.close();
+		const second = await context.newPage();
+		await second.goto(origin);
+		await second.waitForFunction(async () =>
+			(await caches.keys()).some((k) => k.startsWith("payloadproof-test2")),
+		);
+		await context.setOffline(true);
+		await second.reload();
+		await expect(second.locator("html")).toHaveAttribute("data-revision", "2");
+	} finally {
+		await context.close();
+		server.closeAllConnections();
+		await new Promise((done) => server.close(done));
+	}
+});

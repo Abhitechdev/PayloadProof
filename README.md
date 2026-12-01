@@ -1,20 +1,28 @@
 # PayloadProof
+Don't guess compatibility. Prove it.
 
-**Don't guess compatibility. Prove it.**
+Compare a trusted JSON Schema and a proposed change locally. For webhooks and responses, PayloadProof looks for a complete candidate output that the existing consumer rejects. For requests it checks the reverse direction. Open a finding to read the validator error and use its JSON witness as a regression fixture.
 
-Offline-first JSON Schema compatibility checks for API requests, responses, and webhooks. The shared TypeScript engine powers the Vite web application, CLI, and GitHub Action.
+![Schema comparison with complete payment webhook proofs](codex-evidence/screenshots/workspace-1440.png)
 
-## Current supported subset
+## Run locally
+Use Node 24 or newer and pnpm 11.25.0. From the repository root:
 
-`type`, nullable type unions, objects/properties/required, arrays/items, enums, selected lower bounds, and deterministic verified witnesses. Composition, references, regex patterns, recursive schemas, and remote resolution deliberately return **INCOMPLETE**.
-
-## Local use
-
-```powershell
-pnpm install
+```sh
+pnpm install --frozen-lockfile
 pnpm build
-pnpm --filter @payloadproof/web dev
-pnpm --filter @payloadproof/cli exec payloadproof compare old.json new.json --direction response
+pnpm --filter @payloadproof/web exec vite preview
 ```
 
-Privacy: the application sends no payloads remotely. See [SPEC.md](SPEC.md) and the [evidence pack](codex-evidence/README.md).
+Load the preview once online to install its application shell. The workspace supports file upload, payload validation, schema comparison, artifact downloads and offline reload. Data stays in browser memory. The CLI also extracts selected inline JSON bodies from OpenAPI documents.
+
+```sh
+node packages/cli/dist/index.js compare fixtures/baseline.json fixtures/candidate.json --direction response --json
+pnpm run pack
+npm pack ./release/cli --pack-destination release
+```
+
+The example returns exit code 1 and the witness `"refunded"`. Install the locally built archive with `npm install ./release/payloadproof-cli-0.1.0-rc.1.tgz`.
+
+## Evidence
+The frozen corpus has 250 labeled cases. The engine detected 100/100 expected breaks and separate AJV validators confirmed 168/168 emitted witnesses. The release target is v0.1.0-rc.1. See the [benchmark methodology](docs/benchmark-methodology.md), [supported subset](docs/supported-schema-subset.md), [CLI](docs/cli.md), [Action](docs/github-action.md), [release status](STATUS.md) and [Codex evidence](codex-evidence/README.md). Licensed under Apache-2.0.

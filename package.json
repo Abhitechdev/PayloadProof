@@ -1,15 +1,21 @@
 {
   "name": "payloadproof",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.0-rc.1",
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "build": "pnpm -r build",
-    "test": "pnpm -r test",
+    "test": "pnpm --filter @payloadproof/core test && node scripts/artifacts.mjs && node scripts/integration.mjs",
     "typecheck": "pnpm -r typecheck",
-    "dev": "pnpm --filter @payloadproof/web dev"
+    "dev": "pnpm --filter @payloadproof/web dev",
+    "lint": "biome lint apps/web/src packages/core/src packages/cli/src packages/github-action/src --diagnostic-level=error",
+    "benchmark": "node benchmarks/run.mjs all results.json",
+    "browser": "playwright test",
+    "pack": "node scripts/package.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1"
+    "@biomejs/biome": "2.6.9",
+    "@playwright/test": "^1.65.1",
+    "esbuild": "0.25.12"
   }
 }

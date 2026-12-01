@@ -1,5 +1,4 @@
-# PayloadProof MVP specification
+# Contract regression specification
+The shared engine consumes JSON Schema objects and reports directional compatibility under the [supported subset](docs/supported-schema-subset.md). Structural inclusion establishes passes. A breaking finding includes a complete instance and an error from an authoritative receiving validator. Limits and unimplemented semantics produce incomplete analysis. Request and response direction, severity and CI policy are defined in [compatibility rules](docs/compatibility-rules.md).
 
-PayloadProof compares local JSON Schemas for request or response/webhook compatibility. P0 supports `type`, object `properties`, `required`, `additionalProperties`, `enum`, nullable type unions, `items`, and numeric/string/array bounds. Remote refs, compositions, patterns, schema-valued `additionalProperties`, and recursive refs are incomplete and fail closed.
-
-Request direction: old accepts and new rejects is breaking. Response direction: new accepts and old rejects is breaking. Witnesses are generated for primitive type, enum, required-property, added-property, and numeric-bound cases then verified with AJV.
+The static browser workspace runs analysis in a terminable worker. The packaged CLI and Action run analysis in bounded child processes. Inputs require no runtime account, service or API key. The primary benchmark corpus and split are frozen at commit 268b1c6.

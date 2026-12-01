@@ -1,0 +1,3440 @@
+{
+  "split": "development",
+  "summary": {
+    "precision": {
+      "numerator": 80,
+      "denominator": 80,
+      "rate": 1
+    },
+    "recall": {
+      "numerator": 80,
+      "denominator": 80,
+      "rate": 1
+    },
+    "accuracy": {
+      "numerator": 200,
+      "denominator": 200,
+      "rate": 1
+    },
+    "falseSafe": {
+      "numerator": 0,
+      "denominator": 80,
+      "rate": 0
+    },
+    "incomplete": {
+      "numerator": 20,
+      "denominator": 200,
+      "rate": 0.1
+    },
+    "unsupportedDetection": {
+      "numerator": 20,
+      "denominator": 20,
+      "rate": 1
+    },
+    "witnessCoverage": {
+      "numerator": 80,
+      "denominator": 80,
+      "rate": 1
+    },
+    "witnessCorrectness": {
+      "numerator": 138,
+      "denominator": 138,
+      "rate": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "fraction-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": 1.5,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "fraction-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "fraction-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": 1.5
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "fraction-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "fraction-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": [
+            1.5
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            1.5,
+            1.5
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "fraction-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "fraction-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              1.5,
+              1.5
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              1.5,
+              1.5
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "fraction-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "fraction-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "nullable-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": null,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "nullable-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "nullable-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": null
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "nullable-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "nullable-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": [
+            null
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            null,
+            null
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "nullable-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "nullable-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              null,
+              null
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              null,
+              null
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "nullable-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "nullable-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "union-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": 1.5,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "union-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "union-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": 1.5
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "union-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "union-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": [
+            1.5
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            1.5,
+            1.5
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "union-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "union-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              1.5,
+              1.5
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              1.5,
+              1.5
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "union-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "union-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "enumeration-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-ENUM"
+      ],
+      "proofs": [
+        {
+          "value": "refunded",
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "enumeration-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "enumeration-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-ENUM"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": "refunded"
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "enumeration-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "enumeration-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-ENUM",
+        "PP-ENUM"
+      ],
+      "proofs": [
+        {
+          "value": [
+            "refunded"
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            "refunded",
+            "refunded"
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "enumeration-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "enumeration-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-ENUM",
+        "PP-ENUM"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              "refunded",
+              "refunded"
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              "refunded",
+              "refunded"
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "enumeration-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "enumeration-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "floor-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINIMUM"
+      ],
+      "proofs": [
+        {
+          "value": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "floor-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "floor-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINIMUM"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": 1
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "floor-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "floor-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINIMUM",
+        "PP-MINIMUM"
+      ],
+      "proofs": [
+        {
+          "value": [
+            1
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            1,
+            1
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "floor-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "floor-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINIMUM",
+        "PP-MINIMUM"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              1,
+              1
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              1,
+              1
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "floor-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "floor-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "ceiling-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MAXIMUM"
+      ],
+      "proofs": [
+        {
+          "value": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "ceiling-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "ceiling-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MAXIMUM"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": 1
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "ceiling-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "ceiling-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MAXIMUM",
+        "PP-MAXIMUM"
+      ],
+      "proofs": [
+        {
+          "value": [
+            1
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            1,
+            1
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "ceiling-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "ceiling-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MAXIMUM",
+        "PP-MAXIMUM"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              1,
+              1
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              1,
+              1
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "ceiling-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "ceiling-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "interval-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINIMUM"
+      ],
+      "proofs": [
+        {
+          "value": 2,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "interval-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "interval-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINIMUM"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": 2
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "interval-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "interval-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINIMUM",
+        "PP-MINIMUM"
+      ],
+      "proofs": [
+        {
+          "value": [
+            2
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            2,
+            2
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "interval-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "interval-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINIMUM",
+        "PP-MINIMUM"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              2,
+              2
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              2,
+              2
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "interval-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "interval-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "empty-string-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINLENGTH"
+      ],
+      "proofs": [
+        {
+          "value": "",
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "empty-string-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "empty-string-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINLENGTH"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": ""
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "empty-string-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "empty-string-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINLENGTH",
+        "PP-MINLENGTH"
+      ],
+      "proofs": [
+        {
+          "value": [
+            ""
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            "",
+            ""
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "empty-string-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "empty-string-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINLENGTH",
+        "PP-MINLENGTH"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              "",
+              ""
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              "",
+              ""
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "empty-string-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "empty-string-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "empty-array-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINITEMS"
+      ],
+      "proofs": [
+        {
+          "value": [],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "empty-array-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "empty-array-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINITEMS"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": []
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "empty-array-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "empty-array-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINITEMS",
+        "PP-MINITEMS"
+      ],
+      "proofs": [
+        {
+          "value": [
+            []
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            [],
+            []
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "empty-array-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "empty-array-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINITEMS",
+        "PP-MINITEMS"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              [],
+              []
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              [],
+              []
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "empty-array-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "empty-array-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "list-cap-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MAXITEMS"
+      ],
+      "proofs": [
+        {
+          "value": [
+            "x",
+            "x"
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "list-cap-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "list-cap-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MAXITEMS"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": [
+              "x",
+              "x"
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "list-cap-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "list-cap-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MAXITEMS",
+        "PP-MAXITEMS"
+      ],
+      "proofs": [
+        {
+          "value": [
+            [
+              "x",
+              "x"
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            [
+              "x",
+              "x"
+            ],
+            [
+              "x",
+              "x"
+            ]
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "list-cap-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "list-cap-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MAXITEMS",
+        "PP-MAXITEMS"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              [
+                "x",
+                "x"
+              ],
+              [
+                "x",
+                "x"
+              ]
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              [
+                "x",
+                "x"
+              ],
+              [
+                "x",
+                "x"
+              ]
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "list-cap-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "list-cap-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "typed-items-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": [
+            [
+              null
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            [
+              null
+            ],
+            [
+              null
+            ]
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "typed-items-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "typed-items-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": [
+              [
+                null
+              ]
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "tag": "x",
+            "value": [
+              [
+                null
+              ],
+              [
+                null
+              ]
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "typed-items-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "typed-items-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE",
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": [
+            [
+              [
+                null
+              ]
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            [
+              [
+                null
+              ],
+              [
+                null
+              ]
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            [
+              [
+                null
+              ]
+            ],
+            [
+              [
+                null
+              ]
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            [
+              [
+                null
+              ],
+              [
+                null
+              ]
+            ],
+            [
+              [
+                null
+              ],
+              [
+                null
+              ]
+            ]
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "typed-items-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "typed-items-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE",
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              [
+                [
+                  null
+                ]
+              ],
+              [
+                [
+                  null
+                ]
+              ]
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              [
+                [
+                  null
+                ]
+              ],
+              [
+                [
+                  null
+                ]
+              ]
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              [
+                [
+                  null
+                ],
+                [
+                  null
+                ]
+              ],
+              [
+                [
+                  null
+                ],
+                [
+                  null
+                ]
+              ]
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              [
+                [
+                  null
+                ],
+                [
+                  null
+                ]
+              ],
+              [
+                [
+                  null
+                ],
+                [
+                  null
+                ]
+              ]
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "typed-items-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "typed-items-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "required-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-REQUIRED"
+      ],
+      "proofs": [
+        {
+          "value": {},
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "required-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "required-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-REQUIRED"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": {}
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "required-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "required-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-REQUIRED",
+        "PP-REQUIRED"
+      ],
+      "proofs": [
+        {
+          "value": [
+            {}
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            {},
+            {}
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "required-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "required-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-REQUIRED",
+        "PP-REQUIRED"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              {},
+              {}
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              {},
+              {}
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "required-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "required-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "closed-field-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-ADDITIONALPROPERTIES"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "id": 1
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "closed-field-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "closed-field-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-ADDITIONALPROPERTIES"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": {
+              "id": 1
+            }
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "closed-field-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "closed-field-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-ADDITIONALPROPERTIES",
+        "PP-ADDITIONALPROPERTIES"
+      ],
+      "proofs": [
+        {
+          "value": [
+            {
+              "id": 1
+            }
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            {
+              "id": 1
+            },
+            {
+              "id": 1
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "closed-field-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "closed-field-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-ADDITIONALPROPERTIES",
+        "PP-ADDITIONALPROPERTIES"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              {
+                "id": 1
+              },
+              {
+                "id": 1
+              }
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              {
+                "id": 1
+              },
+              {
+                "id": 1
+              }
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "closed-field-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "closed-field-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "open-field-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "id": [
+              null
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "open-field-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "open-field-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": {
+              "id": [
+                null
+              ]
+            }
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "open-field-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "open-field-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": [
+            {
+              "id": [
+                null
+              ]
+            }
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            {
+              "id": [
+                null
+              ]
+            },
+            {
+              "id": [
+                null
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "open-field-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "open-field-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              {
+                "id": [
+                  null
+                ]
+              },
+              {
+                "id": [
+                  null
+                ]
+              }
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              {
+                "id": [
+                  null
+                ]
+              },
+              {
+                "id": [
+                  null
+                ]
+              }
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "open-field-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "open-field-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "extra-fields-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-ADDITIONALPROPERTIES"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "id": 1,
+            "extra": true
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "extra-fields-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "extra-fields-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-ADDITIONALPROPERTIES"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": {
+              "id": 1,
+              "extra": true
+            }
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "extra-fields-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "extra-fields-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-ADDITIONALPROPERTIES",
+        "PP-ADDITIONALPROPERTIES"
+      ],
+      "proofs": [
+        {
+          "value": [
+            {
+              "id": 1,
+              "extra": true
+            }
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            {
+              "id": 1,
+              "extra": true
+            },
+            {
+              "id": 1,
+              "extra": true
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "extra-fields-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "extra-fields-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-ADDITIONALPROPERTIES",
+        "PP-ADDITIONALPROPERTIES"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              {
+                "id": 1,
+                "extra": true
+              },
+              {
+                "id": 1,
+                "extra": true
+              }
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              {
+                "id": 1,
+                "extra": true
+              },
+              {
+                "id": 1,
+                "extra": true
+              }
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "extra-fields-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "extra-fields-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "required-undeclared-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-REQUIRED"
+      ],
+      "proofs": [
+        {
+          "value": {},
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "required-undeclared-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "required-undeclared-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-REQUIRED"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": {}
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "required-undeclared-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "required-undeclared-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-REQUIRED",
+        "PP-REQUIRED"
+      ],
+      "proofs": [
+        {
+          "value": [
+            {}
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            {},
+            {}
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "required-undeclared-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "required-undeclared-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-REQUIRED",
+        "PP-REQUIRED"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              {},
+              {}
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              {},
+              {}
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "required-undeclared-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "required-undeclared-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "enum-intersection-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINIMUM"
+      ],
+      "proofs": [
+        {
+          "value": 0,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "enum-intersection-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "enum-intersection-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINIMUM"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": 0
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "enum-intersection-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "enum-intersection-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINIMUM",
+        "PP-MINIMUM"
+      ],
+      "proofs": [
+        {
+          "value": [
+            0
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            0,
+            0
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "enum-intersection-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "enum-intersection-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINIMUM",
+        "PP-MINIMUM"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              0,
+              0
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              0,
+              0
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "enum-intersection-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "enum-intersection-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "nested-item-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": [
+            {
+              "id": 1.5
+            }
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            {
+              "id": 1.5
+            },
+            {
+              "id": 1.5
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "nested-item-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "nested-item-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": [
+              {
+                "id": 1.5
+              }
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "tag": "x",
+            "value": [
+              {
+                "id": 1.5
+              },
+              {
+                "id": 1.5
+              }
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "nested-item-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "nested-item-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE",
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": [
+            [
+              {
+                "id": 1.5
+              }
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            [
+              {
+                "id": 1.5
+              },
+              {
+                "id": 1.5
+              }
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            [
+              {
+                "id": 1.5
+              }
+            ],
+            [
+              {
+                "id": 1.5
+              }
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            [
+              {
+                "id": 1.5
+              },
+              {
+                "id": 1.5
+              }
+            ],
+            [
+              {
+                "id": 1.5
+              },
+              {
+                "id": 1.5
+              }
+            ]
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "nested-item-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "nested-item-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE",
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              [
+                {
+                  "id": 1.5
+                }
+              ],
+              [
+                {
+                  "id": 1.5
+                }
+              ]
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              [
+                {
+                  "id": 1.5
+                }
+              ],
+              [
+                {
+                  "id": 1.5
+                }
+              ]
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              [
+                {
+                  "id": 1.5
+                },
+                {
+                  "id": 1.5
+                }
+              ],
+              [
+                {
+                  "id": 1.5
+                },
+                {
+                  "id": 1.5
+                }
+              ]
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              [
+                {
+                  "id": 1.5
+                },
+                {
+                  "id": 1.5
+                }
+              ],
+              [
+                {
+                  "id": 1.5
+                },
+                {
+                  "id": 1.5
+                }
+              ]
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "nested-item-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "nested-item-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "nullable-list-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": [
+            null
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            null,
+            null
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "nullable-list-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "nullable-list-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": [
+              null
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "tag": "x",
+            "value": [
+              null,
+              null
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "nullable-list-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "nullable-list-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE",
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": [
+            [
+              null
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            [
+              null,
+              null
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            [
+              null
+            ],
+            [
+              null
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ]
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "nullable-list-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "nullable-list-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE",
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              [
+                null
+              ],
+              [
+                null
+              ]
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              [
+                null
+              ],
+              [
+                null
+              ]
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              [
+                null,
+                null
+              ],
+              [
+                null,
+                null
+              ]
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              [
+                null,
+                null
+              ],
+              [
+                null,
+                null
+              ]
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "nullable-list-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "nullable-list-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "literal-dot-break-0",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "a.b": 1.5
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "literal-dot-compatible-0",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "literal-dot-break-1",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": {
+              "a.b": 1.5
+            }
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "literal-dot-compatible-1",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "literal-dot-break-2",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": [
+            {
+              "a.b": 1.5
+            }
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            {
+              "a.b": 1.5
+            },
+            {
+              "a.b": 1.5
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "literal-dot-compatible-2",
+      "split": "development",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "literal-dot-break-3",
+      "split": "development",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              {
+                "a.b": 1.5
+              },
+              {
+                "a.b": 1.5
+              }
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              {
+                "a.b": 1.5
+              },
+              {
+                "a.b": 1.5
+              }
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "literal-dot-description",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "literal-dot-ordering",
+      "split": "development",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "excluded-allOf",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-anyOf",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-oneOf",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-not",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-then",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-else",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-contains",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-pattern",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-multipleOf",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-uniqueItems",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-minProperties",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-maxProperties",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-additionalProperties",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-items",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-dependencies",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-propertyNames",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-exclusiveMaximum",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-unevaluatedProperties",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-dependentSchemas",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-prefixItems",
+      "split": "development",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    }
+  ]
+}

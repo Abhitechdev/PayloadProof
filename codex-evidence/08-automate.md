@@ -1,0 +1,2 @@
+# Automate
+.github/workflows/ci.yml configures read-only checks on pushes and pull requests. It builds before validating consumers of the core, runs tests, bundles the Action and invokes the local Action against compatible and deliberately breaking fixtures. Playwright tests run against a loopback production preview. Local executions verify these components. Hosted workflow execution awaits a repository push.

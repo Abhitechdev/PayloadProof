@@ -1,5 +1,4 @@
-# Compatibility rules
+# Direction and severity
+Request compatibility requires the baseline language to be contained in the candidate language. Response and webhook compatibility require candidate containment in baseline. The engine separately checks reverse inclusion for equivalence.
 
-Request compatibility asks whether a payload formerly accepted can become rejected. Response/webhook compatibility asks whether a payload newly accepted can be rejected by an existing consumer.
-
-Implemented rule identifiers: `PP-TYPE`, `PP-ENUM`, `PP-PROPERTY-ADDED`, `PP-PROPERTY-REMOVED`, `PP-REQUIRED-ADDED`, `PP-REQUIRED-REMOVED`, `PP-LOWER-BOUND`, and `PP-UNSUPPORTED`. A rule is marked `BREAKING` only when the produced bounded witness validates in the candidate/baseline relationship appropriate to its direction; otherwise it remains a warning.
+SAFE means both inclusion checks succeeded. WARNING means the requested direction is proved compatible and equivalence remains unproved. BREAKING requires a root witness accepted by the source and rejected by the receiving contract. Each breaking finding identifies the rejecting AJV keyword and instance path. INCOMPLETE means a construct, remaining proof obligation or analysis limit prevents a conclusion. A missing witness alone cannot establish a pass.

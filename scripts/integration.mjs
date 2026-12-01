@@ -1,0 +1,72 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import {
+	mkdtempSync,
+	writeFileSync,
+	readFileSync,
+	unlinkSync,
+	rmdirSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+const dir = mkdtempSync(join(tmpdir(), "payloadproof-"));
+const file = join(dir, "candidate.json"),
+	generated = join(dir, "out.ts");
+const cli = (...args) =>
+	spawnSync(process.execPath, ["packages/cli/dist/index.js", ...args], {
+		encoding: "utf8",
+		timeout: 8000,
+	});
+try {
+	for (const [candidate, code] of [
+		['{"type":"string","enum":["paid"]}', 0],
+		['{"type":"number"}', 1],
+		["{", 2],
+		['{"pattern":"a"}', 3],
+	]) {
+		writeFileSync(file, candidate);
+		assert.equal(cli("compare", "fixtures/baseline.json", file).status, code);
+		const action = spawnSync(
+			process.execPath,
+			["packages/github-action/dist/index.js"],
+			{
+				env: {
+					...process.env,
+					INPUT_BASELINE: "fixtures/baseline.json",
+					INPUT_CANDIDATE: file,
+					INPUT_DIRECTION: "response",
+				},
+				encoding: "utf8",
+				timeout: 8000,
+			},
+		);
+		assert.equal(action.status, code, action.stderr);
+	}
+	for (const flag of ["--help", "--version"]) assert.equal(cli(flag).status, 0);
+	writeFileSync(file, '"paid"');
+	assert.equal(cli("validate", "fixtures/baseline.json", file).status, 0);
+	assert.equal(JSON.parse(cli("infer", file).stdout).type, "string");
+	assert.equal(
+		cli("generate", "typescript", "fixtures/baseline.json", "-o", generated)
+			.status,
+		0,
+	);
+	const original = readFileSync(generated, "utf8");
+	assert.equal(
+		cli("generate", "zod", "fixtures/baseline.json", "-o", generated).status,
+		2,
+	);
+	assert.equal(readFileSync(generated, "utf8"), original);
+	console.log(
+		"CLI and Action exits 0/1/2/3 passed. CLI help, version, inference, validation and exclusive output passed.",
+	);
+} finally {
+	for (const p of [file, generated]) {
+		try {
+			unlinkSync(p);
+		} catch (e) {
+			if (e.code !== "ENOENT") throw e;
+		}
+	}
+	rmdirSync(dir);
+}

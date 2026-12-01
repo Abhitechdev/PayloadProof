@@ -1,0 +1,785 @@
+{
+  "split": "holdout",
+  "summary": {
+    "precision": {
+      "numerator": 20,
+      "denominator": 20,
+      "rate": 1
+    },
+    "recall": {
+      "numerator": 20,
+      "denominator": 20,
+      "rate": 1
+    },
+    "accuracy": {
+      "numerator": 50,
+      "denominator": 50,
+      "rate": 1
+    },
+    "falseSafe": {
+      "numerator": 0,
+      "denominator": 20,
+      "rate": 0
+    },
+    "incomplete": {
+      "numerator": 5,
+      "denominator": 50,
+      "rate": 0.1
+    },
+    "unsupportedDetection": {
+      "numerator": 5,
+      "denominator": 5,
+      "rate": 1
+    },
+    "witnessCoverage": {
+      "numerator": 20,
+      "denominator": 20,
+      "rate": 1
+    },
+    "witnessCorrectness": {
+      "numerator": 30,
+      "denominator": 30,
+      "rate": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "enum-removed-break-0",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-ENUM"
+      ],
+      "proofs": [
+        {
+          "value": -1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "enum-removed-compatible-0",
+      "split": "holdout",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "enum-removed-break-1",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-ENUM"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": -1
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "enum-removed-compatible-1",
+      "split": "holdout",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "enum-removed-break-2",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-ENUM",
+        "PP-ENUM"
+      ],
+      "proofs": [
+        {
+          "value": [
+            -1
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            -1,
+            -1
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "enum-removed-compatible-2",
+      "split": "holdout",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "enum-removed-break-3",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-ENUM",
+        "PP-ENUM"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              -1,
+              -1
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              -1,
+              -1
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "enum-removed-description",
+      "split": "holdout",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "enum-removed-ordering",
+      "split": "holdout",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "length-cap-break-0",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MAXLENGTH"
+      ],
+      "proofs": [
+        {
+          "value": "xxx",
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "length-cap-compatible-0",
+      "split": "holdout",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "length-cap-break-1",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MAXLENGTH"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": "xxx"
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "length-cap-compatible-1",
+      "split": "holdout",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "length-cap-break-2",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MAXLENGTH",
+        "PP-MAXLENGTH"
+      ],
+      "proofs": [
+        {
+          "value": [
+            "xxx"
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            "xxx",
+            "xxx"
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "length-cap-compatible-2",
+      "split": "holdout",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "length-cap-break-3",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MAXLENGTH",
+        "PP-MAXLENGTH"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              "xxx",
+              "xxx"
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              "xxx",
+              "xxx"
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "length-cap-description",
+      "split": "holdout",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "length-cap-ordering",
+      "split": "holdout",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "null-or-absent-break-0",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-REQUIRED"
+      ],
+      "proofs": [
+        {
+          "value": {},
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "null-or-absent-compatible-0",
+      "split": "holdout",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "null-or-absent-break-1",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-REQUIRED"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": {}
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "null-or-absent-compatible-1",
+      "split": "holdout",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "null-or-absent-break-2",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-REQUIRED",
+        "PP-REQUIRED"
+      ],
+      "proofs": [
+        {
+          "value": [
+            {}
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            {},
+            {}
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "null-or-absent-compatible-2",
+      "split": "holdout",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "null-or-absent-break-3",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-REQUIRED",
+        "PP-REQUIRED"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              {},
+              {}
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              {},
+              {}
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "null-or-absent-description",
+      "split": "holdout",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "null-or-absent-ordering",
+      "split": "holdout",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "empty-language-break-0",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINIMUM"
+      ],
+      "proofs": [
+        {
+          "value": 1,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "empty-language-compatible-0",
+      "split": "holdout",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "empty-language-break-1",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINIMUM"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": 1
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "empty-language-compatible-1",
+      "split": "holdout",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "empty-language-break-2",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINIMUM",
+        "PP-MINIMUM"
+      ],
+      "proofs": [
+        {
+          "value": [
+            1
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            1,
+            1
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "empty-language-compatible-2",
+      "split": "holdout",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "empty-language-break-3",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-MINIMUM",
+        "PP-MINIMUM"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              1,
+              1
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              1,
+              1
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "empty-language-description",
+      "split": "holdout",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "empty-language-ordering",
+      "split": "holdout",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "vocabulary-break-0",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": [
+            null
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "vocabulary-compatible-0",
+      "split": "holdout",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "vocabulary-break-1",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "tag": "x",
+            "value": [
+              null
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "vocabulary-compatible-1",
+      "split": "holdout",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "vocabulary-break-2",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": [
+            [
+              null
+            ]
+          ],
+          "valid": true
+        },
+        {
+          "value": [
+            [
+              null
+            ],
+            [
+              null
+            ]
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "vocabulary-compatible-2",
+      "split": "holdout",
+      "expected": "WARNING",
+      "actual": "WARNING",
+      "ruleIds": [
+        "PP-COMPATIBLE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "vocabulary-break-3",
+      "split": "holdout",
+      "expected": "BREAKING",
+      "actual": "BREAKING",
+      "ruleIds": [
+        "PP-TYPE",
+        "PP-TYPE"
+      ],
+      "proofs": [
+        {
+          "value": {
+            "events": [
+              [
+                null
+              ],
+              [
+                null
+              ]
+            ]
+          },
+          "valid": true
+        },
+        {
+          "value": {
+            "events": [
+              [
+                null
+              ],
+              [
+                null
+              ]
+            ]
+          },
+          "valid": true
+        }
+      ]
+    },
+    {
+      "id": "vocabulary-description",
+      "split": "holdout",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "vocabulary-ordering",
+      "split": "holdout",
+      "expected": "SAFE",
+      "actual": "SAFE",
+      "ruleIds": [],
+      "proofs": []
+    },
+    {
+      "id": "excluded-if",
+      "split": "holdout",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-format",
+      "split": "holdout",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-patternProperties",
+      "split": "holdout",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-exclusiveMinimum",
+      "split": "holdout",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    },
+    {
+      "id": "excluded-$ref",
+      "split": "holdout",
+      "expected": "INCOMPLETE",
+      "actual": "INCOMPLETE",
+      "ruleIds": [
+        "PP-INCOMPLETE"
+      ],
+      "proofs": []
+    }
+  ]
+}

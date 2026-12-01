@@ -11,6 +11,23 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
-      - run: pnpm test
       - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm benchmark
+      - run: node scripts/package.mjs
+      - uses: ./packages/github-action
+        with:
+          baseline: fixtures/baseline.json
+          candidate: fixtures/compatible.json
+      - id: breaking
+        continue-on-error: true
+        uses: ./packages/github-action
+        with:
+          baseline: fixtures/baseline.json
+          candidate: fixtures/candidate.json
+      - if: steps.breaking.outcome != 'failure'
+        run: exit 1
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm browser

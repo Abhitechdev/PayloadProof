@@ -1,37 +1,43 @@
-import AjvModule from "ajv";
+export { compare, validatePayload } from "./analysis.js";
 export { extractOpenApiSchema, type OpenApiSelection } from "./openapi.js";
 
 export type Direction = "request" | "response";
 export type Severity = "BREAKING" | "WARNING" | "SAFE" | "INCOMPLETE";
-export interface Finding { id: string; severity: Severity; path: string; message: string; proof?: unknown; }
-export interface Report { direction: Direction; findings: Finding[]; status: "pass" | "fail" | "incomplete"; }
+export interface Finding {
+	id: string;
+	severity: Severity;
+	path: string;
+	message: string;
+	proof?: unknown;
+}
+export interface Report {
+	direction: Direction;
+	findings: Finding[];
+	status: "pass" | "fail" | "incomplete";
+}
 export type Schema = Record<string, unknown>;
-const unsupported = new Set(["$ref","allOf","anyOf","oneOf","not","pattern","if","then","else","contains","dependentSchemas","unevaluatedProperties"]);
-const Ajv = AjvModule as unknown as new (options: object) => { compile: (schema: Schema) => (value: unknown) => boolean };
-let activeRoots: { oldS: Schema; newS: Schema } | undefined;
 
-export function parseJson(input: string, limit=1_000_000, maxDepth=100): unknown { if(input.length>limit) throw new Error("Input exceeds 1 MB limit"); rejectDuplicateKeys(input,maxDepth); return JSON.parse(input,(key,value)=>{if(["__proto__","constructor","prototype"].includes(key))throw new Error("Unsafe key rejected");return value;}); }
-function rejectDuplicateKeys(source:string,maxDepth:number) { const stack:Array<Set<string>|null>=[];let quote=false,escaped=false,token="",expectingKey=false,depth=0;for(const c of source){if(quote){if(escaped)escaped=false;else if(c==="\\")escaped=true;else if(c==='"'){quote=false;if(expectingKey){const key=JSON.parse(`"${token}"`);const keys=stack.at(-1);if(keys?.has(key))throw new Error(`Duplicate JSON key rejected: ${key}`);keys?.add(key);expectingKey=false;}token="";}else token+=c;continue;}if(c==='"'){quote=true;token="";}else if(c==='{'){if(++depth>maxDepth)throw new Error("Input exceeds maximum nesting depth");stack.push(new Set());expectingKey=true;}else if(c==='}') {stack.pop();depth--;}else if(c==='['){if(++depth>maxDepth)throw new Error("Input exceeds maximum nesting depth");stack.push(null);}else if(c===']'){stack.pop();depth--;}else if(c===','&&stack.at(-1)!==null)expectingKey=true;else if(c===':')expectingKey=false;} }
-export function inferSchema(value:unknown):Schema {if(value===null)return{type:"null"};if(Array.isArray(value))return{type:"array",items:value.length?inferSchema(value[0]):{}};if(typeof value==="object"){const o=value as Record<string,unknown>;return{type:"object",properties:Object.fromEntries(Object.entries(o).map(([k,v])=>[k,inferSchema(v)])),required:Object.keys(o),additionalProperties:true};}return{type:typeof value==="number"&&Number.isInteger(value)?"integer":typeof value};}
-function unsupportedPath(v:unknown,path="$ "):string|undefined {if(!v||typeof v!=="object")return;for(const[k,c]of Object.entries(v as Schema)){if(unsupported.has(k))return`${path}.${k}`;const p=unsupportedPath(c,`${path}.${k}`);if(p)return p;}}
-function types(s:Schema):string[]{const t=s.type;return Array.isArray(t)?t.filter((v):v is string=>typeof v==="string").sort():typeof t==="string"?[t]:[];}
-function valid(s:Schema,v:unknown):boolean{try{return new Ajv({strict:false,allErrors:true,validateFormats:false}).compile(s)(v);}catch{return false;}}
-function validSchema(s:Schema):boolean{try{new Ajv({strict:false}).compile(s);return true;}catch{return false;}}
-function acceptsType(a:string,b:string){return a===b||(a==="number"&&b==="integer");}
-function included(source:string[],accepts:string[]){return source.every(s=>accepts.some(a=>acceptsType(a,s)));}
-function primitive(type?:string):unknown{if(type==="string")return"payloadproof";if(type==="integer")return 1;if(type==="number")return 1.5;if(type==="boolean")return true;if(type==="null")return null;if(type==="array")return[];if(type==="object")return{};}
-function sample(s:Schema,omit?:string):unknown{if(Array.isArray(s.enum)&&s.enum.length)return s.enum[0];const t=types(s);if(t.includes("object")){const p=(s.properties as Schema|undefined)??{},r=Array.isArray(s.required)?s.required as string[]:[],o:Record<string,unknown>={};for(const k of r)if(k!==omit&&p[k])o[k]=sample(p[k] as Schema);return o;}if(t.includes("array")){const n=typeof s.minItems==="number"?s.minItems:0;return Array.from({length:n},()=>sample((s.items as Schema)??{}));}if(t.includes("string"))return"x".repeat(Math.max(1,typeof s.minLength==="number"?s.minLength:1));if(t.includes("integer"))return typeof s.minimum==="number"?Math.ceil(s.minimum):1;if(t.includes("number"))return typeof s.minimum==="number"?s.minimum:1.5;return primitive(t[0]);}
-function completeWitness(root:Schema,path:string,leaf:unknown):unknown { if(path==="$")return leaf;if(path==="$[]"){const base=Array.isArray(sample(root))?sample(root) as unknown[]:[];base[0]=leaf;return base;} const segments=path.slice(2).split("."); const build=(schema:Schema,at:number):unknown=>{if(at===segments.length)return leaf;const segment=segments[at];if(segment.endsWith("[]")){const item=(schema.items as Schema)??{};const base=Array.isArray(sample(schema))?sample(schema) as unknown[]:[];base[0]=build(item,at+1);return base;}const properties=(schema.properties as Schema|undefined)??{};const base=sample(schema);if(!base||typeof base!=="object"||Array.isArray(base))return base;return {...base,[segment]:build((properties[segment] as Schema)??{},at+1)};};return build(root,0);}
-function proofWorks(oldS:Schema,newS:Schema,d:Direction,p:unknown){return d==="request"?valid(oldS,p)&&!valid(newS,p):valid(newS,p)&&!valid(oldS,p);}
-function add(out:Finding[],oldS:Schema,newS:Schema,d:Direction,id:string,path:string,message:string,proof?:unknown){const rootOld=activeRoots?.oldS??oldS,rootNew=activeRoots?.newS??newS;const whole=proof===undefined?undefined:completeWitness(d==="request"?rootOld:rootNew,path,proof);if(whole!==undefined&&proofWorks(rootOld,rootNew,d,whole))out.push({id,severity:"BREAKING",path,message,proof:whole});else out.push({id,severity:"INCOMPLETE",path,message:`${message} No bounded verified witness was produced.`});}
+export { parseJson } from "./parse.js";
+export function inferSchema(value: unknown): Schema {
+	if (value === null) return { type: "null" };
+	if (Array.isArray(value))
+		return { type: "array", items: value.length ? inferSchema(value[0]) : {} };
+	if (typeof value === "object") {
+		const o = value as Record<string, unknown>;
+		return {
+			type: "object",
+			properties: Object.fromEntries(
+				Object.entries(o).map(([k, v]) => [k, inferSchema(v)]),
+			),
+			additionalProperties: true,
+		};
+	}
+	return {
+		type:
+			typeof value === "number" && Number.isInteger(value)
+				? "integer"
+				: typeof value,
+	};
+}
 
-export function compare(oldS:Schema,newS:Schema,direction:Direction="response"):Report {const bad=unsupportedPath(oldS,"baseline")??unsupportedPath(newS,"candidate");if(bad)return{direction,findings:[{id:"PP-UNSUPPORTED",severity:"INCOMPLETE",path:bad,message:"Unsupported schema keyword is present."}],status:"incomplete"};if(!validSchema(oldS)||!validSchema(newS))return{direction,findings:[{id:"PP-INVALID-SCHEMA",severity:"INCOMPLETE",path:"$",message:"Schema cannot be compiled by AJV."}],status:"incomplete"};const findings:Finding[]=[];activeRoots={oldS,newS};walk(oldS,newS,direction,"$",findings);activeRoots=undefined;return{direction,findings,status:findings.some(f=>f.severity==="INCOMPLETE")?"incomplete":findings.some(f=>f.severity==="BREAKING")?"fail":"pass"};}
-function walk(oldS:Schema,newS:Schema,d:Direction,path:string,out:Finding[]){const ot=types(oldS),nt=types(newS),source=d==="request"?ot:nt,accepts=d==="request"?nt:ot;if(source.length&&accepts.length&&!included(source,accepts)){const lost=source.find(t=>!accepts.some(a=>acceptsType(a,t)));add(out,oldS,newS,d,"PP-TYPE",path,`Type compatibility changed from ${ot.join(" | ")} to ${nt.join(" | ")}.`,primitive(lost));return;}const oe=Array.isArray(oldS.enum)?oldS.enum:[],ne=Array.isArray(newS.enum)?newS.enum:[],se=d==="request"?oe:ne,ae=d==="request"?ne:oe,value=se.find(x=>!ae.some(y=>JSON.stringify(x)===JSON.stringify(y)));if(value!==undefined)add(out,oldS,newS,d,"PP-ENUM",path,"Enum compatibility changed.",value);if(ot.includes("object")&&nt.includes("object"))objects(oldS,newS,d,path,out);if(ot.includes("array")&&nt.includes("array")&&oldS.items&&newS.items&&typeof oldS.items==="object"&&typeof newS.items==="object")walk(oldS.items as Schema,newS.items as Schema,d,`${path}[]`,out);bounds(oldS,newS,d,path,out);}
-function objects(oldS:Schema,newS:Schema,d:Direction,path:string,out:Finding[]){const op=(oldS.properties as Schema|undefined)??{},np=(newS.properties as Schema|undefined)??{},or=new Set(Array.isArray(oldS.required)?oldS.required as string[]:[]),nr=new Set(Array.isArray(newS.required)?newS.required as string[]:[]),oldOpen=oldS.additionalProperties!==false,newOpen=newS.additionalProperties!==false;for(const k of [...new Set([...Object.keys(op),...Object.keys(np)])].sort()){const p=`${path}.${k}`;if(d==="request"&&!or.has(k)&&nr.has(k))add(out,oldS,newS,d,"PP-REQUIRED-ADDED",path,`Optional property ${k} became required.`,sample(oldS,k));if(d==="response"&&or.has(k)&&!nr.has(k))add(out,oldS,newS,d,"PP-REQUIRED-REMOVED",path,`Required property ${k} became optional.`,sample(newS,k));if(op[k]&&!np[k]&&d==="request"&&!newOpen)add(out,oldS,newS,d,"PP-PROPERTY-REMOVED",path,`Property ${k} was removed from a closed candidate object.`,{...(sample(oldS) as object),[k]:sample(op[k] as Schema)});if(!op[k]&&np[k]&&d==="response"&&!oldOpen)add(out,oldS,newS,d,"PP-PROPERTY-ADDED",path,`Property ${k} was added to a candidate object while baseline is closed.`,{...(sample(newS) as object),[k]:sample(np[k] as Schema)});if(op[k]&&np[k])walk(op[k] as Schema,np[k] as Schema,d,p,out);}if(d==="request"&&oldOpen&&!newOpen)add(out,oldS,newS,d,"PP-ADDITIONAL-PROPERTIES",path,"Candidate closes an object previously open to extra properties.",{...(sample(oldS) as object),__payloadproof_extra:true});if(d==="response"&&!oldOpen&&newOpen)add(out,oldS,newS,d,"PP-ADDITIONAL-PROPERTIES",path,"Candidate opens an object previously closed to extra properties.",{...(sample(newS) as object),__payloadproof_extra:true});}
-function bounds(oldS:Schema,newS:Schema,d:Direction,path:string,out:Finding[]){for(const[min,max,kind]of[["minimum","maximum","number"],["minLength","maxLength","string"],["minItems","maxItems","array"]]as const){const a=oldS[min],b=newS[min],c=oldS[max],e=newS[max];if(typeof a==="number"&&typeof b==="number"&&((d==="request"&&b>a)||(d==="response"&&b<a))){const v=d==="request"?a:b;add(out,oldS,newS,d,"PP-LOWER-BOUND",path,`${min} changed.`,kind==="string"?"x".repeat(Math.max(1,v)):kind==="array"?Array.from({length:v},()=>null):v);}if(typeof c==="number"&&typeof e==="number"&&((d==="request"&&e<c)||(d==="response"&&e>c))){const v=d==="request"?c:e;add(out,oldS,newS,d,"PP-UPPER-BOUND",path,`${max} changed.`,kind==="string"?"x".repeat(Math.max(1,v)):kind==="array"?Array.from({length:v},()=>null):v);}}}
-
-function identifier(name:string){if(!/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(name))throw new Error("Generated declaration name must be a safe TypeScript identifier.");return name;}
-export function generateTypeScript(s:Schema,name="Payload"):string{return `export interface ${identifier(name)} ${ts(s)}`;}
-function ts(s:Schema):string{const t=types(s);if(t.includes("object")){const p=(s.properties as Schema|undefined)??{},r=new Set(Array.isArray(s.required)?s.required as string[]:[]);return `{\n${Object.entries(p).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>`  ${JSON.stringify(k)}${r.has(k)?"":"?"}: ${ts(v as Schema)};`).join("\n")}\n}`;}if(Array.isArray(s.enum))return s.enum.map(x=>JSON.stringify(x)).join(" | ");if(t.includes("integer")||t.includes("number"))return"number";if(t.includes("array"))return`${ts((s.items as Schema)??{})}[]`;if(t.includes("null"))return`${t.filter(x=>x!=="null").map(x=>ts({...s,type:x})).join(" | ")} | null`;return t[0]??"unknown";}
-export function generateZod(s:Schema,name="Payload"):string{const safe=identifier(name);return `import { z } from "zod";\n\nexport const ${safe}Schema = ${zod(s)};\nexport type ${safe} = z.infer<typeof ${safe}Schema>;`;}
-function zod(s:Schema):string{const t=types(s);if(Array.isArray(s.enum)&&s.enum.every(x=>typeof x==="string"))return`z.enum([${s.enum.map(x=>JSON.stringify(x)).join(", ")}])`;if(t.includes("object")){const p=(s.properties as Schema|undefined)??{},r=new Set(Array.isArray(s.required)?s.required as string[]:[]);return`z.object({ ${Object.entries(p).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>`${JSON.stringify(k)}: ${zod(v as Schema)}${r.has(k)?"":".optional()"}`).join(", ")} })`;}if(t.includes("array"))return`z.array(${zod((s.items as Schema)??{})})`;if(t.includes("integer"))return"z.number().int()";if(t.includes("number"))return"z.number()";if(t.includes("string"))return"z.string()";if(t.includes("boolean"))return"z.boolean()";if(t.includes("null"))return"z.null()";return"z.unknown()";}
+export { generateTypeScript, generateZod } from "./generate.js";

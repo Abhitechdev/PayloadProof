@@ -1,0 +1,2 @@
+# Document
+The continuation asked for independent benchmarks, local release artifacts and truthful release evidence. Codex used PowerShell, Git, TypeScript, Node, AJV, Vitest and Playwright. Updated README, specification, supported subset, CLI and Action instructions describe the implemented surfaces. Seven real production screenshots are stored under screenshots/. The benchmark methodology documents the correlated families and the frozen development/holdout split.
