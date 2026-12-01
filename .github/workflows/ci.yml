@@ -6,10 +6,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
       - uses: pnpm/action-setup@v4
         with: { version: 11.25.0 }
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm typecheck
@@ -17,6 +17,7 @@ jobs:
       - run: pnpm test
       - run: pnpm benchmark
       - run: node scripts/package.mjs
+      - run: node scripts/integration.mjs release/cli/cli.cjs packages/github-action/dist/launch.cjs
       - uses: ./packages/github-action
         with:
           baseline: fixtures/baseline.json

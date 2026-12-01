@@ -4,6 +4,12 @@ coverage/
 playwright-report/
 test-results/
 .env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+.aws/
 *.tsbuildinfo
 release/
 action-summary.md

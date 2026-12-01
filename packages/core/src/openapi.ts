@@ -1,4 +1,4 @@
-import { isAlias, parseDocument, visit } from "yaml";
+import { isAlias, isScalar, parseDocument, visit } from "yaml";
 import { parseJson } from "./parse.js";
 import type { Schema } from "./index.js";
 
@@ -19,9 +19,11 @@ export function extractOpenApiSchema(
 	const doc = typeof input === "string" ? parseOpenApi(input) : input;
 	const version = doc.openapi;
 	if (
-		typeof version !== "string" ||
-		(!version.startsWith("3.0.") && !version.startsWith("3.1."))
+		doc.jsonSchemaDialect !== undefined &&
+		doc.jsonSchemaDialect !== "https://spec.openapis.org/oas/3.1/dialect/base"
 	)
+		throw Error("Unsupported OpenAPI schema dialect");
+	if (typeof version !== "string" || !/^3\.[01]\.\d+$/.test(version))
 		throw new Error("Only OpenAPI 3.0.x and 3.1.x are supported.");
 	let operation: Record<string, unknown> | undefined;
 	if (selection.role === "webhook") {
@@ -68,6 +70,10 @@ function parseOpenApi(text: string): Record<string, unknown> {
 	visit(doc, (_key, node, path) => {
 		if (++count > 20000 || path.length > 100 || isAlias(node))
 			throw Error("YAML input outside limits");
+		if (isScalar(node) && typeof node.value === "number") {
+			if (!node.source || parseJson(node.source) !== node.value)
+				throw Error("Unsupported YAML numeric scalar");
+		}
 	});
 	const value = parseJson(JSON.stringify(doc.toJS({ maxAliasCount: 0 })));
 	if (!value || typeof value !== "object" || Array.isArray(value))
@@ -75,19 +81,31 @@ function parseOpenApi(text: string): Record<string, unknown> {
 	return value as Record<string, unknown>;
 }
 function normalize30(schema: Schema): Schema {
+	if (!schema || typeof schema !== "object" || Array.isArray(schema))
+		throw Error("Expected an OpenAPI 3.0 Schema Object");
+	if (
+		schema.type !== undefined &&
+		(typeof schema.type !== "string" || schema.type === "null")
+	)
+		throw Error("Expected a single OpenAPI 3.0 type");
+	if (
+		schema.properties !== undefined &&
+		(!schema.properties ||
+			typeof schema.properties !== "object" ||
+			Array.isArray(schema.properties))
+	)
+		throw Error("Expected an OpenAPI properties object");
 	const out: Schema = {};
 	for (const [key, value] of Object.entries(schema)) {
-		if (key === "nullable" && value === true) continue;
-		if (key === "type" && schema.nullable === true)
-			out.type = Array.isArray(value) ? [...value, "null"] : [value, "null"];
+		if (key === "nullable" && typeof value === "boolean") continue;
+		if (key === "type" && schema.nullable === true) out.type = [value, "null"];
 		else if (key === "properties" && value && typeof value === "object")
 			out.properties = Object.fromEntries(
 				Object.entries(value as Record<string, unknown>).map(
 					([name, child]) => [name, normalize30(child as Schema)],
 				),
 			);
-		else if (key === "items" && value && typeof value === "object")
-			out.items = normalize30(value as Schema);
+		else if (key === "items") out.items = normalize30(value as Schema);
 		else out[key] = value;
 	}
 	return out;

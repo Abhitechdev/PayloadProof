@@ -9,11 +9,15 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+const [
+	cliEntry = "packages/cli/dist/index.js",
+	actionEntry = "packages/github-action/dist/index.js",
+] = process.argv.slice(2);
 const dir = mkdtempSync(join(tmpdir(), "payloadproof-"));
 const file = join(dir, "candidate.json"),
 	generated = join(dir, "out.ts");
 const cli = (...args) =>
-	spawnSync(process.execPath, ["packages/cli/dist/index.js", ...args], {
+	spawnSync(process.execPath, [cliEntry, ...args], {
 		encoding: "utf8",
 		timeout: 8000,
 	});
@@ -26,20 +30,16 @@ try {
 	]) {
 		writeFileSync(file, candidate);
 		assert.equal(cli("compare", "fixtures/baseline.json", file).status, code);
-		const action = spawnSync(
-			process.execPath,
-			["packages/github-action/dist/index.js"],
-			{
-				env: {
-					...process.env,
-					INPUT_BASELINE: "fixtures/baseline.json",
-					INPUT_CANDIDATE: file,
-					INPUT_DIRECTION: "response",
-				},
-				encoding: "utf8",
-				timeout: 8000,
+		const action = spawnSync(process.execPath, [actionEntry], {
+			env: {
+				...process.env,
+				INPUT_BASELINE: "fixtures/baseline.json",
+				INPUT_CANDIDATE: file,
+				INPUT_DIRECTION: "response",
 			},
-		);
+			encoding: "utf8",
+			timeout: 8000,
+		});
 		assert.equal(action.status, code, action.stderr);
 	}
 	for (const flag of ["--help", "--version"]) assert.equal(cli(flag).status, 0);
