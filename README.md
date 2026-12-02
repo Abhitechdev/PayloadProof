@@ -26,3 +26,7 @@ The example returns exit code 1 and the witness `"refunded"`. Install the locall
 
 ## Evidence
 The frozen corpus has 250 labeled cases. The engine detected 100/100 expected breaks and separate AJV validators confirmed 168/168 emitted witnesses. The release target is v0.1.0-rc.1. See the [benchmark methodology](docs/benchmark-methodology.md), [supported subset](docs/supported-schema-subset.md), [CLI](docs/cli.md), [Action](docs/github-action.md), [release status](STATUS.md) and [Codex evidence](codex-evidence/README.md). Licensed under Apache-2.0.
+
+## Reproduce a regression
+
+In the browser, analyze the preloaded payment contracts and open **regression.json**. Each case includes a complete payload and its expected result under both contracts. Download **migration.txt** to carry the affected paths into a review. With raw examples, select **Compare payload samples** to see the observed shapes. Use explicit contracts to establish compatibility. [Three-minute demo](docs/demo-script.md)

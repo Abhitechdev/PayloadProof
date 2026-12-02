@@ -28,3 +28,9 @@ On 2026-12-01, the official GeeksforGeeks page was accessible and describes an i
 ## Scope decision
 
 Prioritize a bounded, verifiable JSON Schema subset over broad unsupported API-format claims. OpenAPI support is deferred until its supported extraction path is tested.
+
+## Release audit against the master instruction
+
+The initial Understand entry covered three synthetic failure scenarios. The release audit added the requested research records for eleven tools, eight intended roles, integration failure scenarios and public name lookups. These are desk research and engineering hypotheses. [Competitors](../docs/research/competitors.md) · [Personas](../docs/research/user-personas.md) · [Problem validation](../docs/research/problem-validation.md) · [Name checks](../docs/research/name-availability.md)
+
+The official challenge page describes an invite-only program for working technology professionals. The supplied submission form could not be opened by the browsing tool during the release audit. Eligibility, attendance and personal fields remain with the entrant. [Challenge page](https://www.geeksforgeeks.org/build-with-codex) · [Supplied form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform)

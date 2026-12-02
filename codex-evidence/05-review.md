@@ -19,3 +19,7 @@ Independent local source and evidence audit performed on 2026-12-01.
 ## Verification after correction
 
 25 core tests pass, including 130 bounded property checks. No claim is made that this substitutes for the required independently labelled 250-case benchmark.
+
+## Final release review
+
+The seven production screenshots were inspected again after the final artifact changes. Desktop and tablet show parallel editors, proof values and five artifact controls. At 390 and 320 CSS pixels the editors and outputs stack; text wraps and the page fits the viewport. Playwright verified the focus target and keyboard activation. Computed contrast from the shipped CSS color pairs was 7.09:1 or higher for the measured body, severity, primary button and editor text in the two themes. These checks cover the specified color pairs and workflows. [Screenshots](screenshots/) · [Resolved findings](../docs/review-findings.md)

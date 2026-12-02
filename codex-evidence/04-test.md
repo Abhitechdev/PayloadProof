@@ -1,15 +1,22 @@
-# Test evidence
+# Release-candidate verification
 
-## Commands and observed results
+On 2026-12-01, source commit `8c452ad` was exported with `git archive` into an empty temporary directory on Windows. The export contained neither workspace dependencies nor build outputs. Node v26.13.0 and pnpm 11.25.0 ran the following checks.
 
-- Core `vitest run packages/core/src`: 19 tests passed across directional rules, unsupported scope, parser controls, restricted OpenAPI extraction, and generator parity.
-- TypeScript compiler checks passed for core, CLI, Action, and web workspaces after the parity fixture was added.
-- Playwright against loopback `http://127.0.0.1:4173`: 2 tests passed. The checks covered visible proof rendering and reloading the controlled cached shell after setting the browser context offline.
-- Action wrapper: synthetic breaking fixture exited `1`; compatible fixture exited `0`.
+| Command | Observed result |
+|---|---|
+| `pnpm install --offline --frozen-lockfile` | 102 packages reused from the local store, zero downloaded. |
+| `pnpm run build` | All four workspaces built. Vite emitted the site, worker and service worker. |
+| `pnpm run lint` | Checked 17 files. Exit 0. |
+| `pnpm run typecheck` | All four workspaces passed. |
+| `pnpm run test` | 38/38 tests in six files, including two property tests configured for 30 and 100 trials. Eight generated TS/Zod module pairs compiled. 288/288 runtime comparisons agreed with AJV. Development CLI/Action exits 0/1/2/3 passed. |
+| `pnpm run benchmark` | 250/250 expected classifications, 100/100 expected breaks covered, 168/168 emitted proofs replayed. [Full metrics](../docs/benchmark-methodology.md) |
+| `pnpm run browser` | 12/12 Chromium tests passed in 13.3 s on the clean export. |
+| `pnpm run pack` | Standalone CLI and Action launchers built. |
+| `node scripts/integration.mjs release/cli/cli.cjs packages/github-action/dist/launch.cjs` | Both packaged adapters passed all four exit fixtures, including invalid and incomplete inputs. |
+| `npm pack ./release/cli --pack-destination release` | Five files in the archive. Its hash matched the workspace archive. |
+| `npm install --offline --no-audit --no-fund --prefix <fresh-prefix> ./release/payloadproof-cli-0.1.0-rc.1.tgz` | One package installed. The installed executable printed version 0.1.0-rc.1 and rejected the enum fixture with exit 1 and proof `"refunded"`. |
+| `pnpm audit --json` (same lockfile, registry access) | All five severity counts were zero. |
 
-## Known limits
+Chromium ran against the production site on loopback. Tests covered the seven viewport widths, keyboard focus and activation, clipboard, download, escaped text, online requests and reload state, offline comparison/validation/export, CLI report parity, worker termination and recovery, service-worker replacement, migration fixture replay and sample-only evidence. Hosted CI and other browser engines are outstanding.
 
-This is not yet a comprehensive security suite or a release benchmark. The browser’s service worker is a cache-first app-shell implementation; update strategy and multi-tab behavior are not yet tested.
-
-## Release candidate
-The source-only core suite includes directional rules, security controls, OpenAPI and property tests. The artifact runner compiled eight actual generator pairs and checked 288 values against independent AJV validation. The production browser suite passed ten tests, including seven viewport sizes, an offline workflow, update activation and deadline termination with recovery. Local CLI and Action tests observed exits 0/1/2/3. The registry audit initially reported 23 advisories. Removing the Action's unused HTTP client and upgrading the test tooling yielded zero reported advisories in the subsequent audit. Final counts for the frozen benchmark are in ../benchmarks/results.json.
+The original four-test build, the 25-test alpha and the 36-test check at `af42144` are earlier milestones. The archived development benchmark failures remain available in [baseline results](../benchmarks/baseline-development.json).
