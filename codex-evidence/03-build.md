@@ -20,7 +20,7 @@ Create a shared offline JSON Schema regression engine and three delivery adapter
 
 ## Limitations
 
-OpenAPI support is intentionally restricted to tested inline OpenAPI 3.0/3.1 JSON media schemas. Full OpenAPI normalization and the benchmark suite are not yet implemented. Publishing and deployment have not been attempted.
+OpenAPI support is intentionally restricted to tested inline OpenAPI 3.0/3.1 JSON media schemas. At this stage the benchmark and external deployment were still pending. The released version retains restricted OpenAPI support. [Final benchmark and deployment](release-verification.md)
 
 ## Release implementation
 

@@ -3,4 +3,4 @@
 
 Historical entries describe the revision tested at the time. For release-candidate results, consult [benchmark results](../benchmarks/results.json), [methodology](../docs/benchmark-methodology.md) and [current status](../STATUS.md).
 
-[Private publication and history audit](history-sanitization.md) · [Private source repository](https://github.com/Abhitechdev/PayloadProof). The hosted Linux and public-production evidence await the billing hold being lifted.
+[Private publication and history audit](history-sanitization.md) · [Private source repository](https://github.com/Abhitechdev/PayloadProof). The release report records hosted Linux CI, the public deployment, seven live viewport captures and the offline shell upgrade. [Release verification](release-verification.md)

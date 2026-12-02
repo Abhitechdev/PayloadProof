@@ -3,7 +3,9 @@ Don't guess compatibility. Prove it.
 
 Compare a trusted JSON Schema and a proposed change locally. For webhooks and responses, PayloadProof looks for a complete candidate output that the existing consumer rejects. For requests it checks the reverse direction. Open a finding to read the validator error and use its JSON witness as a regression fixture.
 
-![Schema comparison with complete payment webhook proofs](codex-evidence/screenshots/workspace-1440.png)
+[Open PayloadProof](https://payloadproof.vercel.app/) · [Usage guide](https://payloadproof.vercel.app/guide/) · [Release verification](codex-evidence/release-verification.md)
+
+![Schema comparison with complete payment webhook proofs](codex-evidence/screenshots/production-1440.png)
 
 ## Run locally
 Use Node 24 or newer and pnpm 11.25.0. From the repository root:
@@ -31,4 +33,4 @@ The frozen corpus has 250 labeled cases. The engine detected 100/100 expected br
 
 In the browser, analyze the preloaded payment contracts and open **regression.json**. Each case includes a complete payload and its expected result under both contracts. Download **migration.txt** to carry the affected paths into a review. With raw examples, select **Compare payload samples** to see the observed shapes. Use explicit contracts to establish compatibility. [Three-minute demo](docs/demo-script.md)
 
-Open **OpenAPI body comparison** to select inline JSON bodies from JSON or YAML documents, or use **Load webhook demo** to restore the example. **Usage guide** opens the cached documentation. The source repository is private during external release verification. [Release status](STATUS.md)
+Open **OpenAPI body comparison** to select inline JSON bodies from JSON or YAML documents, or use **Load webhook demo** to restore the example. **Usage guide** opens the cached documentation. The source repository is private. [Release status](STATUS.md)

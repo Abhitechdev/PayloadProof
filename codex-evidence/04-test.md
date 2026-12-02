@@ -17,7 +17,7 @@ On 2026-12-01, source commit `11843b2` was exported with `git archive` into an e
 | `npm install --offline --no-audit --no-fund --prefix <fresh-prefix> ./release/payloadproof-cli-0.1.0-rc.1.tgz` | One package installed. The installed executable printed version 0.1.0-rc.1 and rejected the enum fixture with exit 1 and proof `"refunded"`. |
 | `pnpm audit --json` (same lockfile, registry access) | All five severity counts were zero. |
 
-Chromium ran against the production site on loopback. Tests covered the seven viewport widths, keyboard focus and activation, clipboard, download, escaped text, online requests and reload state, offline comparison/validation/export, CLI report parity, worker termination and recovery, service-worker replacement, migration fixture replay and sample-only evidence. Hosted CI and other browser engines are outstanding.
+Chromium ran against the production site on loopback. Tests covered the seven viewport widths, keyboard focus and activation, clipboard, download, escaped text, online requests and reload state, offline comparison/validation/export, CLI report parity, worker termination and recovery, service-worker replacement, migration fixture replay and sample-only evidence. Hosted Linux subsequently passed 15/15 Chromium tests. The public deployment passed 14/14 plus a real service-worker upgrade. Firefox and WebKit remain untested. [Release results](release-verification.md)
 
 The original four-test build, the 25-test alpha and the 36-test check at `5315a81` are earlier milestones. The archived development benchmark failures remain available in [baseline results](../benchmarks/baseline-development.json).
 

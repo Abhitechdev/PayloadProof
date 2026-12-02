@@ -12,3 +12,7 @@
 - Rebuilt that revision from a clean source export, installed the archive offline, checked its hash against the workspace build, inspected all seven screenshots and completed the research and release evidence. [Results](04-test.md)
 
 - 2026-12-02. Verified a restricted local backup, sanitized one retired browser path with owner approval and updated historical references. Created the private repository, verified source fe3f0c4 from a clean export and pushed only master with Actions disabled at the owner's request. [Audit](history-sanitization.md)
+
+## 2026-12-02 hosted and public release
+
+Hosted Linux passed on `fd92ab0`. The public-origin Playwright suite passed 14/14, and the persistent-profile upgrade probe confirmed that the released homepage and contract comparison worked offline after the previous cache was removed. [Commands, run links and scope](release-verification.md)
