@@ -6,4 +6,4 @@
 
 **Benchmark.** 250/250 classifications matched, including 50/50 holdout cases. Each of 100 expected breaks had a witness and 168/168 emitted witnesses replayed. These counts cover the frozen corpus. [Methodology](docs/benchmark-methodology.md)
 
-**External verification pending.** The owner requested a billing hold. GitHub Actions is disabled at the repository level and GitHub returned zero runs after publication. Vercel reported Hobby for the intended team. Public deployment, production screenshots, URL-dependent SEO and the final competition readiness decision await a passing hosted Linux run. The owner retains control of repository visibility, npm publication and submission.
+**Hosted verification authorized.** On December 2 the owner verified a zero Actions spending budget and blocked paid overage. Repository Actions was enabled for the standard Ubuntu workflow. Public deployment to the verified Vercel Hobby scope follows a passing hosted run. Production screenshots, canonical URLs and submission links will record the deployed site.
