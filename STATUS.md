@@ -1,6 +1,6 @@
 # Local release candidate v0.1.0-rc.1
 
-**Stage** — Ship and Automate. Local verification passed on source commit `8c452ad` on 2026-12-01. The CLI archive built from the working tree and from an isolated export of that commit had identical SHA-256 hashes.
+**Stage** — Ship and Automate. Local verification passed on source commit `11843b2` on 2026-12-01. The CLI archive built from the working tree and from an isolated export of that commit had identical SHA-256 hashes.
 
 **Verified** — Fresh frozen dependency installation, production build, lint, type checks, 38 core tests, eight compiled TypeScript/Zod pairs, 288 validator comparisons and 12 Chromium tests. The development and packaged CLI and Action entry points returned 0/1/2/3 as expected. A clean-prefix offline install ran the archived CLI. [Commands and results](codex-evidence/04-test.md) · [Package and checksum](codex-evidence/07-ship.md)
 

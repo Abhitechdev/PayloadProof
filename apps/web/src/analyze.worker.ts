@@ -1,5 +1,6 @@
 import {
 	compare,
+	extractOpenApiSchema,
 	compareObservedShapes,
 	parseJson,
 	generateTypeScript,
@@ -10,8 +11,16 @@ import {
 import { validatePayload } from "@payloadproof/core";
 self.onmessage = ({ data }) => {
 	try {
-		const left = parseJson(data.baseline),
-			right = parseJson(data.candidate);
+		const openapi = data.mode === "openapi";
+		const read = (text: string) =>
+			openapi ? extractOpenApiSchema(text, data.selection) : parseJson(text);
+		const left = read(data.baseline),
+			right = read(data.candidate);
+		const direction = openapi
+			? data.selection.role === "request"
+				? "request"
+				: "response"
+			: data.direction;
 		const samples = data.mode === "samples";
 		const baseline = samples ? inferSchema(left) : (left as Schema);
 		const candidate = samples ? inferSchema(right) : (right as Schema);
@@ -19,7 +28,7 @@ self.onmessage = ({ data }) => {
 			? compareObservedShapes(baseline, candidate, data.direction)
 			: data.mode === "validate"
 				? validatePayload(baseline, right)
-				: compare(baseline, candidate, data.direction);
+				: compare(baseline, candidate, direction);
 		const schema = data.mode === "validate" ? baseline : candidate;
 		const artifacts: Record<string, string> = {};
 		let generationError = "";
@@ -34,15 +43,15 @@ self.onmessage = ({ data }) => {
 			artifacts["baseline.inferred.json"] = JSON.stringify(baseline, null, 2);
 			artifacts["candidate.inferred.json"] = JSON.stringify(candidate, null, 2);
 		}
-		if (data.mode === "compare" && report.status === "fail") {
+		if ((data.mode === "compare" || openapi) && report.status === "fail") {
 			const proofs = report.findings.filter((f) => Object.hasOwn(f, "proof"));
 			const expected = {
-				baseline: data.direction === "request",
-				candidate: data.direction === "response",
+				baseline: direction === "request",
+				candidate: direction === "response",
 			};
 			artifacts["regression.json"] = JSON.stringify(
 				{
-					direction: data.direction,
+					direction,
 					baseline,
 					candidate,
 					cases: proofs.map((f) => ({
@@ -56,7 +65,7 @@ self.onmessage = ({ data }) => {
 				2,
 			);
 			const change =
-				data.direction === "request"
+				direction === "request"
 					? "keep accepting the recorded request"
 					: "keep the emitted response readable by the existing consumer";
 			artifacts["migration.txt"] = proofs

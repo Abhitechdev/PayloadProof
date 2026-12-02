@@ -1,9 +1,10 @@
 name: verify
-on: [pull_request, push]
+on: [pull_request, push, workflow_dispatch]
 permissions: { contents: read }
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,6 +17,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm benchmark
+      - run: node benchmarks/run.mjs holdout holdout.json
+      - run: git diff --exit-code -- benchmarks/results.json benchmarks/holdout.json
       - run: node scripts/package.mjs
       - run: node scripts/integration.mjs release/cli/cli.cjs packages/github-action/dist/launch.cjs
       - uses: ./packages/github-action
@@ -30,5 +33,29 @@ jobs:
           candidate: fixtures/candidate.json
       - if: steps.breaking.outcome != 'failure'
         run: exit 1
+      - name: Prepare invalid and unsupported synthetic schemas
+        run: |
+          printf '{' > "$RUNNER_TEMP/invalid.json"
+          printf '{"pattern":"example"}' > "$RUNNER_TEMP/unsupported.json"
+      - id: invalid
+        continue-on-error: true
+        uses: ./packages/github-action
+        with:
+          baseline: fixtures/baseline.json
+          candidate: ${{ runner.temp }}/invalid.json
+      - id: unsupported
+        continue-on-error: true
+        uses: ./packages/github-action
+        with:
+          baseline: fixtures/baseline.json
+          candidate: ${{ runner.temp }}/unsupported.json
+      - if: steps.invalid.outcome != 'failure' || steps.unsupported.outcome != 'failure'
+        run: exit 1
+      - name: Install standalone CLI offline
+        run: |
+          npm pack ./release/cli --pack-destination release
+          npm install --offline --no-audit --no-fund --prefix "$RUNNER_TEMP/consumer" ./release/payloadproof-cli-0.1.0-rc.1.tgz
+          "$RUNNER_TEMP/consumer/node_modules/.bin/payloadproof" --version
+          "$RUNNER_TEMP/consumer/node_modules/.bin/payloadproof" compare fixtures/baseline.json fixtures/compatible.json
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm browser

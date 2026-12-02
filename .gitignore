@@ -10,6 +10,10 @@ test-results/
 *.p12
 *.pfx
 .aws/
+.vercel/
+*.bundle
+*.key
+.npmrc
 *.tsbuildinfo
 release/
 action-summary.md

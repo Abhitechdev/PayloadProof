@@ -1,6 +1,6 @@
 # Ship
 
-The runnable local release is `release/payloadproof-cli-0.1.0-rc.1.tgz`. The web release is `apps/web/dist`. Both were built from source commit `8c452ad`. The local archive includes the executable launcher, standalone command, package metadata, license and third-party notices.
+The runnable local release is `release/payloadproof-cli-0.1.0-rc.1.tgz`. The web release is `apps/web/dist`. Both were built from source commit `11843b2`. The local archive includes the executable launcher, standalone command, package metadata, license and third-party notices.
 
 The final `npm pack ./release/cli --dry-run --json` reported five entries and 696,878 unpacked bytes. The pre-commit check found no targeted credential patterns or sensitive filenames across 107 tracked and proposed files. All relative Markdown links resolved.
 

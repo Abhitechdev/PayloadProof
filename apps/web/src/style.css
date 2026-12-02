@@ -49,6 +49,13 @@ header {
 }
 header strong {
 	font-size: 1.2rem;
+	margin-right: auto;
+}
+a {
+	color: var(--accent);
+}
+.guide {
+	max-width: 54rem;
 }
 h1 {
 	font-size: 1.75rem;
@@ -91,6 +98,19 @@ summary {
 .toolbar button {
 	background: var(--accent);
 	color: var(--action);
+}
+.toolbar .secondary {
+	background: var(--panel);
+	color: var(--text);
+}
+.toolbar input {
+	max-width: 14rem;
+	min-height: 2.5rem;
+	padding: 6px 10px;
+	color: var(--text);
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-radius: 4px;
 }
 .editors,
 .results {

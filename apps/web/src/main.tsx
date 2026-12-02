@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import type { Report, Direction } from "@payloadproof/core";
+import type { Report, Direction, OpenApiSelection } from "@payloadproof/core";
 import "./style.css";
 if (location.protocol !== "file:" && "serviceWorker" in navigator)
 	void navigator.serviceWorker.register("/sw.js");
@@ -17,6 +17,13 @@ function App() {
 		[candidate, setCandidate] = useState(candidateDemo);
 	const [direction, setDirection] = useState<Direction>("response"),
 		[mode, setMode] = useState("compare");
+	const [selection, setSelection] = useState<OpenApiSelection>({
+		path: "/payments",
+		method: "post",
+		role: "response",
+		status: "200",
+		webhook: "payment",
+	});
 	const [dark, setDark] = useState(false),
 		[busy, setBusy] = useState(false),
 		[error, setError] = useState("");
@@ -59,7 +66,7 @@ function App() {
 			clearTimeout(timer);
 			finish("Worker could not complete analysis.");
 		};
-		worker.postMessage({ baseline, candidate, direction, mode });
+		worker.postMessage({ baseline, candidate, direction, mode, selection });
 	}
 	function download(name: string, body: string) {
 		const href = URL.createObjectURL(new Blob([body], { type: "text/plain" }));
@@ -76,7 +83,7 @@ function App() {
 				<input
 					aria-label={"Upload " + title}
 					type="file"
-					accept=".json"
+					accept={mode === "openapi" ? ".json,.yaml,.yml" : ".json"}
 					onChange={async (e) => {
 						const file = e.target.files?.[0];
 						if (!file) return;
@@ -112,6 +119,7 @@ function App() {
 				>
 					Dark theme
 				</button>
+				<a href="/guide/">Usage guide</a>
 			</header>
 			<h1>Contract workspace</h1>
 			<p>
@@ -131,6 +139,7 @@ function App() {
 						<option value="compare">Schema comparison</option>
 						<option value="validate">Validate payload</option>
 						<option value="samples">Compare payload samples</option>
+						<option value="openapi">OpenAPI body comparison</option>
 					</select>
 				</label>
 				{mode === "compare" && (
@@ -148,14 +157,110 @@ function App() {
 						</select>
 					</label>
 				)}
+				{mode === "openapi" && (
+					<>
+						<label>
+							Body to compare
+							<select
+								value={selection.role}
+								onChange={(e) => {
+									reset();
+									setSelection({
+										...selection,
+										role: e.target.value as OpenApiSelection["role"],
+									});
+								}}
+							>
+								<option value="response">Response</option>
+								<option value="request">Request</option>
+								<option value="webhook">Webhook delivery</option>
+							</select>
+						</label>
+						{selection.role === "webhook" ? (
+							<label>
+								Webhook name
+								<input
+									value={selection.webhook}
+									onChange={(e) => {
+										reset();
+										setSelection({ ...selection, webhook: e.target.value });
+									}}
+								/>
+							</label>
+						) : (
+							<>
+								<label>
+									Operation path
+									<input
+										value={selection.path}
+										onChange={(e) => {
+											reset();
+											setSelection({ ...selection, path: e.target.value });
+										}}
+									/>
+								</label>
+								<label>
+									Method
+									<select
+										value={selection.method}
+										onChange={(e) => {
+											reset();
+											setSelection({ ...selection, method: e.target.value });
+										}}
+									>
+										{[
+											"get",
+											"post",
+											"put",
+											"patch",
+											"delete",
+											"head",
+											"options",
+											"trace",
+										].map((m) => (
+											<option key={m} value={m}>
+												{m.toUpperCase()}
+											</option>
+										))}
+									</select>
+								</label>
+								{selection.role === "response" && (
+									<label>
+										Response status
+										<input
+											value={selection.status}
+											onChange={(e) => {
+												reset();
+												setSelection({ ...selection, status: e.target.value });
+											}}
+										/>
+									</label>
+								)}
+							</>
+						)}
+					</>
+				)}
 				<button type="button" disabled={busy} onClick={run}>
 					{busy
 						? "Analyzing…"
-						: mode === "compare"
+						: mode === "compare" || mode === "openapi"
 							? "Analyze contracts"
 							: mode === "samples"
 								? "Compare samples"
 								: "Validate payload"}
+				</button>
+				<button
+					className="secondary"
+					type="button"
+					onClick={() => {
+						reset();
+						setMode("compare");
+						setDirection("response");
+						setBaseline(baselineDemo);
+						setCandidate(candidateDemo);
+					}}
+				>
+					Load webhook demo
 				</button>
 			</div>
 			<div className="editors">
@@ -165,7 +270,7 @@ function App() {
 					setBaseline,
 				)}
 				{editor(
-					mode === "compare"
+					mode === "compare" || mode === "openapi"
 						? "Candidate contract"
 						: mode === "samples"
 							? "Candidate sample"

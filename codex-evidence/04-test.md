@@ -1,6 +1,6 @@
 # Release-candidate verification
 
-On 2026-12-01, source commit `8c452ad` was exported with `git archive` into an empty temporary directory on Windows. The export contained neither workspace dependencies nor build outputs. Node v26.13.0 and pnpm 11.25.0 ran the following checks.
+On 2026-12-01, source commit `11843b2` was exported with `git archive` into an empty temporary directory on Windows. The export contained neither workspace dependencies nor build outputs. Node v26.13.0 and pnpm 11.25.0 ran the following checks.
 
 | Command | Observed result |
 |---|---|
@@ -19,4 +19,4 @@ On 2026-12-01, source commit `8c452ad` was exported with `git archive` into an e
 
 Chromium ran against the production site on loopback. Tests covered the seven viewport widths, keyboard focus and activation, clipboard, download, escaped text, online requests and reload state, offline comparison/validation/export, CLI report parity, worker termination and recovery, service-worker replacement, migration fixture replay and sample-only evidence. Hosted CI and other browser engines are outstanding.
 
-The original four-test build, the 25-test alpha and the 36-test check at `af42144` are earlier milestones. The archived development benchmark failures remain available in [baseline results](../benchmarks/baseline-development.json).
+The original four-test build, the 25-test alpha and the 36-test check at `5315a81` are earlier milestones. The archived development benchmark failures remain available in [baseline results](../benchmarks/baseline-development.json).

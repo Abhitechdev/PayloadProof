@@ -1,15 +1,77 @@
 import { createHash } from "node:crypto";
-import { defineConfig } from "vite";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+
+function licenseNotices(fileName: string): Plugin {
+	return {
+		name: "dependency-notices",
+		generateBundle() {
+			const notices = new Map<string, string>();
+			for (const id of this.getModuleIds()) {
+				if (!id.includes("/node_modules/") || id.startsWith("\0")) continue;
+				let dir = dirname(id.split("?")[0]);
+				while (
+					dir !== dirname(dir) &&
+					dir.replaceAll("\\", "/").includes("/node_modules/")
+				) {
+					const manifest = join(dir, "package.json");
+					if (existsSync(manifest)) {
+						const pkg = JSON.parse(readFileSync(manifest, "utf8"));
+						if (pkg.name && pkg.version) {
+							const key = pkg.name + "@" + pkg.version;
+							const license = [
+								"LICENSE",
+								"LICENSE.md",
+								"LICENSE.txt",
+								"License",
+							]
+								.map((n) => join(dir, n))
+								.find(existsSync);
+							if (!license) throw Error("Missing dependency notice for " + key);
+							notices.set(key, readFileSync(license, "utf8"));
+							break;
+						}
+					}
+					dir = dirname(dir);
+				}
+			}
+			if (!notices.size)
+				throw Error("Expected dependency notices for " + fileName);
+			this.emitFile({
+				type: "asset",
+				fileName,
+				source: [...notices.keys()]
+					.sort()
+					.map((key) => key + "\n" + notices.get(key))
+					.join("\n\n"),
+			});
+		},
+	};
+}
 export default defineConfig({
+	build: {
+		rollupOptions: {
+			input: {
+				workspace: fileURLToPath(new URL("./index.html", import.meta.url)),
+				guide: fileURLToPath(new URL("./guide/index.html", import.meta.url)),
+			},
+		},
+	},
+	worker: { plugins: () => [licenseNotices("worker-notices.txt")] },
 	plugins: [
 		react(),
+		licenseNotices("web-notices.txt"),
 		{
 			name: "offline-shell",
 			enforce: "post",
 			generateBundle(_options, bundle) {
 				const assets = [
 					"/",
+					"/favicon.svg",
+					"/guide/",
 					...Object.keys(bundle)
 						.sort()
 						.map((key) => "/" + key),

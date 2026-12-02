@@ -5,8 +5,17 @@ import type { AddressInfo } from "node:net";
 test("new shell activates after previous tabs close", async ({ context }) => {
 	let revision = 1;
 	const server = createServer((req, res) => {
-		const path = req.url === "/" ? "index.html" : (req.url ?? "").slice(1);
-		if (!/^(index\.html|sw\.js|assets\/[\w.-]+)$/.test(path)) {
+		const path =
+			req.url === "/"
+				? "index.html"
+				: req.url === "/guide/"
+					? "guide/index.html"
+					: (req.url ?? "").slice(1);
+		if (
+			!/^((?:guide\/)?index\.html|favicon\.svg|(?:web|worker)-notices\.txt|sw\.js|assets\/[\w.-]+)$/.test(
+				path,
+			)
+		) {
 			res.writeHead(404).end();
 			return;
 		}

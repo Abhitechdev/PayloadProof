@@ -12,7 +12,7 @@
 - Taste documents a `npx skills` installation route and shell hook; it was not executed. Its full broad visual prescriptions are not adopted because they conflict with PayloadProof's compact, product-first utility requirements.
 - The OpenAI catalog states it is deprecated in favor of the OpenAI Plugins repository. No plugin installation was attempted.
 
-Four script-free skills were created under .agents/skills in commit 268b1c6. The official quick_validate.py returned “Skill is valid!” for all four directories. Design-quality criteria were applied to seven inspected screenshots. Clean-code criteria informed removal of duplicate compatibility logic. Security criteria informed the worker, input bounds and reduced Action dependencies. Release-gate criteria informed the frozen benchmark and the distinction between local verification and hosted execution. These were applied directly in this session. Automatic discovery in a fresh chat was not tested. The existing contract and evidence skills remain in .codex/skills.
+Four script-free skills were created under .agents/skills in commit 1a86fd6. The official quick_validate.py returned “Skill is valid!” for all four directories. Design-quality criteria were applied to seven inspected screenshots. Clean-code criteria informed removal of duplicate compatibility logic. Security criteria informed the worker, input bounds and reduced Action dependencies. Release-gate criteria informed the frozen benchmark and the distinction between local verification and hosted execution. These were applied directly in this session. Automatic discovery in a fresh chat was not tested. The existing contract and evidence skills remain in .codex/skills.
 
 ## Release-session discovery
 
