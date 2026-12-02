@@ -43,6 +43,7 @@ header,
 	gap: 16px;
 }
 header {
+	flex-wrap: wrap;
 	justify-content: space-between;
 	border-bottom: 1px solid var(--line);
 	padding-bottom: 12px;
@@ -129,9 +130,12 @@ summary {
 }
 .editor {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 9px;
 }
 .editor input {
+	min-width: 0;
+	width: 100%;
 	max-width: 100%;
 	font-size: 0.875rem;
 }

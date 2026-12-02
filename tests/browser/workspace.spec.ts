@@ -65,7 +65,13 @@ for (const [width, height] of [
 			await page.evaluate(() => document.documentElement.scrollWidth),
 		).toBeLessThanOrEqual(width);
 		await page.screenshot({
-			path: "codex-evidence/screenshots/workspace-" + width + ".png",
+			path:
+				"codex-evidence/screenshots/" +
+				(process.env.PAYLOADPROOF_PUBLIC_ORIGIN
+					? "production-"
+					: "workspace-") +
+				width +
+				".png",
 			fullPage: true,
 		});
 	});
@@ -73,10 +79,12 @@ for (const [width, height] of [
 test("Offline validation, artifacts and comparison match local CLI", async ({
 	page,
 	context,
+	baseURL,
 }) => {
 	const external: string[] = [];
 	context.on("request", (r) => {
-		if (!r.url().startsWith("http://127.0.0.1:4179/")) external.push(r.url());
+		if (new URL(r.url()).origin !== new URL(baseURL!).origin)
+			external.push(r.url());
 	});
 	await page.goto("/");
 	await page.evaluate(() => navigator.serviceWorker.ready);

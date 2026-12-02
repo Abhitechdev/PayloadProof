@@ -4,7 +4,16 @@ import { readFileSync } from "node:fs";
 import type { AddressInfo } from "node:net";
 test("new shell activates after previous tabs close", async ({ context }) => {
 	let revision = 1;
+	let signalActivation!: () => void;
+	const activated = new Promise<void>((resolve) => {
+		signalActivation = resolve;
+	});
 	const server = createServer((req, res) => {
+		if (req.url === "/activated-2") {
+			res.writeHead(204).end();
+			signalActivation();
+			return;
+		}
 		const path =
 			req.url === "/"
 				? "index.html"
@@ -21,11 +30,15 @@ test("new shell activates after previous tabs close", async ({ context }) => {
 		}
 		try {
 			let body = readFileSync("apps/web/dist/" + path, "utf8");
-			if (path === "sw.js")
+			if (path === "sw.js") {
 				body = body.replace(
 					"payloadproof-",
 					"payloadproof-test" + revision + "-",
 				);
+				if (revision === 2)
+					body +=
+						"\nself.addEventListener('activate', e => e.waitUntil(fetch('/activated-2')));";
+			}
 			if (path === "index.html")
 				body = body.replace(
 					"<html ",
@@ -60,6 +73,7 @@ test("new shell activates after previous tabs close", async ({ context }) => {
 			async () => !!(await navigator.serviceWorker.ready).waiting,
 		);
 		await first.close();
+		await activated;
 		const second = await context.newPage();
 		await second.goto(origin);
 		await second.waitForFunction(async () =>

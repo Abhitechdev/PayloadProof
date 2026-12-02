@@ -2,12 +2,18 @@ import { test, expect } from "@playwright/test";
 test("online analysis, keyboard navigation and clipboard export keep user strings local", async ({
 	page,
 	context,
+	baseURL,
 }) => {
-	const origin = "http://127.0.0.1:4179";
+	const origin = new URL(baseURL!).origin;
 	await context.grantPermissions(["clipboard-read", "clipboard-write"], {
 		origin,
 	});
 	const requests: string[] = [];
+	const errors: string[] = [];
+	page.on("pageerror", (error) => errors.push(error.message));
+	page.on("console", (msg) => {
+		if (msg.type() === "error") errors.push(msg.text());
+	});
 	context.on("request", (r) => requests.push(r.method() + " " + r.url()));
 	await page.goto("/");
 	await page.keyboard.press("Tab");
@@ -38,4 +44,5 @@ test("online analysis, keyboard navigation and clipboard export keep user string
 	await expect(
 		page.getByLabel("Candidate contract", { exact: true }),
 	).not.toHaveValue(new RegExp("local-only"));
+	expect(errors).toEqual([]);
 });
