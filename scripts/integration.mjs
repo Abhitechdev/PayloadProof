@@ -13,7 +13,7 @@ const [
 	cliEntry = "packages/cli/dist/index.js",
 	actionEntry = "packages/github-action/dist/index.js",
 ] = process.argv.slice(2);
-const dir = mkdtempSync(join(tmpdir(), "payloadproof-"));
+const dir = mkdtempSync(join(tmpdir(), "PayloadProof café 統合 "));
 const file = join(dir, "candidate.json"),
 	generated = join(dir, "out.ts");
 const cli = (...args) =>
@@ -28,19 +28,21 @@ try {
 		["{", 2],
 		['{"pattern":"a"}', 3],
 	]) {
-		writeFileSync(file, candidate);
-		assert.equal(cli("compare", "fixtures/baseline.json", file).status, code);
-		const action = spawnSync(process.execPath, [actionEntry], {
-			env: {
-				...process.env,
-				INPUT_BASELINE: "fixtures/baseline.json",
-				INPUT_CANDIDATE: file,
-				INPUT_DIRECTION: "response",
-			},
-			encoding: "utf8",
-			timeout: 8000,
-		});
-		assert.equal(action.status, code, action.stderr);
+		for (const ending of ["\n", "\r\n"]) {
+			writeFileSync(file, candidate.replace("{", "{" + ending) + ending);
+			assert.equal(cli("compare", "fixtures/baseline.json", file).status, code);
+			const action = spawnSync(process.execPath, [actionEntry], {
+				env: {
+					...process.env,
+					INPUT_BASELINE: "fixtures/baseline.json",
+					INPUT_CANDIDATE: file,
+					INPUT_DIRECTION: "response",
+				},
+				encoding: "utf8",
+				timeout: 8000,
+			});
+			assert.equal(action.status, code, action.stderr);
+		}
 	}
 	for (const flag of ["--help", "--version"]) assert.equal(cli(flag).status, 0);
 	const hook = (type) =>

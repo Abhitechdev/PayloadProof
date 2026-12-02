@@ -3,11 +3,13 @@ test("online analysis, keyboard navigation and clipboard export keep user string
 	page,
 	context,
 	baseURL,
+	browserName,
 }) => {
 	const origin = new URL(baseURL!).origin;
-	await context.grantPermissions(["clipboard-read", "clipboard-write"], {
-		origin,
-	});
+	if (browserName === "chromium")
+		await context.grantPermissions(["clipboard-read", "clipboard-write"], {
+			origin,
+		});
 	const requests: string[] = [];
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
@@ -17,7 +19,14 @@ test("online analysis, keyboard navigation and clipboard export keep user string
 	context.on("request", (r) => requests.push(r.method() + " " + r.url()));
 	await page.goto("/");
 	await page.keyboard.press("Tab");
-	await expect(page.getByRole("button", { name: "Dark theme" })).toBeFocused();
+	const theme = page.getByRole("button", { name: "Dark theme" });
+	if (browserName === "webkit") {
+		// WebKit's default tab traversal varies by platform. Exercise activation directly.
+		await theme.focus();
+	}
+	await expect(theme).toBeFocused();
+	await page.keyboard.press("Enter");
+	await expect(theme).toHaveAttribute("aria-pressed", "true");
 	const literal = "<payloadproof-example>local-only</payloadproof-example>";
 	await page
 		.getByLabel("Trusted baseline", { exact: true })
@@ -31,10 +40,19 @@ test("online analysis, keyboard navigation and clipboard export keep user string
 	expect(await page.locator("payloadproof-example").count()).toBe(0);
 	await page.getByText("report.json", { exact: true }).click();
 	await page.getByRole("button", { name: "Copy report.json" }).click();
-	expect(
-		JSON.parse(await page.evaluate(() => navigator.clipboard.readText()))
-			.findings[0].proof,
-	).toBe(literal);
+	await expect(page.getByRole("status")).toHaveText("Copied report.json");
+	if (browserName === "chromium") {
+		expect(
+			await page.evaluate(async (marker) => {
+				const expected =
+					document.querySelector("details[open] pre")?.textContent;
+				return (
+					!!expected?.includes(marker) &&
+					(await navigator.clipboard.readText()) === expected
+				);
+			}, literal),
+		).toBe(true);
+	}
 	expect(
 		requests.every(
 			(r) => r.startsWith("GET " + origin + "/") && !r.includes("local-only"),

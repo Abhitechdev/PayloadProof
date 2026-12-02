@@ -3,19 +3,28 @@ on: [pull_request, push, workflow_dispatch]
 permissions: { contents: read }
 jobs:
   test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, windows-11-arm, macos-15-intel, macos-15]
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with: { node-version: 24 }
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with: { version: 11.25.0 }
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm test
+      - run: node scripts/evaluation.mjs
       - run: pnpm benchmark
       - run: node benchmarks/run.mjs holdout holdout.json
       - run: git diff --exit-code -- benchmarks/results.json benchmarks/holdout.json
@@ -55,7 +64,11 @@ jobs:
         run: |
           npm pack ./release/cli --pack-destination release
           npm install --offline --no-audit --no-fund --prefix "$RUNNER_TEMP/consumer" ./release/payloadproof-cli-0.1.0-rc.1.tgz
-          "$RUNNER_TEMP/consumer/node_modules/.bin/payloadproof" --version
-          "$RUNNER_TEMP/consumer/node_modules/.bin/payloadproof" compare fixtures/baseline.json fixtures/compatible.json
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm browser
+          launcher="$RUNNER_TEMP/consumer/node_modules/.bin/payloadproof"
+          if [[ "$RUNNER_OS" == "Windows" ]]; then launcher="$RUNNER_TEMP/consumer/payloadproof"; fi
+          "$launcher" --version
+          "$launcher" compare fixtures/baseline.json fixtures/compatible.json
+      - if: matrix.runner == 'ubuntu-latest'
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - if: matrix.runner == 'ubuntu-latest'
+        run: pnpm browser

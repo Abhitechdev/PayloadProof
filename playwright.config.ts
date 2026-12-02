@@ -3,6 +3,10 @@ const publicOrigin = process.env.PAYLOADPROOF_PUBLIC_ORIGIN;
 export default defineConfig({
 	testDir: "tests/browser",
 	testIgnore: publicOrigin ? ["**/update.spec.ts"] : [],
+	projects: ["chromium", "firefox", "webkit"].map((name) => ({
+		name,
+		use: { browserName: name as "chromium" | "firefox" | "webkit" },
+	})),
 	workers: 1,
 	reporter: "list",
 	webServer: publicOrigin

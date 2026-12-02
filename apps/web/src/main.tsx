@@ -28,11 +28,13 @@ function App() {
 		[busy, setBusy] = useState(false),
 		[error, setError] = useState("");
 	const [result, setResult] = useState<Result>();
+	const [copied, setCopied] = useState("");
 	const current = useRef<Worker | null>(null);
 	useEffect(() => {
 		document.documentElement.dataset.theme = dark ? "dark" : "light";
 	}, [dark]);
 	function reset() {
+		setCopied("");
 		current.current?.terminate();
 		current.current = null;
 		setBusy(false);
@@ -67,6 +69,30 @@ function App() {
 			finish("Worker could not complete analysis.");
 		};
 		worker.postMessage({ baseline, candidate, direction, mode, selection });
+	}
+	async function copy(name: string, body: string) {
+		setCopied("");
+		const trigger = document.activeElement;
+		try {
+			await navigator.clipboard.writeText(body);
+		} catch {
+			const buffer = document.createElement("textarea");
+			buffer.value = body;
+			buffer.style.position = "fixed";
+			buffer.style.opacity = "0";
+			document.body.append(buffer);
+			buffer.select();
+			try {
+				if (!document.execCommand("copy")) throw Error();
+			} catch {
+				setError("Clipboard unavailable. Use Download.");
+				return;
+			} finally {
+				buffer.remove();
+				if (trigger instanceof HTMLElement) trigger.focus();
+			}
+		}
+		setCopied(name);
 	}
 	function download(name: string, body: string) {
 		const href = URL.createObjectURL(new Blob([body], { type: "text/plain" }));
@@ -123,8 +149,8 @@ function App() {
 			</header>
 			<h1>Contract workspace</h1>
 			<p>
-				Compare the requests a server accepts or the responses a consumer can
-				read. Both inputs stay in this browser.
+				Will an API change break an existing client? Analyze the payment example
+				below, or upload your own contracts. Both inputs stay in this browser.
 			</p>
 			<div className="toolbar">
 				<label>
@@ -296,9 +322,14 @@ function App() {
 											</code>
 											<p>{f.message}</p>
 											{Object.hasOwn(f, "proof") && (
-												<pre>
-													Verified witness: {JSON.stringify(f.proof, null, 2)}
-												</pre>
+												<>
+													<p>
+														{result.report.direction === "request"
+															? "Baseline accepts this request. Candidate rejects it."
+															: "Candidate accepts this output. Baseline rejects it."}
+													</p>
+													<pre>{JSON.stringify(f.proof, null, 2)}</pre>
+												</>
 											)}
 										</div>
 									</li>
@@ -311,6 +342,7 @@ function App() {
 				</div>
 				<div className="panel">
 					<h2>Artifacts</h2>
+					<p role="status">{copied && "Copied " + copied}</p>
 					{!result && <p>Generated files appear after analysis.</p>}
 					{result?.generationError && <p>{result.generationError}</p>}
 					{Object.entries(result?.artifacts ?? {}).map(([name, body]) => (
@@ -320,16 +352,7 @@ function App() {
 							<button type="button" onClick={() => download(name, body)}>
 								Download {name}
 							</button>{" "}
-							<button
-								type="button"
-								onClick={() =>
-									navigator.clipboard
-										.writeText(body)
-										.catch(() =>
-											setError("Clipboard unavailable. Use Download."),
-										)
-								}
-							>
+							<button type="button" onClick={() => void copy(name, body)}>
 								Copy {name}
 							</button>
 						</details>

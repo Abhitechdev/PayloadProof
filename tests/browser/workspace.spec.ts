@@ -64,16 +64,17 @@ for (const [width, height] of [
 		expect(
 			await page.evaluate(() => document.documentElement.scrollWidth),
 		).toBeLessThanOrEqual(width);
-		await page.screenshot({
-			path:
-				"codex-evidence/screenshots/" +
-				(process.env.PAYLOADPROOF_PUBLIC_ORIGIN
-					? "production-"
-					: "workspace-") +
-				width +
-				".png",
-			fullPage: true,
-		});
+		if (test.info().project.name === "chromium")
+			await page.screenshot({
+				path:
+					"codex-evidence/screenshots/" +
+					(process.env.PAYLOADPROOF_PUBLIC_ORIGIN
+						? "production-"
+						: "workspace-") +
+					width +
+					".png",
+				fullPage: true,
+			});
 	});
 }
 test("Offline validation, artifacts and comparison match local CLI", async ({

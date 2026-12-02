@@ -1,0 +1,85 @@
+[
+  {
+    "id": "delivery-outcomes",
+    "direction": "response",
+    "baseline": {
+      "type": "string",
+      "enum": [
+        "received",
+        "delivered"
+      ]
+    },
+    "candidate": {
+      "type": "string",
+      "enum": [
+        "received",
+        "delivered",
+        "returned"
+      ]
+    },
+    "expected": "breaking",
+    "example": "returned"
+  },
+  {
+    "id": "warehouse-batch-request",
+    "direction": "request",
+    "baseline": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "maxItems": 20
+    },
+    "candidate": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "maxItems": 5
+    },
+    "expected": "breaking",
+    "example": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "quantity-response",
+    "direction": "response",
+    "baseline": {
+      "type": "number"
+    },
+    "candidate": {
+      "type": "integer"
+    },
+    "expected": "pass"
+  },
+  {
+    "id": "quantity-request",
+    "direction": "request",
+    "baseline": {
+      "type": "number"
+    },
+    "candidate": {
+      "type": "integer"
+    },
+    "expected": "breaking",
+    "example": 1.5
+  },
+  {
+    "id": "reference-code-pattern",
+    "direction": "response",
+    "baseline": {
+      "type": "string"
+    },
+    "candidate": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "expected": "incomplete"
+  }
+]

@@ -1,0 +1,11 @@
+openapi: 3.1.0
+info: {title: Inventory demo, version: '1'}
+paths:
+  /inventory:
+    post:
+      responses:
+        '200':
+          description: Available units
+          content:
+            application/json:
+              schema: {type: integer}

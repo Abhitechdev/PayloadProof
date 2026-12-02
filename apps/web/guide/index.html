@@ -15,10 +15,12 @@
 <body><main class="guide">
   <header><strong>PayloadProof</strong><a href="/">Contract workspace</a></header>
   <h1>Usage guide</h1>
+  <h2>Try the payment example</h2>
+  <p>In the workspace, select Analyze contracts. Find the new refunded status and read the complete response that an existing consumer would reject. Open regression.json to download that example with both schemas.</p>
   <h2>Choose the contract direction</h2>
   <p>For a request, an existing client's payload must still pass the candidate schema. For a response or webhook, the existing consumer must accept everything the candidate can emit. Select the direction before analyzing the two contracts.</p>
   <h2>Read a finding</h2>
-  <p>Open a breaking finding and inspect its complete JSON witness. The source schema accepted that value and the receiving schema rejected it. Download regression.json to replay those two outcomes. The migration checklist lists the affected rules and paths.</p>
+  <p>Find a breaking result and inspect its complete JSON witness. The source schema accepted that value and the receiving schema rejected it. Download regression.json to replay those two outcomes. The migration checklist lists the affected rules and paths.</p>
   <h2>Choose an input mode</h2>
   <p>Use Schema comparison for two explicit JSON contracts. Validate payload checks one value against a schema. Compare payload samples infers observed shapes and leaves compatibility unresolved. OpenAPI body comparison reads a JSON or YAML document on each side. Select the same operation and status, or name a 3.1 POST webhook delivery.</p>
   <h2>Supported scope</h2>
@@ -27,5 +29,6 @@
   <p>Open the workspace online once so its service worker can cache the application. Inputs stay in page memory. Copy and Download export only the artifact you select.</p>
   <h2>Benchmark evidence</h2>
   <p>250/250 independently specified benchmark classifications matched within the documented schema subset and its explicit exclusions. The family-split holdout matched 50/50. The benchmark includes 100 breaking, 75 warning, 50 safe and 25 unsupported cases. Every expected break had a witness. Separate AJV validators replayed 168/168 emitted witnesses. Related cases share schema families, so these counts describe this corpus.</p>
+  <p><a href="https://github.com/Abhitechdev/PayloadProof">Source on GitHub</a> · <a href="https://github.com/Abhitechdev/PayloadProof/issues/new/choose">Report a bug or request a feature</a></p>
   <p><a href="/web-notices.txt">Application licenses</a> · <a href="/worker-notices.txt">Analysis worker licenses</a></p>
 </main></body></html>
