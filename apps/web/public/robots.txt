@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://payloadproof.vercel.app/sitemap.xml

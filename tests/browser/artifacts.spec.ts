@@ -1,5 +1,31 @@
 import { test, expect } from "@playwright/test";
 import { validatePayload } from "../../packages/core/dist/index.js";
+import { readFile } from "node:fs/promises";
+
+test("downloads the displayed TypeScript, Zod, migration and regression artifacts", async ({
+	page,
+}) => {
+	await page.goto("/");
+	await page.getByRole("button", { name: "Analyze contracts" }).click();
+	for (const name of [
+		"contract.ts",
+		"validator.ts",
+		"migration.txt",
+		"regression.json",
+	]) {
+		const artifact = page
+			.locator("details")
+			.filter({ has: page.getByText(name, { exact: true }) });
+		await artifact.locator("summary").click();
+		const expected = await artifact.locator("pre").textContent();
+		const saving = page.waitForEvent("download");
+		await artifact.getByRole("button", { name: "Download " + name }).click();
+		const download = await saving;
+		expect(download.suggestedFilename()).toBe(name);
+		expect(await readFile((await download.path())!, "utf8")).toBe(expected);
+		expect(expected?.length).toBeGreaterThan(0);
+	}
+});
 
 test("migration files replay both contracts and samples only report observations", async ({
 	page,
