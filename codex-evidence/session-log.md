@@ -10,3 +10,5 @@
 - Reproduced malformed OpenAPI input handling, hardened normalization and ran the packaged CLI and Action in `5315a81`.
 - Corrected single-payload proof labeling, added sample inference and browser migration/fixture export, exercised webhook CLI selection and normalized launcher line endings in `11843b2`.
 - Rebuilt that revision from a clean source export, installed the archive offline, checked its hash against the workspace build, inspected all seven screenshots and completed the research and release evidence. [Results](04-test.md)
+
+- 2026-12-02. Verified a restricted local backup, sanitized one retired browser path with owner approval and updated historical references. Created the private repository, verified source fe3f0c4 from a clean export and pushed only master with Actions disabled at the owner's request. [Audit](history-sanitization.md)

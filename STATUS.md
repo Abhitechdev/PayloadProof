@@ -1,11 +1,9 @@
-# Local release candidate v0.1.0-rc.1
+# Release candidate v0.1.0-rc.1
 
-**Stage** — Ship and Automate. Local verification passed on source commit `11843b2` on 2026-12-01. The CLI archive built from the working tree and from an isolated export of that commit had identical SHA-256 hashes.
+**Private publication verified.** GitHub returned source commit `fe3f0c4963380029edc693538abd49b475b9ad64` for master after the first push. Only the sanitized branch was pushed. [Private repository](https://github.com/Abhitechdev/PayloadProof) · [History audit](codex-evidence/history-sanitization.md)
 
-**Verified** — Fresh frozen dependency installation, production build, lint, type checks, 38 core tests, eight compiled TypeScript/Zod pairs, 288 validator comparisons and 12 Chromium tests. The development and packaged CLI and Action entry points returned 0/1/2/3 as expected. A clean-prefix offline install ran the archived CLI. [Commands and results](codex-evidence/04-test.md) · [Package and checksum](codex-evidence/07-ship.md)
+**Local verification on 2026-12-02.** A fresh export of that revision passed frozen offline installation, production build, lint, all workspace type checks, 38 core tests, eight generated module pairs, 288 validator comparisons, and 14 Chromium tests. CLI/Action exits 0/1/2/3 passed for both development and packaged entry points. A clean-prefix offline install reproduced the breaking response. The registry audit reported zero advisories. [Test evidence](codex-evidence/04-test.md) · [Current archive checksum](codex-evidence/07-ship.md)
 
-**Correctness** — The frozen corpus classified 250/250 cases as expected. All 100 expected breaks had a witness and 168/168 emitted witnesses replayed correctly. The holdout contained 50 cases from reserved families. [Methodology and limitations](docs/benchmark-methodology.md)
+**Benchmark.** 250/250 classifications matched, including 50/50 holdout cases. Each of 100 expected breaks had a witness and 168/168 emitted witnesses replayed. These counts cover the frozen corpus. [Methodology](docs/benchmark-methodology.md)
 
-**Next decision** — Owner authorization to create and push the private repository and deploy the public static site on a free host. Hosted CI and public-site smoke tests follow publication. npm publication and repository visibility changes require separate authorization.
-
-**Scope** — Exact validation and proof claims apply to the documented contract subset. Sample comparisons describe observations. The local verification environment was Windows with Chromium and an existing dependency cache. Other browsers and hosted Linux execution remain unverified. [Supported inputs](docs/supported-schema-subset.md)
+**External verification pending.** The owner requested a billing hold. GitHub Actions is disabled at the repository level and GitHub returned zero runs after publication. Vercel reported Hobby for the intended team. Public deployment, production screenshots, URL-dependent SEO and the final competition readiness decision await a passing hosted Linux run. The owner retains control of repository visibility, npm publication and submission.

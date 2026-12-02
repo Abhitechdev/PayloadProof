@@ -30,3 +30,5 @@ The frozen corpus has 250 labeled cases. The engine detected 100/100 expected br
 ## Reproduce a regression
 
 In the browser, analyze the preloaded payment contracts and open **regression.json**. Each case includes a complete payload and its expected result under both contracts. Download **migration.txt** to carry the affected paths into a review. With raw examples, select **Compare payload samples** to see the observed shapes. Use explicit contracts to establish compatibility. [Three-minute demo](docs/demo-script.md)
+
+Open **OpenAPI body comparison** to select inline JSON bodies from JSON or YAML documents, or use **Load webhook demo** to restore the example. **Usage guide** opens the cached documentation. The source repository is private during external release verification. [Release status](STATUS.md)

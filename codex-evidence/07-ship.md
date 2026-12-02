@@ -10,4 +10,10 @@ The workspace archive and the archive from the clean export had the same SHA-256
 765910411fbd34b2263075b21de5b46c97e58e744b0ae5c7aeb01bbb786bec30
 ```
 
-A fresh offline install reported version `0.1.0-rc.1`. Running the installed binary against the enum-expansion example returned exit 1 and the witness `"refunded"`. The [test record](04-test.md) contains the commands. The Git repository has local commits. GitHub publication, hosted verification, public deployment and npm publication are pending owner decisions.
+A fresh offline install reported version `0.1.0-rc.1`. Running the installed binary against the enum-expansion example returned exit 1 and the witness `"refunded"`. The [test record](04-test.md) contains the commands. The Git repository has local commits. The dated entry below records the subsequent private publication.
+
+## Private GitHub publication, 2026-12-02
+
+The authenticated CLI and connector identified Abhitechdev. The repository was created private and received only the sanitized master branch. GitHub independently returned `fe3f0c4963380029edc693538abd49b475b9ad64` as its head. The untouched backup bundle is local. [Private repository](https://github.com/Abhitechdev/PayloadProof) · [Published source](https://github.com/Abhitechdev/PayloadProof/commit/fe3f0c4963380029edc693538abd49b475b9ad64) · [History audit](history-sanitization.md)
+
+The rebuilt five-file CLI archive for this revision includes the restored license text. SHA-256 is `3ebda1b2024353b2565996d5f4df17ca4583c714fe4bdf1542cdc6b33b591adb`. This supersedes the earlier local artifact above. An independent prefix installed it offline and reproduced the verified break. Vercel returned the Hobby plan for the selected team. Hobby is intended for personal, non-commercial use. Deployment of this free personal developer tool is gated on hosted CI. [Vercel plan](https://vercel.com/docs/plans/hobby)

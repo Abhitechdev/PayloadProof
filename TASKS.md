@@ -9,5 +9,6 @@
 | R5 | Review | P0 | R4 | VERIFIED | Seven screenshot widths inspected, privacy and offline workflows tested. [Review](codex-evidence/05-review.md) |
 | R6 | Document | P0 | R4 | VERIFIED | Usage, scope, benchmark and demo linked in [README](README.md). |
 | R7 | Ship locally | P0 | R5, R6 | VERIFIED | Clean source export and offline CLI install, version, breaking exit and archive hash. [Ship](codex-evidence/07-ship.md) |
-| R8 | Publish | P0 | R7, owner approval | BLOCKED | Push private repository and deploy public site after approval. |
-| R9 | Automate | P0 | R8 | IMPLEMENTED | Read-only workflow prepared. First hosted result and public URL checks pending. [Automate](codex-evidence/08-automate.md) |
+| R8 | Publish privately | P0 | R7, owner approval | VERIFIED | Sanitized source pushed and remote commit verified. [Ship](codex-evidence/07-ship.md) |
+| R9 | Hosted Linux CI | P0 | R8, billing verification | BLOCKED | Repository Actions paused at the owner's request. [Automate](codex-evidence/08-automate.md) |
+| R10 | Public deployment and review | P0 | Passing R9 | BLOCKED | Free Vercel deployment, public browser checks, canonical metadata and submission links follow hosted verification. |
