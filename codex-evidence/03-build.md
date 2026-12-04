@@ -24,4 +24,8 @@ OpenAPI support is intentionally restricted to tested inline OpenAPI 3.0/3.1 JSO
 
 ## Release implementation
 
-The four-test result above is the initial build milestone. Commit `1a86fd6` froze the independently labeled benchmark, `8273507` integrated the bounded engine and release tools, `5315a81` tightened OpenAPI parsing and verified packaged entry points, and `11843b2` added sample observation and replayable migration exports. [Final verification](04-test.md)
+The four-test result above is the initial build milestone. Commit `11760bb` froze the independently labeled benchmark, `31211b1` integrated the bounded engine and release tools, `ffaaed6` tightened OpenAPI parsing and verified packaged entry points, and `efe5428` added sample observation and replayable migration exports. [Final verification](04-test.md)
+
+## Public release implementation
+
+Commit `12b0796` added the six-runner matrix, three browser projects, first-use and witness guidance, issue templates and an external evaluator corpus. Commit `5c926a8` fixed Windows installation checks and native clipboard line endings. Commit `483fbe3` orders assets when hashing the service-worker cache and includes the favicon in the cache version. [Public release report](release-verification.md)

@@ -1,6 +1,16 @@
 # Codex lifecycle evidence
-[Understand](01-understand.md) · [Plan](02-plan.md) · [Build](03-build.md) · [Test](04-test.md) · [Review](05-review.md) · [Document](06-document.md) · [Ship](07-ship.md) · [Automate](08-automate.md).
 
-Historical entries describe the revision tested at the time. For release-candidate results, consult [benchmark results](../benchmarks/results.json), [methodology](../docs/benchmark-methodology.md) and [current status](../STATUS.md).
+| Stage | Evidence |
+|---|---|
+| [Understand](01-understand.md) | Problem scenarios, prior art, program and submission requirements |
+| [Plan](02-plan.md) | Compatibility direction, bounded support and acceptance criteria |
+| [Build](03-build.md) | Shared engine, browser, CLI and Action |
+| [Test](04-test.md) | Frozen corpus, validator parity, platform matrix and browsers |
+| [Review](05-review.md) | Privacy findings, first-use review and responsive screenshots |
+| [Document](06-document.md) | User guide, five-minute evaluation and competition materials |
+| [Ship](07-ship.md) | Local package, public source and Vercel Hobby deployment |
+| [Automate](08-automate.md) | Public CI and regression checks |
 
-[Private publication and history audit](history-sanitization.md) · [Private source repository](https://github.com/Abhitechdev/PayloadProof). The release report records hosted Linux CI, the public deployment, seven live viewport captures and the offline shell upgrade. [Release verification](release-verification.md)
+[Final verification](release-verification.md) · [Public CI](https://github.com/Abhitechdev/PayloadProof/actions/runs/47274827878) · [Live site](https://payloadproof.vercel.app/) · [History privacy audit](history-sanitization.md) · [Skills and capabilities](skills-used.md)
+
+Dated entries describe the revision tested at the time. The final report and public CI supply independently accessible evidence for the release. Earlier CI logs remain with the original private archive.

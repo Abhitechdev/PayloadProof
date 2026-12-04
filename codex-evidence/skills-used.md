@@ -12,8 +12,12 @@
 - Taste documents a `npx skills` installation route and shell hook; it was not executed. Its full broad visual prescriptions are not adopted because they conflict with PayloadProof's compact, product-first utility requirements.
 - The OpenAI catalog states it is deprecated in favor of the OpenAI Plugins repository. No plugin installation was attempted.
 
-Four script-free skills were created under .agents/skills in commit 1a86fd6. The official quick_validate.py returned “Skill is valid!” for all four directories. Design-quality criteria were applied to seven inspected screenshots. Clean-code criteria informed removal of duplicate compatibility logic. Security criteria informed the worker, input bounds and reduced Action dependencies. Release-gate criteria informed the frozen benchmark and the distinction between local verification and hosted execution. These were applied directly in this session. Automatic discovery in a fresh chat was not tested. The existing contract and evidence skills remain in .codex/skills.
+Four script-free skills were created under .agents/skills in commit 11760bb. The official quick_validate.py returned “Skill is valid!” for all four directories. Design-quality criteria were applied to seven inspected screenshots. Clean-code criteria informed removal of duplicate compatibility logic. Security criteria informed the worker, input bounds and reduced Action dependencies. Release-gate criteria informed the frozen benchmark and the distinction between local verification and hosted execution. These were applied directly in this session. Automatic discovery in a fresh chat was not tested. The existing contract and evidence skills remain in .codex/skills.
 
 ## Release-session discovery
 
 The host skill catalog listed all six PayloadProof skills. A filesystem check found the four project skills in `.agents/skills` and the contract and evidence skills in `.codex/skills`. The requested UI/UX Pro Max, Taste, Anti-Slop, Ponytail and Playwright skills were absent from the catalog and the project/user skill-directory check. Playwright 1.65.1 was installed and executed as a test dependency. The release pass used the project contract, evidence, design-quality and release-gate instructions directly.
+
+## Public hardening
+
+The session applied the repository security, design-quality, evidence and release-gate instructions, and the Vercel deployment/CI skill. Browser execution used the Playwright dependency. Codex ran shell and Git commands, inspected actual provider responses and reviewed production screenshots. The host identified this assistant as Codex based on GPT-6.

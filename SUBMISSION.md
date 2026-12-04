@@ -1,11 +1,23 @@
-# PayloadProof — Offline-First API Contract Regression Guard with Verified Breaking-Change Detection
+# PayloadProof — offline API contract regression guard
 
-**v0.1.0-rc.1** compares directional API contracts and returns a complete JSON value that reproduces a verified break. The browser app, CLI and GitHub Action share the same engine. The browser exports TypeScript, Zod validators, migration checklists and replayable regression fixtures. [Public website](https://payloadproof.vercel.app/) · [Usage guide](https://payloadproof.vercel.app/guide/)
+PayloadProof compares two versions of an API contract in the direction data actually travels. When it finds a break, it provides a complete JSON payload that the source accepts and the receiver rejects. The browser, CLI and GitHub Action use the same engine. [Five-minute walkthrough](docs/evaluation-guide.md)
 
-The release matched 250/250 classifications on its frozen corpus. All 100 expected breaks had a witness, and separate validators replayed 168/168 emitted witnesses. Hosted Ubuntu CI passed, and 14 Chromium cases passed on the public site. The benchmark and browser support boundaries are documented. [Verification report](codex-evidence/release-verification.md) · [Methodology](docs/benchmark-methodology.md) · [Supported inputs](docs/supported-schema-subset.md)
+## Submission form
 
-The source, CI logs and lifecycle evidence currently require repository access. The entrant controls reviewer access, eligibility and attendance verification, personal fields and submission. [Private repository](https://github.com/Abhitechdev/PayloadProof) · [Hosted CI](https://github.com/Abhitechdev/PayloadProof/actions/runs/46894359810) · [Desktop screenshot](codex-evidence/screenshots/production-1440.png)
+| Required field | Value or owner action |
+|---|---|
+| Name | Entrant supplies their name privately. |
+| Codex Account Email | Entrant enters the address used for Codex registration. |
+| Workshop Attendance Date | Entrant supplies the actual date and checks their one-month deadline. |
+| Project Title | PayloadProof — Offline API Contract Regression Guard |
+| GitHub Repository Link | [Public source, history, AGENTS.md and tests](https://github.com/Abhitechdev/PayloadProof) |
+| Codex Evidence Pack Link | [Eight lifecycle records](https://github.com/Abhitechdev/PayloadProof/tree/master/codex-evidence) |
+| Live Project URL / Runnable Release Link | [Live workspace](https://payloadproof.vercel.app/) |
 
-[Understand](codex-evidence/01-understand.md) · [Plan](codex-evidence/02-plan.md) · [Build](codex-evidence/03-build.md) · [Test](codex-evidence/04-test.md) · [Review](codex-evidence/05-review.md) · [Document](codex-evidence/06-document.md) · [Ship](codex-evidence/07-ship.md) · [Automate](codex-evidence/08-automate.md)
+The form requires an individual, new project begun during the entrant's challenge window, all eight lifecycle stages, accessible source and history, and a live or runnable project. It excludes confidential employer code, customer data and credentials. The program page describes an invitation for working software professionals with at least one year of full-time experience. The entrant must confirm their own eligibility, attendance, individual authorship, timing and right to publish before submitting. The personal fields and submission are under the entrant's control. [Official program](https://www.geeksforgeeks.org/build-with-codex) · [Official form](https://docs.google.com/forms/d/e/1FAIpQLScmhNGybHj5MBDIqfYy_u_bZWBR7xec9_VbiInaSVbRYESVjg/viewform)
 
-Codex used Git, the GitHub and Vercel tools, PowerShell, TypeScript, AJV, Vitest, Playwright and direct screenshot inspection. The CLI archive and checksum are recorded in [Ship](codex-evidence/07-ship.md).
+## Technical evidence
+
+The frozen benchmark matched 250/250 labels. All 100 expected breaks produced witnesses and 168/168 witnesses replayed. Five subsequent evaluation cases are tracked separately. The release report records the supported platforms, browser checks, release version and limitations. [Release verification](codex-evidence/release-verification.md) · [Public CI](https://github.com/Abhitechdev/PayloadProof/actions/runs/47274827878) · [Demo script](docs/demo-script.md)
+
+Codex used the shell, Git, GitHub CLI, Vercel CLI, source editing, Playwright and screenshot inspection. This hardening session identified the assistant as Codex based on GPT-6. Earlier sessions did not record a verifiable model variant. Available skills and actual use are recorded separately. [Skills audit](codex-evidence/skills-used.md) · [Architectural decision](docs/architecture-decisions/001-direction-and-witnesses.md)
