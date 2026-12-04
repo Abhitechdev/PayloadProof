@@ -34,7 +34,7 @@ function show(report: Report, machine: boolean) {
 }
 const cli = new Command()
 	.name("payloadproof")
-	.version("0.1.0-rc.1")
+	.version("0.1.0")
 	.exitOverride();
 cli
 	.command("compare <baseline> <candidate>")

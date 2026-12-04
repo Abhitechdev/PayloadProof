@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with: { node-version: 24 }
+      - name: Verify runtime architecture on the selected runner
+        run: node -e "const expected = process.env.RUNNER_ARCH.toLowerCase(); console.log(process.platform, process.arch); if (process.arch !== expected) process.exit(1)"
       - uses: pnpm/action-setup@v6
         with: { version: 11.25.0 }
       - run: pnpm install --frozen-lockfile
@@ -65,9 +67,9 @@ jobs:
           npm pack ./release/cli --pack-destination release
           prefix="$RUNNER_TEMP/consumer"
           if [[ "$RUNNER_OS" == "Windows" ]]; then prefix="$(cygpath -u "$RUNNER_TEMP")/consumer"; fi
-          npm install --offline --no-audit --no-fund --prefix "$prefix" ./release/payloadproof-cli-0.1.0-rc.1.tgz
+          npm install --offline --no-audit --no-fund --prefix "$prefix" ./release/payloadproof-cli-0.1.0.tgz
           launcher="$prefix/node_modules/.bin/payloadproof"
-          "$launcher" --version
+          test "$("$launcher" --version)" = "0.1.0"
           "$launcher" compare fixtures/baseline.json fixtures/compatible.json
       - if: matrix.runner == 'ubuntu-latest'
         run: pnpm exec playwright install --with-deps chromium firefox webkit

@@ -77,8 +77,11 @@ export default defineConfig({
 						.map((key) => "/" + key),
 				];
 				const hash = createHash("sha256").update(JSON.stringify(assets));
-				for (const file of Object.values(bundle))
+				for (const key of Object.keys(bundle).sort()) {
+					const file = bundle[key];
 					hash.update(file.type === "chunk" ? file.code : file.source);
+				}
+				hash.update(readFileSync(new URL("./public/favicon.svg", import.meta.url)));
 				const cache = "payloadproof-" + hash.digest("hex").slice(0, 16);
 				this.emitFile({
 					type: "asset",
