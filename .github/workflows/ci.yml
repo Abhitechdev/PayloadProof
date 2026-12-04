@@ -63,9 +63,10 @@ jobs:
       - name: Install standalone CLI offline
         run: |
           npm pack ./release/cli --pack-destination release
-          npm install --offline --no-audit --no-fund --prefix "$RUNNER_TEMP/consumer" ./release/payloadproof-cli-0.1.0-rc.1.tgz
-          launcher="$RUNNER_TEMP/consumer/node_modules/.bin/payloadproof"
-          if [[ "$RUNNER_OS" == "Windows" ]]; then launcher="$RUNNER_TEMP/consumer/payloadproof"; fi
+          prefix="$RUNNER_TEMP/consumer"
+          if [[ "$RUNNER_OS" == "Windows" ]]; then prefix="$(cygpath -u "$RUNNER_TEMP")/consumer"; fi
+          npm install --offline --no-audit --no-fund --prefix "$prefix" ./release/payloadproof-cli-0.1.0-rc.1.tgz
+          launcher="$prefix/node_modules/.bin/payloadproof"
           "$launcher" --version
           "$launcher" compare fixtures/baseline.json fixtures/compatible.json
       - if: matrix.runner == 'ubuntu-latest'

@@ -48,7 +48,7 @@ test("online analysis, keyboard navigation and clipboard export keep user string
 					document.querySelector("details[open] pre")?.textContent;
 				return (
 					!!expected?.includes(marker) &&
-					(await navigator.clipboard.readText()) === expected
+					(await navigator.clipboard.readText()).replaceAll("\r\n", "\n") === expected
 				);
 			}, literal),
 		).toBe(true);
