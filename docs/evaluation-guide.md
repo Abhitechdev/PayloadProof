@@ -8,7 +8,7 @@
 | 3–4 min | Select **OpenAPI body comparison**, upload the two inventory files below and select POST, /inventory, response 200. | A fractional quantity in the new response reproduces the break. |
 | 4–5 min | In schema comparison, compare a string baseline with `{"type":"string","pattern":"^[A-Z]{3}$"}`. Then reload offline after installing the shell. | The pattern is outside the supported subset. Confirm incomplete analysis and try a second comparison offline. |
 
-[Live workspace](https://payloadproof.vercel.app/) · [Inventory baseline](../fixtures/evaluation/baseline.yaml) · [Inventory candidate](../fixtures/evaluation/candidate.yaml)
+[Live workspace](https://payloadproof.vercel.app/workspace/) · [Inventory baseline](../fixtures/evaluation/baseline.yaml) · [Inventory candidate](../fixtures/evaluation/candidate.yaml)
 
 ## Terminal and pull-request checks
 

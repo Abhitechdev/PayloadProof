@@ -21,3 +21,8 @@ The host skill catalog listed all six PayloadProof skills. A filesystem check fo
 ## Public hardening
 
 The session applied the repository security, design-quality, evidence and release-gate instructions, and the Vercel deployment/CI skill. Browser execution used the Playwright dependency. Codex ran shell and Git commands, inspected actual provider responses and reviewed production screenshots. The host identified this assistant as Codex based on GPT-6.
+
+
+## v0.2.0 redesign
+
+The Product Design index and audit skill informed direct observation of the initial desktop and phone flows. The six project skills guided design, code structure, contract semantics, privacy, release checks and evidence. Playwright ran as an installed test dependency. The third-party skill names and the standalone Playwright skill were absent from the project/user directories and host catalog. The build vendors selected SVG paths from the pinned Lucide 0.468.0 distribution with its license. Axe-core is a development-only dependency. [Audit and screenshots](../docs/design-redesign.md)

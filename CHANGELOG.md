@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.0 — public website and workspace redesign
+
+The static homepage runs a synthetic payment comparison in the shared analysis worker. The workspace at /workspace/ adds syntax-highlighted native editors, bounded drop/upload, formatting, directional proof inspection, root constraints and one-click fixture export. The guide and all three application routes are available offline after initial caching. [Design review](docs/design-redesign.md)
+
 ## 0.1.0 — 2026-12-04
 
 Public Apache-2.0 release with six verified native CLI/Action environments, three browser engines, a developer evaluation guide and issue templates. The workspace explains which contract accepts each witness, reports clipboard outcomes and serves an offline shell with a reproducible cache identifier. [Final verification](codex-evidence/release-verification.md)

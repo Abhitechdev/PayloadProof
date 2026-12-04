@@ -3,9 +3,9 @@ Don't guess compatibility. Prove it.
 
 Compare a trusted JSON Schema and a proposed change locally. For webhooks and responses, PayloadProof looks for a complete candidate output that the existing consumer rejects. For requests it checks the reverse direction. Open a finding to read the validator error and use its JSON witness as a regression fixture.
 
-[Open PayloadProof](https://payloadproof.vercel.app/) Â· [Usage guide](https://payloadproof.vercel.app/guide/) Â· [Release verification](codex-evidence/release-verification.md)
+[Website](https://payloadproof.vercel.app/) · [Open workspace](https://payloadproof.vercel.app/workspace/) · [Usage guide](https://payloadproof.vercel.app/guide/) · [Redesign evidence](docs/design-redesign.md)
 
-![Schema comparison with complete payment webhook proofs](codex-evidence/screenshots/production-1440.png)
+![PayloadProof contract workspace inspecting the payment status witness](codex-evidence/screenshots/v02/workspace-1440.png)
 
 ## Run locally
 Use Node 24 or newer and pnpm 11.25.0. From the repository root:
@@ -24,13 +24,13 @@ pnpm run pack
 npm pack ./release/cli --pack-destination release
 ```
 
-The example returns exit code 1 and the witness `"refunded"`. Install the locally built archive with `npm install ./release/payloadproof-cli-0.1.0.tgz`.
+The example returns exit code 1 and the witness `"refunded"`. Install the locally built archive with `npm install ./release/payloadproof-cli-0.2.0.tgz`.
 
 ## Evidence
-The frozen corpus has 250 labeled cases. The engine detected 100/100 expected breaks and separate AJV validators confirmed 168/168 emitted witnesses. The public release is v0.1.0. See the [benchmark methodology](docs/benchmark-methodology.md), [supported subset](docs/supported-schema-subset.md), [CLI](docs/cli.md), [Action](docs/github-action.md), [release status](STATUS.md) and [Codex evidence](codex-evidence/README.md). Licensed under Apache-2.0.
+The frozen corpus has 250 labeled cases. The engine detected 100/100 expected breaks and separate AJV validators confirmed 168/168 emitted witnesses. The v0.2.0 website uses the same shared compatibility engine. See the [benchmark methodology](docs/benchmark-methodology.md), [supported subset](docs/supported-schema-subset.md), [CLI](docs/cli.md), [Action](docs/github-action.md), [release status](STATUS.md) and [Codex evidence](codex-evidence/README.md). Licensed under Apache-2.0.
 
 ## Reproduce a regression
 
 In the browser, analyze the preloaded payment contracts and open **regression.json**. Each case includes a complete payload and its expected result under both contracts. Download **migration.txt** to carry the affected paths into a review. With raw examples, select **Compare payload samples** to see the observed shapes. Use explicit contracts to establish compatibility. [Three-minute demo](docs/demo-script.md)
 
-Open **OpenAPI body comparison** to select inline JSON bodies from JSON or YAML documents, or use **Load webhook demo** to restore the example. **Usage guide** opens the cached documentation. The source, issue tracker and lifecycle evidence are public. [Release status](STATUS.md)
+Open **OpenAPI body comparison** to select inline JSON bodies from JSON or YAML documents, or use **Load webhook demo** to restore the example. **Documentation** opens the cached documentation. The source, issue tracker and lifecycle evidence are public. [Release status](STATUS.md)
