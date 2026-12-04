@@ -67,9 +67,9 @@ jobs:
           npm pack ./release/cli --pack-destination release
           prefix="$RUNNER_TEMP/consumer"
           if [[ "$RUNNER_OS" == "Windows" ]]; then prefix="$(cygpath -u "$RUNNER_TEMP")/consumer"; fi
-          npm install --offline --no-audit --no-fund --prefix "$prefix" ./release/payloadproof-cli-0.1.0.tgz
+          npm install --offline --no-audit --no-fund --prefix "$prefix" ./release/payloadproof-cli-0.2.0.tgz
           launcher="$prefix/node_modules/.bin/payloadproof"
-          test "$("$launcher" --version)" = "0.1.0"
+          test "$("$launcher" --version)" = "0.2.0"
           "$launcher" compare fixtures/baseline.json fixtures/compatible.json
       - if: matrix.runner == 'ubuntu-latest'
         run: pnpm exec playwright install --with-deps chromium firefox webkit

@@ -4,11 +4,14 @@ test("the usage guide and license notices are reachable after an offline reload"
 	page,
 	context,
 }) => {
-	await page.goto("/");
+	await page.goto("/workspace/");
 	await page.evaluate(() => navigator.serviceWorker.ready);
 	await context.setOffline(true);
 	await page.reload();
-	await page.getByRole("link", { name: "Usage guide" }).click();
+	await page
+		.getByRole("link", { name: "Documentation", exact: true })
+		.first()
+		.click();
 	await expect(
 		page.getByRole("heading", { name: "Usage guide" }),
 	).toBeVisible();
@@ -31,7 +34,7 @@ test("uploads YAML and JSON, switches OpenAPI direction and restores the webhook
 }) => {
 	const errors: string[] = [];
 	page.on("pageerror", (err) => errors.push(err.message));
-	await page.goto("/");
+	await page.goto("/workspace/");
 	await page.getByLabel("Input mode").selectOption("openapi");
 	const body = (type: string) => ({
 		content: { "application/json": { schema: { type } } },
@@ -71,8 +74,7 @@ test("uploads YAML and JSON, switches OpenAPI direction and restores the webhook
 	await page.getByRole("button", { name: "Load webhook demo" }).click();
 	await expect(page.getByLabel("Input mode")).toHaveValue("compare");
 	await page.getByRole("button", { name: "Analyze contracts" }).click();
-	await expect(
-		page.getByRole("listitem").filter({ hasText: "/status" }),
-	).toContainText("refunded");
+	await page.getByRole("button", { name: /BREAKING.*\/status/ }).click();
+	await expect(page.locator(".proof pre").first()).toContainText("refunded");
 	expect(errors).toEqual([]);
 });

@@ -85,6 +85,7 @@ try {
 		expectedHtml,
 		"offline navigation must serve this deployment's HTML",
 	);
+	if(await fresh.getByRole("link",{name:"Open workspace"}).count()) await fresh.getByRole("link",{name:"Open workspace"}).click();
 	await fresh.getByRole("button", { name: "Analyze contracts" }).click();
 	await fresh.getByText("BREAKING", { exact: true }).first().waitFor();
 	assert.deepEqual(await keys(), [expectedCache]);

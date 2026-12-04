@@ -30,7 +30,7 @@ test("deadline terminates a busy worker and permits recovery", async ({
 			}
 		};
 	});
-	await page.goto("/");
+	await page.goto("/workspace/");
 	await page.getByRole("button", { name: "Analyze contracts" }).click();
 	await expect(page.getByRole("alert")).toContainText("time limit", {
 		timeout: 8000,
@@ -53,21 +53,20 @@ for (const [width, height] of [
 ]) {
 	test("Workspace at " + width, async ({ page }) => {
 		await page.setViewportSize({ width, height });
-		await page.goto("/");
+		await page.goto("/workspace/");
 		await page.getByRole("button", { name: "Analyze contracts" }).click();
 		await expect(
 			page.getByText("BREAKING", { exact: true }).first(),
 		).toBeVisible();
-		await expect(
-			page.locator("pre").filter({ hasText: "refunded" }).first(),
-		).toBeVisible();
+		await page.getByRole("button", { name: /BREAKING.*\/status/ }).click();
+		await expect(page.locator(".proof pre").first()).toContainText("refunded");
 		expect(
 			await page.evaluate(() => document.documentElement.scrollWidth),
 		).toBeLessThanOrEqual(width);
 		if (test.info().project.name === "chromium")
 			await page.screenshot({
 				path:
-					"codex-evidence/screenshots/" +
+					"codex-evidence/screenshots/v02/" +
 					(process.env.PAYLOADPROOF_PUBLIC_ORIGIN
 						? "production-"
 						: "workspace-") +
@@ -87,7 +86,7 @@ test("Offline validation, artifacts and comparison match local CLI", async ({
 		if (new URL(r.url()).origin !== new URL(baseURL!).origin)
 			external.push(r.url());
 	});
-	await page.goto("/");
+	await page.goto("/workspace/");
 	await page.evaluate(() => navigator.serviceWorker.ready);
 	await context.setOffline(true);
 	await page.reload();

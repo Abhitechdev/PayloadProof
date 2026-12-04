@@ -54,7 +54,7 @@ writeFileSync(
 	dir + "/package.json",
 	JSON.stringify({
 		name: "@payloadproof/cli",
-		version: "0.1.0",
+		version: "0.2.0",
 		license: "Apache-2.0",
 		bin: { payloadproof: "cli.cjs" },
 		engines: { node: ">=22" },

@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 test("downloads the displayed TypeScript, Zod, migration and regression artifacts", async ({
 	page,
 }) => {
-	await page.goto("/");
+	await page.goto("/workspace/");
 	await page.getByRole("button", { name: "Analyze contracts" }).click();
 	for (const name of [
 		"contract.ts",
@@ -30,7 +30,7 @@ test("downloads the displayed TypeScript, Zod, migration and regression artifact
 test("migration files replay both contracts and samples only report observations", async ({
 	page,
 }) => {
-	await page.goto("/");
+	await page.goto("/workspace/");
 	await page.getByRole("button", { name: "Analyze contracts" }).click();
 	const regression = page
 		.locator("details")
@@ -57,7 +57,7 @@ test("migration files replay both contracts and samples only report observations
 	await page.getByRole("button", { name: "Compare samples" }).click();
 	await expect(page.getByText("INCOMPLETE", { exact: true })).toBeVisible();
 	await expect(
-		page.getByRole("listitem").getByText(/Observed shapes differ/),
+		page.locator(".proof").getByText(/Observed shapes differ/),
 	).toBeVisible();
 	await expect(page.getByText("regression.json", { exact: true })).toHaveCount(
 		0,

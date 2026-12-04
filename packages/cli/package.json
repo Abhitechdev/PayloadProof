@@ -1,6 +1,6 @@
 {
   "name": "@payloadproof/cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "bin": {
     "payloadproof": "./dist/index.js"

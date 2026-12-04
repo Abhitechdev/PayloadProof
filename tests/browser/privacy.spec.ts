@@ -17,13 +17,23 @@ test("online analysis, keyboard navigation and clipboard export keep user string
 		if (msg.type() === "error") errors.push(msg.text());
 	});
 	context.on("request", (r) => requests.push(r.method() + " " + r.url()));
-	await page.goto("/");
-	await page.keyboard.press("Tab");
+	await page.goto("/workspace/");
 	const theme = page.getByRole("button", { name: "Dark theme" });
+	await expect(theme).toBeVisible();
+	await page.keyboard.press("Tab");
 	if (browserName === "webkit") {
-		// WebKit's default tab traversal varies by platform. Exercise activation directly.
-		await theme.focus();
+		// Native WebKit traversal may prefer form fields over links.
+		await expect(
+			page.locator(
+				"a:focus, button:focus, input:focus, select:focus, textarea:focus",
+			),
+		).toHaveCount(1);
+	} else {
+		await expect(
+			page.getByRole("link", { name: "PayloadProof home" }),
+		).toBeFocused();
 	}
+	await theme.focus();
 	await expect(theme).toBeFocused();
 	await page.keyboard.press("Enter");
 	await expect(theme).toHaveAttribute("aria-pressed", "true");
@@ -36,7 +46,7 @@ test("online analysis, keyboard navigation and clipboard export keep user string
 		.fill(JSON.stringify({ type: "string", enum: ["paid", literal] }));
 	await page.getByRole("button", { name: "Analyze contracts" }).press("Enter");
 	await expect(page.getByText("BREAKING", { exact: true })).toBeVisible();
-	await expect(page.locator("li pre")).toContainText(literal);
+	await expect(page.locator(".proof pre").first()).toContainText(literal);
 	expect(await page.locator("payloadproof-example").count()).toBe(0);
 	await page.getByText("report.json", { exact: true }).click();
 	await page.getByRole("button", { name: "Copy report.json" }).click();
@@ -48,7 +58,8 @@ test("online analysis, keyboard navigation and clipboard export keep user string
 					document.querySelector("details[open] pre")?.textContent;
 				return (
 					!!expected?.includes(marker) &&
-					(await navigator.clipboard.readText()).replaceAll("\r\n", "\n") === expected
+					(await navigator.clipboard.readText()).replaceAll("\r\n", "\n") ===
+						expected
 				);
 			}, literal),
 		).toBe(true);
