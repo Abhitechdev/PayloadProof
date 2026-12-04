@@ -2,8 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import type { Report, Direction, OpenApiSelection } from "@payloadproof/core";
 import "./style.css";
-if (location.protocol !== "file:" && "serviceWorker" in navigator)
-	void navigator.serviceWorker.register("/sw.js");
+import "./site";
+import { copyText } from "./clipboard";
+import { Editor } from "./Editor";
+import { Findings } from "./Findings";
+import { paymentBaseline, paymentCandidate } from "./payment";
+const landingDemo =
+	new URLSearchParams(location.search).get("demo") === "payment";
 const baselineDemo = `{\n  "type": "object",\n  "properties": {\n    "amount": { "type": "integer" },\n    "status": { "type": "string", "enum": ["paid"] }\n  },\n  "required": ["amount", "status"]\n}`;
 const candidateDemo = `{\n  "type": "object",\n  "properties": {\n    "amount": { "type": "string" },\n    "status": { "type": "string", "enum": ["paid", "refunded"] }\n  },\n  "required": ["amount", "status"]\n}`;
 
@@ -13,10 +18,20 @@ interface Result {
 	generationError: string;
 }
 function App() {
-	const [baseline, setBaseline] = useState(baselineDemo),
-		[candidate, setCandidate] = useState(candidateDemo);
-	const [direction, setDirection] = useState<Direction>("response"),
+	const [baseline, setBaseline] = useState(
+			landingDemo ? JSON.stringify(paymentBaseline, null, 2) : baselineDemo,
+		),
+		[candidate, setCandidate] = useState(
+			landingDemo ? JSON.stringify(paymentCandidate, null, 2) : candidateDemo,
+		);
+	const [direction, setDirection] = useState<Direction>(
+			landingDemo &&
+				new URLSearchParams(location.search).get("direction") === "request"
+				? "request"
+				: "response",
+		),
 		[mode, setMode] = useState("compare");
+	const [demoRevision, setDemoRevision] = useState(0);
 	const [selection, setSelection] = useState<OpenApiSelection>({
 		path: "/payments",
 		method: "post",
@@ -43,6 +58,10 @@ function App() {
 	}
 	function run() {
 		reset();
+		if (!baseline.trim() || !candidate.trim()) {
+			setError("Both editors need input. Paste or upload a file on each side.");
+			return;
+		}
 		setBusy(true);
 		const worker = new Worker(new URL("./analyze.worker.ts", import.meta.url), {
 			type: "module",
@@ -72,25 +91,11 @@ function App() {
 	}
 	async function copy(name: string, body: string) {
 		setCopied("");
-		const trigger = document.activeElement;
 		try {
-			await navigator.clipboard.writeText(body);
-		} catch {
-			const buffer = document.createElement("textarea");
-			buffer.value = body;
-			buffer.style.position = "fixed";
-			buffer.style.opacity = "0";
-			document.body.append(buffer);
-			buffer.select();
-			try {
-				if (!document.execCommand("copy")) throw Error();
-			} catch {
-				setError("Clipboard unavailable. Use Download.");
-				return;
-			} finally {
-				buffer.remove();
-				if (trigger instanceof HTMLElement) trigger.focus();
-			}
+			await copyText(body);
+		} catch (e) {
+			setError(String(e));
+			return;
 		}
 		setCopied(name);
 	}
@@ -104,40 +109,31 @@ function App() {
 	}
 	function editor(title: string, value: string, set: (value: string) => void) {
 		return (
-			<section className="editor">
-				<strong>{title}</strong>
-				<input
-					aria-label={"Upload " + title}
-					type="file"
-					accept={mode === "openapi" ? ".json,.yaml,.yml" : ".json"}
-					onChange={async (e) => {
-						const file = e.target.files?.[0];
-						if (!file) return;
-						reset();
-						try {
-							if (file.size > 1000000) throw Error("File exceeds 1 MB");
-							set(await file.text());
-						} catch (err) {
-							setError(String(err));
-						}
-					}}
-				/>
-				<textarea
-					aria-label={title}
-					spellCheck={false}
-					value={value}
-					onChange={(e) => {
-						reset();
-						set(e.target.value);
-					}}
-				/>
-			</section>
+			<Editor
+				key={mode + title + demoRevision}
+				title={title}
+				value={value}
+				yaml={mode === "openapi"}
+				error={setError}
+				copy={copy}
+				onEdit={(v) => {
+					reset();
+					set(v);
+				}}
+			/>
 		);
 	}
 	return (
-		<main>
-			<header>
-				<strong>PayloadProof</strong>
+		<main className="workspace" id="main">
+			<div className="work-title">
+				<div>
+					<p className="overline">Contract analysis</p>
+					<h1>Contract workspace</h1>
+					<p>
+						Compare the payment example or load your own contracts. Both inputs
+						stay on this device.
+					</p>
+				</div>
 				<button
 					type="button"
 					aria-pressed={dark}
@@ -145,13 +141,7 @@ function App() {
 				>
 					Dark theme
 				</button>
-				<a href="/guide/">Usage guide</a>
-			</header>
-			<h1>Contract workspace</h1>
-			<p>
-				Will an API change break an existing client? Analyze the payment example
-				below, or upload your own contracts. Both inputs stay in this browser.
-			</p>
+			</div>
 			<div className="toolbar">
 				<label>
 					Input mode
@@ -282,6 +272,7 @@ function App() {
 						reset();
 						setMode("compare");
 						setDirection("response");
+						setDemoRevision((x) => x + 1);
 						setBaseline(baselineDemo);
 						setCandidate(candidateDemo);
 					}}
@@ -289,6 +280,11 @@ function App() {
 					Load webhook demo
 				</button>
 			</div>
+			{result && (
+				<p className="report-link">
+					<a href="#results">View analysis results ↓</a>
+				</p>
+			)}
 			<div className="editors">
 				{editor(
 					mode === "samples" ? "Baseline sample" : "Trusted baseline",
@@ -306,43 +302,31 @@ function App() {
 				)}
 			</div>
 			{error && <p role="alert">{error}</p>}
-			<section className="results">
-				<div className="panel" aria-live="polite">
-					<h2>Compatibility report</h2>
+			<section className="results" id="results">
+				<section className="panel" aria-label="Analysis results">
 					{result ? (
-						<>
-							<strong>{result.report.status.toUpperCase()}</strong>
-							<ul>
-								{result.report.findings.map((f) => (
-									<li key={f.id + f.path}>
-										<b className={f.severity}>{f.severity}</b>
-										<div>
-											<code>
-												{f.id} · {f.path}
-											</code>
-											<p>{f.message}</p>
-											{Object.hasOwn(f, "proof") && (
-												<>
-													<p>
-														{result.report.direction === "request"
-															? "Baseline accepts this request. Candidate rejects it."
-															: "Candidate accepts this output. Baseline rejects it."}
-													</p>
-													<pre>{JSON.stringify(f.proof, null, 2)}</pre>
-												</>
-											)}
-										</div>
-									</li>
-								))}
-							</ul>
-						</>
+						<Findings
+							report={result.report}
+							regression={result.artifacts["regression.json"]}
+							copy={copy}
+							download={download}
+						/>
 					) : (
-						<p>Run analysis to see findings.</p>
+						<>
+							<h2>Compatibility report</h2>
+							<p>Select an input mode and run analysis to inspect findings.</p>
+						</>
 					)}
-				</div>
-				<div className="panel">
+				</section>
+				<div className="panel artifacts">
 					<h2>Artifacts</h2>
-					<p role="status">{copied && "Copied " + copied}</p>
+					<p role="status">
+						{copied
+							? "Copied " + copied
+							: result
+								? "Analysis complete · " + result.report.status.toUpperCase()
+								: ""}
+					</p>
 					{!result && <p>Generated files appear after analysis.</p>}
 					{result?.generationError && <p>{result.generationError}</p>}
 					{Object.entries(result?.artifacts ?? {}).map(([name, body]) => (

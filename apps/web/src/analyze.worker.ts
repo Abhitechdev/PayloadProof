@@ -14,8 +14,19 @@ self.onmessage = ({ data }) => {
 		const openapi = data.mode === "openapi";
 		const read = (text: string) =>
 			openapi ? extractOpenApiSchema(text, data.selection) : parseJson(text);
-		const left = read(data.baseline),
-			right = read(data.candidate);
+		function input(text: string, label: string) {
+			try {
+				return read(text);
+			} catch (error) {
+				throw new Error(
+					label +
+						" — " +
+						(error instanceof Error ? error.message : String(error)),
+				);
+			}
+		}
+		const left = input(data.baseline, "Baseline input"),
+			right = input(data.candidate, "Candidate input");
 		const direction = openapi
 			? data.selection.role === "request"
 				? "request"

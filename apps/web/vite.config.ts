@@ -55,7 +55,10 @@ export default defineConfig({
 	build: {
 		rollupOptions: {
 			input: {
-				workspace: fileURLToPath(new URL("./index.html", import.meta.url)),
+				landing: fileURLToPath(new URL("./index.html", import.meta.url)),
+				workspace: fileURLToPath(
+					new URL("./workspace/index.html", import.meta.url),
+				),
 				guide: fileURLToPath(new URL("./guide/index.html", import.meta.url)),
 			},
 		},
@@ -63,6 +66,35 @@ export default defineConfig({
 	worker: { plugins: () => [licenseNotices("worker-notices.txt")] },
 	plugins: [
 		react(),
+		{
+			name: "static-navigation",
+			transformIndexHtml: {
+				order: "pre",
+				handler(html, ctx) {
+					const navigation = readFileSync(
+						new URL("./src/navigation.html", import.meta.url),
+						"utf8",
+					);
+					return html
+						.replace(
+							"<!--site-header-->",
+							navigation.replace(
+								'href="' + ctx.path.replace("index.html", "") + '"',
+								'aria-current="page" href="' +
+									ctx.path.replace("index.html", "") +
+									'"',
+							),
+						)
+						.replace(
+							"<!--site-footer-->",
+							readFileSync(
+								new URL("./src/footer.html", import.meta.url),
+								"utf8",
+							),
+						);
+				},
+			},
+		},
 		licenseNotices("web-notices.txt"),
 		{
 			name: "offline-shell",
@@ -72,6 +104,8 @@ export default defineConfig({
 					"/",
 					"/favicon.svg",
 					"/guide/",
+					"/workspace/",
+					"/icon-license.txt",
 					...Object.keys(bundle)
 						.sort()
 						.map((key) => "/" + key),
@@ -81,7 +115,9 @@ export default defineConfig({
 					const file = bundle[key];
 					hash.update(file.type === "chunk" ? file.code : file.source);
 				}
-				hash.update(readFileSync(new URL("./public/favicon.svg", import.meta.url)));
+				hash.update(
+					readFileSync(new URL("./public/favicon.svg", import.meta.url)),
+				);
 				const cache = "payloadproof-" + hash.digest("hex").slice(0, 16);
 				this.emitFile({
 					type: "asset",
