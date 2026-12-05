@@ -21,3 +21,7 @@ The rebuilt five-file CLI archive for this revision includes the restored licens
 ## Public repository and production integration
 
 The sanitized independent GitHub repository is public. The former repository and its original CI runs remain private. The existing Vercel Hobby project is connected to the public replacement by numeric repository ID and serves the workspace at its original domain. [History audit](history-sanitization.md) · [Production](https://payloadproof.vercel.app/) · [Final verification](release-verification.md)
+
+## v0.2.0 website and CLI
+
+The corrected upload workflow was exercised on a protected preview before promotion. Both generations of the redesign upgraded a previously installed client on the public origin. The CLI archive was installed offline into a fresh directory. [Release verification](v0.2.0-verification.md)

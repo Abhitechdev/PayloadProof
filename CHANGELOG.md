@@ -1,8 +1,8 @@
 # Changes
 
-## 0.2.0 — public website and workspace redesign
+## 0.2.0 — 2026-12-05
 
-The static homepage runs a synthetic payment comparison in the shared analysis worker. The workspace at /workspace/ adds syntax-highlighted native editors, bounded drop/upload, formatting, directional proof inspection, root constraints and one-click fixture export. The guide and all three application routes are available offline after initial caching. [Design review](docs/design-redesign.md)
+The static homepage runs a synthetic payment comparison in the shared analysis worker. The workspace at /workspace/ adds syntax-highlighted native editors, bounded drop/upload, formatting, directional proof inspection, root constraints and one-click fixture export. The guide and all three application routes are available offline after initial caching. Pending file reads now disable analysis until every upload finishes. [Design review](docs/design-redesign.md) · [Verification](codex-evidence/v0.2.0-verification.md)
 
 ## 0.1.0 — 2026-12-04
 

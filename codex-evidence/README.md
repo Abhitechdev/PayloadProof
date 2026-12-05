@@ -11,6 +11,6 @@
 | [Ship](07-ship.md) | Local package, public source and Vercel Hobby deployment |
 | [Automate](08-automate.md) | Public CI and regression checks |
 
-[Final verification](release-verification.md) · [Public CI](https://github.com/Abhitechdev/PayloadProof/actions/runs/47274827878) · [Live site](https://payloadproof.vercel.app/) · [History privacy audit](history-sanitization.md) · [Skills and capabilities](skills-used.md)
+[v0.2.0 verification](v0.2.0-verification.md) · [v0.1.0 verification](release-verification.md) · [v0.1.0 CI](https://github.com/Abhitechdev/PayloadProof/actions/runs/47274827878) · [Live site](https://payloadproof.vercel.app/) · [History privacy audit](history-sanitization.md) · [Skills and capabilities](skills-used.md)
 
 Dated entries describe the revision tested at the time. The final report and public CI supply independently accessible evidence for the release. Earlier CI logs remain with the original private archive.

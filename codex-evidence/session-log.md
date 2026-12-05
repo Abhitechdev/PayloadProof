@@ -20,3 +20,7 @@ Hosted Linux passed on `228dee9`. The public-origin Playwright suite passed 14/1
 ## 2026-12-04 public release
 
 The independent public repository uses the confirmed GitHub noreply identity. The Vercel integration points to its repository ID. Test-driven corrections covered the Windows npm local-prefix launcher and clipboard newline conventions. All frozen labels remain unchanged. Five new cases are separately evaluated. [Public release report](release-verification.md) · [Privacy audit](history-sanitization.md)
+
+## 2026-12-05 website redesign
+
+The first anonymous production run exposed a file-read race after green CI. A deterministic regression now checks each browser engine. The release report records the revisions, screenshots, packaged CLI and production cache transitions. [v0.2.0 verification](v0.2.0-verification.md)

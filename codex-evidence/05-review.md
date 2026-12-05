@@ -31,3 +31,7 @@ The owner authorized redaction of one retired Windows path. The rewritten ten-co
 ## Public workspace review
 
 The original live screenshots showed two barriers for a first-time developer. The starting screen described contract direction but did not tell readers that the payment demo was ready to analyze. Findings displayed a JSON witness without identifying which schema accepted it. The revised workspace gives a first action and places direction-specific acceptance and rejection text beside each complete witness. Clipboard success is announced and a fallback handles native write failures. The guide links to source and feedback, and now walks through the payment example. The live review inspected stacked phone editors and the side-by-side tablet and desktop layouts. [Phone](screenshots/production-390.png) · [Tablet](screenshots/production-768.png) · [Desktop](screenshots/production-1440.png)
+
+## v0.2.0 interface
+
+The review compared the prior homepage with the redesigned landing page and workspace at desktop and phone sizes. [Observations and screenshots](../docs/design-redesign.md)

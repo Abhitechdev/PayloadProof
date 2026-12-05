@@ -30,3 +30,7 @@ The full corpus matched 250/250. A separate `node benchmarks/run.mjs holdout hol
 ## Public hardening
 
 All platform jobs exercise inputs in a temporary directory containing spaces and Unicode and repeat all four CLI/Action outcomes for LF and CRLF files. Browser coverage includes Chromium, Firefox and WebKit. The additional independently labeled scenarios cover delivery status, warehouse limits, response and request quantities, and an excluded pattern. [Final release results](release-verification.md) · [Additional cases](../fixtures/evaluation/scenarios.json)
+
+## v0.2.0 redesign
+
+The browser suite includes a delayed upload so each engine exercises the interval between selecting a file and enabling Analyze. [Results and reproduction](v0.2.0-verification.md)

@@ -10,3 +10,7 @@ The private repository has a 15-minute Ubuntu workflow with push, pull-request a
 ## Public standard runner matrix
 
 The public workflow uses read-only permissions, Node 24 actions and six standard hosted images. Each job installs the frozen lockfile, verifies the runtime architecture, builds and checks types, tests generator parity and both CLI/Action launchers, runs both benchmark splits, and installs the packed CLI offline. Linux x64 also exercises Chromium, Firefox and WebKit. A first matrix run exposed an incorrect Windows npm local-prefix launcher path; the fix uses the installed node_modules/.bin shim. [First matrix](https://github.com/Abhitechdev/PayloadProof/actions/runs/46901308681) · [Corrected matrix](https://github.com/Abhitechdev/PayloadProof/actions/runs/47274506915) · [Stable verification](https://github.com/Abhitechdev/PayloadProof/actions/runs/47274827878)
+
+## v0.2.0 regression coverage
+
+The existing matrix now exercises the new routes, directional landing demo and file-read regression. [Corrected feature CI](https://github.com/Abhitechdev/PayloadProof/actions/runs/47488293233)
