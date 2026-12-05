@@ -8,6 +8,7 @@ interface EditorProps {
 	onEdit: (value: string) => void;
 	copy: (name: string, text: string) => void;
 	error: (message: string) => void;
+	onRead: (active: boolean) => void;
 }
 export function Editor({
 	title,
@@ -16,6 +17,7 @@ export function Editor({
 	onEdit,
 	copy,
 	error,
+	onRead,
 }: EditorProps) {
 	const [name, setName] = useState(""),
 		[scroll, setScroll] = useState({ x: 0, y: 0 });
@@ -63,6 +65,7 @@ export function Editor({
 	async function upload(file?: File) {
 		if (!file) return;
 		const id = ++request.current;
+		onRead(true);
 		try {
 			if (file.size > 1000000)
 				throw Error("File exceeds 1 MB. Choose a smaller file.");
@@ -73,6 +76,8 @@ export function Editor({
 			}
 		} catch (e) {
 			if (id === request.current) error(String(e));
+		} finally {
+			onRead(false);
 		}
 	}
 	const first = Math.floor(scroll.y / 22);

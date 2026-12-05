@@ -44,6 +44,7 @@ function App() {
 		[error, setError] = useState("");
 	const [result, setResult] = useState<Result>();
 	const [copied, setCopied] = useState("");
+	const [pendingReads, setPendingReads] = useState(0);
 	const current = useRef<Worker | null>(null);
 	useEffect(() => {
 		document.documentElement.dataset.theme = dark ? "dark" : "light";
@@ -115,6 +116,10 @@ function App() {
 				value={value}
 				yaml={mode === "openapi"}
 				error={setError}
+				onRead={(active) => {
+					if (active) reset();
+					setPendingReads((count) => count + (active ? 1 : -1));
+				}}
 				copy={copy}
 				onEdit={(v) => {
 					reset();
@@ -256,14 +261,16 @@ function App() {
 						)}
 					</>
 				)}
-				<button type="button" disabled={busy} onClick={run}>
-					{busy
-						? "Analyzing…"
-						: mode === "compare" || mode === "openapi"
-							? "Analyze contracts"
-							: mode === "samples"
-								? "Compare samples"
-								: "Validate payload"}
+				<button type="button" disabled={busy || pendingReads > 0} onClick={run}>
+					{pendingReads > 0
+						? "Reading file…"
+						: busy
+							? "Analyzing…"
+							: mode === "compare" || mode === "openapi"
+								? "Analyze contracts"
+								: mode === "samples"
+									? "Compare samples"
+									: "Validate payload"}
 				</button>
 				<button
 					className="secondary"

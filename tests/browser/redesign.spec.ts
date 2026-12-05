@@ -84,13 +84,11 @@ test("drop, format, clear, inspect proofs and export a fixture", async ({
 	await expect(left).toHaveValue('{\n  "type": "integer"\n}');
 	await page.getByRole("button", { name: "Copy Trusted baseline" }).click();
 	await expect(page.getByRole("status")).toHaveText("Copied Trusted baseline");
-	await page
-		.getByLabel("Upload Candidate contract")
-		.setInputFiles({
-			name: "large.json",
-			mimeType: "application/json",
-			buffer: Buffer.alloc(1000001, 32),
-		});
+	await page.getByLabel("Upload Candidate contract").setInputFiles({
+		name: "large.json",
+		mimeType: "application/json",
+		buffer: Buffer.alloc(1000001, 32),
+	});
 	await expect(page.getByRole("alert")).toContainText("1 MB");
 	await page.getByRole("button", { name: "Load webhook demo" }).click();
 	await page.getByRole("button", { name: "Analyze contracts" }).click();
@@ -164,4 +162,39 @@ test("responsive landing and local accessibility audit", async ({
 			expect(violations, path).toEqual([]);
 		}
 	}
+});
+
+test("analysis waits for a pending upload and then uses its contents", async ({
+	page,
+}) => {
+	await page.addInitScript(() => {
+		const read = File.prototype.text;
+		File.prototype.text = async function () {
+			await new Promise<void>((done) =>
+				window.addEventListener("finish-file-read", () => done(), {
+					once: true,
+				}),
+			);
+			return read.call(this);
+		};
+	});
+	await page.goto("/workspace/");
+	await page
+		.getByLabel("Trusted baseline", { exact: true })
+		.fill('{"type":"string"}');
+	await page
+		.getByLabel("Upload Candidate contract")
+		.setInputFiles({
+			name: "candidate.json",
+			mimeType: "application/json",
+			buffer: Buffer.from('{"type":"string"}'),
+		});
+	await expect(
+		page.getByRole("button", { name: "Reading file…" }),
+	).toBeDisabled();
+	await page.evaluate(() =>
+		window.dispatchEvent(new Event("finish-file-read")),
+	);
+	await page.getByRole("button", { name: "Analyze contracts" }).click();
+	await expect(page.locator(".verdict")).toHaveText("PASS");
 });
