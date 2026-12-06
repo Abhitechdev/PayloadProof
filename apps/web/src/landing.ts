@@ -1,8 +1,8 @@
 import "./site";
 import { paymentBaseline, paymentCandidate } from "./payment";
-import { copyText } from "./clipboard";
 import type { Direction, Report } from "@payloadproof/core";
 const output = document.querySelector<HTMLElement>("#demo-result")!;
+const lab = document.querySelector<HTMLElement>("#lab-result")!;
 const baseline = JSON.stringify(paymentBaseline),
 	candidate = JSON.stringify(paymentCandidate);
 document.querySelector("#before-enum")!.textContent = JSON.stringify(
@@ -19,14 +19,14 @@ function line(tag: string, text: string, style: string) {
 	return el;
 }
 function compare(direction: Direction) {
-	document.querySelector<HTMLAnchorElement>(".demo-open")!.href =
-		"/workspace/?demo=payment&direction=" + direction;
+	for (const link of document.querySelectorAll<HTMLAnchorElement>(".demo-open"))
+		link.href = "/workspace/?demo=payment&direction=" + direction;
 	current?.terminate();
 	const worker = new Worker(new URL("./analyze.worker.ts", import.meta.url), {
 		type: "module",
 	});
 	current = worker;
-	output.textContent = "Running local comparison…";
+	output.textContent = lab.textContent = "Running local comparison…";
 	const stop = () => {
 		worker.terminate();
 		clearTimeout(timer);
@@ -34,7 +34,8 @@ function compare(direction: Direction) {
 	const fail = () => {
 		stop();
 		if (current !== worker) return;
-		output.textContent = "Comparison unavailable. Open the workspace to retry.";
+		output.textContent = lab.textContent =
+			"Comparison unavailable. Open the workspace to retry.";
 	};
 	const timer = setTimeout(fail, 4000);
 	worker.onerror = fail;
@@ -81,25 +82,35 @@ function compare(direction: Direction) {
 					"validation",
 				),
 			);
+		lab.replaceChildren(
+			...Array.from(output.children, (el) => el.cloneNode(true)),
+		);
+		lab.querySelector(".witness")?.classList.replace("witness", "lab-witness");
 	};
 	worker.postMessage({ mode: "compare", baseline, candidate, direction });
 }
-const directions =
+const heroButtons =
 	document.querySelectorAll<HTMLButtonElement>("[data-direction]");
-for (const button of directions) {
-	button.onclick = () => {
-		for (const item of directions)
-			item.setAttribute("aria-pressed", String(item === button));
-		compare(button.dataset.direction === "request" ? "request" : "response");
-	};
-}
-compare("response");
-document.querySelector<HTMLButtonElement>("#copy-cli")!.onclick = async () => {
-	const state = document.querySelector("#copy-state")!;
-	try {
-		await copyText(document.querySelector("#command")!.textContent!);
-		state.textContent = "Command copied";
-	} catch {
-		state.textContent = "Select the command to copy it manually.";
+const labButtons = document.querySelectorAll<HTMLButtonElement>("[data-lab]");
+function selectDirection(direction: Direction) {
+	for (const button of heroButtons)
+		button.setAttribute(
+			"aria-pressed",
+			String(button.dataset.direction === direction),
+		);
+	for (const button of labButtons) {
+		const active = button.dataset.lab === direction;
+		button.setAttribute("aria-selected", String(active));
+		button.tabIndex = active ? 0 : -1;
+		if (active) lab.setAttribute("aria-labelledby", button.id);
 	}
-};
+	compare(direction);
+}
+for (const button of [...heroButtons, ...labButtons])
+	button.onclick = () =>
+		selectDirection(
+			(button.dataset.direction ?? button.dataset.lab) === "request"
+				? "request"
+				: "response",
+		);
+selectDirection("response");

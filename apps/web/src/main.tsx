@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import type { Report, Direction, OpenApiSelection } from "@payloadproof/core";
 import "./style.css";
@@ -39,16 +39,12 @@ function App() {
 		status: "200",
 		webhook: "payment",
 	});
-	const [dark, setDark] = useState(false),
-		[busy, setBusy] = useState(false),
+	const [busy, setBusy] = useState(false),
 		[error, setError] = useState("");
 	const [result, setResult] = useState<Result>();
 	const [copied, setCopied] = useState("");
 	const [pendingReads, setPendingReads] = useState(0);
 	const current = useRef<Worker | null>(null);
-	useEffect(() => {
-		document.documentElement.dataset.theme = dark ? "dark" : "light";
-	}, [dark]);
 	function reset() {
 		setCopied("");
 		current.current?.terminate();
@@ -139,13 +135,6 @@ function App() {
 						stay on this device.
 					</p>
 				</div>
-				<button
-					type="button"
-					aria-pressed={dark}
-					onClick={() => setDark(!dark)}
-				>
-					Dark theme
-				</button>
 			</div>
 			<div className="toolbar">
 				<label>
