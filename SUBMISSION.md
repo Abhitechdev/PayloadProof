@@ -1,6 +1,6 @@
 # PayloadProof — offline API contract regression guard
 
-PayloadProof compares two versions of an API contract in the direction data actually travels. When it finds a break, it provides a complete JSON payload that the source accepts and the receiver rejects. The browser, CLI and GitHub Action use the same engine. [Five-minute walkthrough](docs/evaluation-guide.md)
+PayloadProof compares two versions of an API contract in the direction data actually travels. When it finds a break, it provides a complete JSON payload that the source accepts and the receiver rejects. The browser, CLI and GitHub Action use the same engine. [Three-minute live demo](docs/demo-script.md) · [Five-minute walkthrough](docs/evaluation-guide.md)
 
 ## Submission form
 
@@ -18,7 +18,7 @@ The form requires an individual, new project begun during the entrant's challeng
 
 ## Technical evidence
 
-The frozen benchmark matched 250/250 labels. All 100 expected breaks produced witnesses and 168/168 witnesses replayed. Five subsequent evaluation cases are tracked separately. The release report records the supported platforms, browser checks, release version and limitations. [v0.2.0 verification](codex-evidence/v0.2.0-verification.md) · [Redesign CI](https://github.com/Abhitechdev/PayloadProof/actions/runs/47488293233) · [Demo script](docs/demo-script.md)
+The frozen benchmark matched 250/250 labels. All 100 expected breaks produced witnesses and 168/168 witnesses replayed. Five subsequent evaluation cases are tracked separately. The release report records the supported platforms, browser checks, release version and limitations. [v0.2.0 verification](codex-evidence/v0.2.0-verification.md) · [Release-tag CI](https://github.com/Abhitechdev/PayloadProof/actions/runs/47489142632) · [Demo script](docs/demo-script.md)
 
 Codex used the shell, Git, GitHub CLI, Vercel CLI, source editing, Playwright and screenshot inspection. This hardening session identified the assistant as Codex based on GPT-6. Earlier sessions did not record a verifiable model variant. Available skills and actual use are recorded separately. [Skills audit](codex-evidence/skills-used.md) · [Architectural decision](docs/architecture-decisions/001-direction-and-witnesses.md)
 

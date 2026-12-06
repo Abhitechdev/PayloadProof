@@ -2,13 +2,13 @@
 
 | Time | Try it | What to inspect |
 |---|---|---|
-| 0–1 min | Open the workspace and choose **Analyze contracts**. | The synthetic payment webhook adds `refunded`. Inspect the complete response accepted by the candidate and rejected by the baseline. |
+| 0–1 min | Open the [single-field payment example](https://payloadproof.vercel.app/workspace/?demo=payment&direction=response), choose **Analyze contracts** and select the breaking finding at `/status`. | The synthetic payment webhook adds `refunded`. Inspect the complete response accepted by the candidate and rejected by the baseline. |
 | 1–2 min | Expand **regression.json**, **contract.ts** and **validator.ts**. Download each. | The regression file includes both schemas, complete payloads and expected outcomes. The TypeScript type and Zod validator target the candidate contract. |
 | 2–3 min | Paste `{"type":"number"}` on the left and `{"type":"integer"}` on the right. Compare in each direction. | A response limited to integers fits the baseline. In request mode, a fractional number accepted by the baseline is rejected by the candidate. |
 | 3–4 min | Select **OpenAPI body comparison**, upload the two inventory files below and select POST, /inventory, response 200. | A fractional quantity in the new response reproduces the break. |
 | 4–5 min | In schema comparison, compare a string baseline with `{"type":"string","pattern":"^[A-Z]{3}$"}`. Then reload offline after installing the shell. | The pattern is outside the supported subset. Confirm incomplete analysis and try a second comparison offline. |
 
-[Live workspace](https://payloadproof.vercel.app/workspace/) · [Inventory baseline](../fixtures/evaluation/baseline.yaml) · [Inventory candidate](../fixtures/evaluation/candidate.yaml)
+Save the two raw YAML files separately before uploading them. [Inventory baseline](https://raw.githubusercontent.com/Abhitechdev/PayloadProof/v0.2.0/fixtures/evaluation/baseline.yaml) · [Inventory candidate](https://raw.githubusercontent.com/Abhitechdev/PayloadProof/v0.2.0/fixtures/evaluation/candidate.yaml)
 
 ## Terminal and pull-request checks
 

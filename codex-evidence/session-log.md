@@ -24,3 +24,7 @@ The independent public repository uses the confirmed GitHub noreply identity. Th
 ## 2026-12-05 website redesign
 
 The first anonymous production run exposed a file-read race after green CI. A deterministic regression now checks each browser engine. The release report records the revisions, screenshots, packaged CLI and production cache transitions. [v0.2.0 verification](v0.2.0-verification.md)
+
+## 2026-12-06 competition walkthrough rehearsal
+
+Chromium followed the public homepage into the workspace and downloaded `regression.json`. For `PP-ENUM` at `/status`, replay of `{"status":"refunded"}` against the enclosed contracts returned baseline fail and candidate pass. Loading the expanded webhook demo produced a witness with both amount and status. Reloading the original demo URL offline restored the single-field proof. The locally installed v0.2.0 CLI returned exits 1 and 0 for the two status comparisons, and exit 1 for the inventory OpenAPI example. Both tagged inventory downloads matched the tested files byte for byte. [Walkthrough](../docs/demo-script.md)
