@@ -16,3 +16,4 @@
 | R12 | Public verification | P0 | R11 | VERIFIED | OS/architecture and browser matrix, supplemental scenarios, production review and stable CLI install. [Release report](codex-evidence/release-verification.md) |
 | R13 | Competition preparation | P0 | R12 | VERIFIED | Official form fields mapped, walkthrough prepared and owner attestations identified. [Submission](SUBMISSION.md) |
 | R14 | v0.2.0 website and workspace | P0 | R12 | VERIFIED | Seven responsive widths, 57 local and 54 public browser checks, and two installed-client upgrades. [Verification](codex-evidence/v0.2.0-verification.md) |
+| R15 | Website navigation and documentation | P0 | R14 | VERIFIED | 247 interaction entries, 66 local and 63 live browser checks, and an installed-client upgrade. [Verification](codex-evidence/navigation-verification.md) |

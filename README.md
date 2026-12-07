@@ -3,7 +3,7 @@ Don't guess compatibility. Prove it.
 
 Compare a trusted JSON Schema and a proposed change locally. For webhooks and responses, PayloadProof looks for a complete candidate output that the existing consumer rejects. For requests it checks the reverse direction. Open a finding to read the validator error and use its JSON witness as a regression fixture.
 
-[Website](https://payloadproof.vercel.app/) · [Open workspace](https://payloadproof.vercel.app/workspace/) · [Usage guide](https://payloadproof.vercel.app/guide/) · [Redesign evidence](docs/design-redesign.md) · [v0.2.0 verification](codex-evidence/v0.2.0-verification.md)
+[Website](https://payloadproof.vercel.app/) · [Open workspace](https://payloadproof.vercel.app/workspace/) · [Usage guide](https://payloadproof.vercel.app/guide/) · [CLI installation](https://payloadproof.vercel.app/guide/#cli) · [GitHub Action workflow](https://payloadproof.vercel.app/guide/#github-action) · [Redesign evidence](docs/design-redesign.md) · [v0.2.0 verification](codex-evidence/v0.2.0-verification.md)
 
 ![PayloadProof contract workspace inspecting the payment status witness](codex-evidence/screenshots/v02/production-1440.png)
 

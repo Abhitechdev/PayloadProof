@@ -1,5 +1,9 @@
 # Changes
 
+## Website update — public navigation and guide
+
+The homepage links to an interactive direction lesson, feature and use-case guides, release benchmarks and an FAQ. Every page has the shared navigation, theme control and mobile menu. The guide now includes a section index and copyable CLI and GitHub Action examples. [Interaction inventory](codex-evidence/navigation-inventory.md)
+
 ## 0.2.0 — 2026-12-05
 
 The static homepage runs a synthetic payment comparison in the shared analysis worker. The workspace at /workspace/ adds syntax-highlighted native editors, bounded drop/upload, formatting, directional proof inspection, root constraints and one-click fixture export. The guide and all three application routes are available offline after initial caching. Pending file reads now disable analysis until every upload finishes. [Design review](docs/design-redesign.md) · [Verification](codex-evidence/v0.2.0-verification.md)

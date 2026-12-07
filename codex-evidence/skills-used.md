@@ -26,3 +26,7 @@ The session applied the repository security, design-quality, evidence and releas
 ## v0.2.0 redesign
 
 The Product Design index and audit skill informed direct observation of the initial desktop and phone flows. The six project skills guided design, code structure, contract semantics, privacy, release checks and evidence. Playwright ran as an installed test dependency. The third-party skill names and the standalone Playwright skill were absent from the project/user directories and host catalog. The build vendors selected SVG paths from the pinned Lucide 0.468.0 distribution with its license. Axe-core is a development-only dependency. [Audit and screenshots](../docs/design-redesign.md)
+
+## Navigation and guide update
+
+Used the verified PayloadProof design-quality, clean-code, security, contract-engineering, release-gate and evidence skills. Product Design audit guidance informed the screenshot review. Playwright ran as the installed project dependency. UI/UX Pro Max, Taste, Anti-Slop, Ponytail and a standalone Playwright skill were absent from the available catalog and inspected skill directories.
