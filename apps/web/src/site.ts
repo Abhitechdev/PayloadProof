@@ -8,7 +8,8 @@ const theme = document.querySelector<HTMLButtonElement>(".theme")!;
 function setMenu(open: boolean) {
 	menu.setAttribute("aria-expanded", String(open));
 	nav.classList.toggle("open", open);
-	if (!open) developer.open = false;
+	if (open) nav.querySelector("a")?.focus();
+	else developer.open = false;
 }
 menu.onclick = () => setMenu(menu.getAttribute("aria-expanded") !== "true");
 document.addEventListener("click", (event) => {
@@ -50,16 +51,21 @@ theme.onclick = () => {
 	document.documentElement.dataset.theme = dark ? "dark" : "light";
 	theme.setAttribute("aria-pressed", String(dark));
 };
-const sectionLinks = Array.from(
-	document.querySelectorAll<HTMLAnchorElement>("#site-nav a, #contents a"),
-);
 function markLocation() {
-	const matches = sectionLinks.filter((a) => a.pathname === location.pathname);
-	for (const link of sectionLinks) link.removeAttribute("aria-current");
-	const anchor = matches.find((a) => a.hash && a.hash === location.hash);
-	if (anchor) anchor.setAttribute("aria-current", "location");
-	if (!anchor || anchor.closest("#contents"))
-		matches.find((a) => !a.hash)?.setAttribute("aria-current", "page");
+	for (const group of document.querySelectorAll("#site-nav, #contents")) {
+		const links = Array.from(group.querySelectorAll<HTMLAnchorElement>("a"));
+		for (const link of links) link.removeAttribute("aria-current");
+		const matches = links.filter(
+			(link) =>
+				link.origin === location.origin && link.pathname === location.pathname,
+		);
+		const anchor = matches.find(
+			(link) => link.hash && link.hash === location.hash,
+		);
+		if (anchor) anchor.setAttribute("aria-current", "location");
+		else
+			matches.find((link) => !link.hash)?.setAttribute("aria-current", "page");
+	}
 }
 markLocation();
 window.addEventListener("hashchange", markLocation);

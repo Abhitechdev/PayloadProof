@@ -114,6 +114,7 @@ test("responsive landing and local accessibility audit", async ({
 	page,
 	browserName,
 }) => {
+	test.setTimeout(60000);
 	await page.goto("/");
 	await expect(page.locator(".witness")).toContainText("refunded");
 	for (const width of [1920, 1440, 1280, 1024, 768, 390, 320]) {
@@ -124,7 +125,7 @@ test("responsive landing and local accessibility audit", async ({
 		if (browserName === "chromium")
 			await page.screenshot({
 				path:
-					"codex-evidence/screenshots/v02/" +
+					"test-results/screenshots/" +
 					(process.env.PAYLOADPROOF_PUBLIC_ORIGIN ? "live-" : "local-") +
 					"landing-" +
 					width +
@@ -133,33 +134,37 @@ test("responsive landing and local accessibility audit", async ({
 			});
 	}
 	if (browserName === "chromium") {
-		for (const [i, path] of [
-			"/",
-			"/guide/",
-			"/workspace/",
-			"/workspace/",
-		].entries()) {
+		for (const path of ["/", "/guide/", "/workspace/"]) {
 			await page.goto(path);
 			if (path === "/workspace/") {
 				await page.getByRole("button", { name: "Analyze contracts" }).click();
 				await expect(page.locator(".proof")).toBeVisible();
-				if (i === 3)
-					await page.getByRole("button", { name: "Dark theme" }).click();
 			}
 			await page.addScriptTag({ content: axe.source });
-			const violations = await page.evaluate(async () => {
-				const results = await window.axe.run(document, {
-					runOnly: {
-						type: "tag",
-						values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
-					},
-				});
-				return results.violations.map((v) => ({
-					id: v.id,
-					nodes: v.nodes.map((n) => n.target),
-				}));
-			});
-			expect(violations, path).toEqual([]);
+			for (const width of [320, 1440]) {
+				await page.setViewportSize({ width, height: 900 });
+				for (const dark of [false, true]) {
+					const theme = page.getByRole("button", { name: "Dark theme" });
+					if ((await theme.getAttribute("aria-pressed")) !== String(dark))
+						await theme.click();
+					const violations = await page.evaluate(async () => {
+						const results = await window.axe.run(document, {
+							runOnly: {
+								type: "tag",
+								values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
+							},
+						});
+						return results.violations.map((v) => ({
+							id: v.id,
+							nodes: v.nodes.map((n) => n.target),
+						}));
+					});
+					expect(
+						violations,
+						path + " width " + width + " dark " + dark,
+					).toEqual([]);
+				}
+			}
 		}
 	}
 });
@@ -182,13 +187,11 @@ test("analysis waits for a pending upload and then uses its contents", async ({
 	await page
 		.getByLabel("Trusted baseline", { exact: true })
 		.fill('{"type":"string"}');
-	await page
-		.getByLabel("Upload Candidate contract")
-		.setInputFiles({
-			name: "candidate.json",
-			mimeType: "application/json",
-			buffer: Buffer.from('{"type":"string"}'),
-		});
+	await page.getByLabel("Upload Candidate contract").setInputFiles({
+		name: "candidate.json",
+		mimeType: "application/json",
+		buffer: Buffer.from('{"type":"string"}'),
+	});
 	await expect(
 		page.getByRole("button", { name: "Reading file…" }),
 	).toBeDisabled();

@@ -66,7 +66,7 @@ for (const [width, height] of [
 		if (test.info().project.name === "chromium")
 			await page.screenshot({
 				path:
-					"codex-evidence/screenshots/v02/" +
+					"test-results/screenshots/" +
 					(process.env.PAYLOADPROOF_PUBLIC_ORIGIN
 						? "production-"
 						: "workspace-") +

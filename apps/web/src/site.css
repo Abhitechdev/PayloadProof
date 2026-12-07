@@ -450,7 +450,7 @@ html {
 	width: 22px;
 	height: 22px;
 }
-.landing .icon {
+:root[data-theme="dark"] .steps img {
 	filter: invert(88%) sepia(43%) saturate(518%) hue-rotate(26deg);
 }
 .steps h3 {

@@ -25,7 +25,7 @@ test("online analysis, keyboard navigation and clipboard export keep user string
 		// Native WebKit traversal may prefer form fields over links.
 		await expect(
 			page.locator(
-				"a:focus, button:focus, input:focus, select:focus, textarea:focus",
+				"a:focus, button:focus, input:focus, select:focus, textarea:focus, summary:focus",
 			),
 		).toHaveCount(1);
 	} else {

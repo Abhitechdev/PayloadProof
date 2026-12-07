@@ -23,7 +23,7 @@ test("new shell activates after previous tabs close", async ({ context }) => {
 						? "guide/index.html"
 						: (req.url ?? "").slice(1);
 		if (
-			!/^((?:(?:guide|workspace)\/)?index\.html|favicon\.svg|icon-license\.txt|(?:web|worker)-notices\.txt|sw\.js|assets\/[\w.-]+)$/.test(
+			!/^((?:(?:guide|workspace)\/)?index\.html|favicon\.svg|social-preview\.png|robots\.txt|sitemap\.xml|icon-license\.txt|(?:web|worker)-notices\.txt|sw\.js|assets\/[\w.-]+)$/.test(
 				path,
 			)
 		) {
@@ -31,6 +31,12 @@ test("new shell activates after previous tabs close", async ({ context }) => {
 			return;
 		}
 		try {
+			if (path === "social-preview.png") {
+				res
+					.writeHead(200, { "Content-Type": "image/png" })
+					.end(readFileSync("apps/web/dist/" + path));
+				return;
+			}
 			let body = readFileSync("apps/web/dist/" + path, "utf8");
 			if (path === "sw.js") {
 				body = body.replace(

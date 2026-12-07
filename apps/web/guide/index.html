@@ -1,43 +1,198 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Usage guide · Contracts, CLI and CI · PayloadProof</title>
-  <link rel="canonical" href="https://payloadproof.vercel.app/guide/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://payloadproof.vercel.app/guide/">
-  <meta property="og:title" content="Usage guide · Contracts, CLI and CI · PayloadProof">
-  <meta property="og:description" content="Choose a contract direction, inspect a witness, and export a reproducible regression fixture.">
-  <meta property="og:image" content="https://payloadproof.vercel.app/social-preview.png">
-  <meta name="description" content="Compare schemas, validate payloads and export verified fixtures. Install the CLI or add contract checks to GitHub Actions.">
-  <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/src/site.css"><link rel="stylesheet" href="/src/navigation.css">
-</head>
-<body><!--site-header--><main class="docs-layout" id="main"><aside><button class="contents-toggle" aria-expanded="false" aria-controls="contents">On this page</button><nav id="contents" aria-label="Guide contents"><strong>Usage guide</strong>
-<a href="#getting-started">Getting started</a>
-<a href="#schema-comparison">Schema comparison</a>
-<a href="#direction">Request versus response</a>
-<a href="#payload-validation">Payload validation</a>
-<a href="#openapi">OpenAPI support</a>
-<a href="#verified-proofs">Verified proofs</a>
-<a href="#typescript">TypeScript generation</a>
-<a href="#zod">Zod generation</a>
-<a href="#cli">CLI</a>
-<a href="#github-action">GitHub Action</a>
-<a href="#offline">Offline usage</a>
-<a href="#supported-schemas">Supported schema subset</a>
-<a href="#troubleshooting">Troubleshooting</a></nav></aside>
-<article class="docs-article"><h1>Usage guide</h1><p class="lead">Take a contract change from the browser to a release check.</p><a href="/workspace/">Contract workspace →</a>
-<section id="getting-started"><h2>Getting started</h2><p>Start with the payment webhook. Select <strong>Analyze contracts</strong>, then choose the finding at <code>/status</code>. The candidate can emit <code>{"status":"refunded"}</code> and the existing consumer rejects it. <a href="/workspace/?demo=payment&amp;direction=response">Open the payment example →</a></p></section>
-<section id="schema-comparison"><h2>Schema comparison</h2><p>Choose <strong>Schema comparison</strong>. Paste a trusted baseline on the left and its candidate on the right, or upload files of up to 1 MB each. Select a direction and analyze. For sample data, choose <strong>Compare payload samples</strong> to inspect inferred shapes. Samples alone cannot establish compatibility.</p></section>
-<section id="direction"><h2>Request versus response</h2><p>For requests, the candidate must accept every input the baseline accepted. For responses and webhooks, the baseline must accept every output the candidate can emit. Widening a status enum can therefore break consumers while keeping existing requests valid. <a href="/#direction">Try both directions →</a></p></section>
-<section id="payload-validation"><h2>Payload validation</h2><p>Choose <strong>Validate payload</strong>, supply a JSON Schema and one JSON value, then run validation. This answers whether that value satisfies the schema. Use two explicit contracts to check a regression.</p></section>
-<section id="openapi"><h2>OpenAPI support</h2><p>Upload JSON or YAML OpenAPI 3.0 or 3.1 documents. Select an operation path, method, request or response body and response status where applicable. For a 3.1 webhook, select its named POST delivery body. The comparison covers inline <code>application/json</code> schemas. Review authentication, headers, parameters and routing separately.</p></section>
-<section id="verified-proofs"><h2>Verified proofs</h2><p>Select a breaking finding to inspect its rule ID, JSON Pointer, complete witness and validator diagnostics. <strong>Download fixture</strong> exports both contracts, the payload and its expected results. The migration checklist records affected paths.</p></section>
-<section id="typescript"><h2>TypeScript generation</h2><p>After analyzing supported contracts, expand <strong>contract.ts</strong> in Artifacts. Copy or download the candidate type. TypeScript describes the shape at compile time.</p><div class="snippet"><div><button type="button" data-copy="gen-ts">Copy TypeScript command</button><span id="gen-ts-state" aria-live="polite"></span></div><pre><code id="gen-ts">./node_modules/.bin/payloadproof generate typescript fixtures/baseline.json</code></pre></div></section>
-<section id="zod"><h2>Zod generation</h2><p>Expand <strong>validator.ts</strong> to export a runtime validator. Generation reports unsupported shapes explicitly.</p><div class="snippet"><div><button type="button" data-copy="gen-zod">Copy Zod command</button><span id="gen-zod-state" aria-live="polite"></span></div><pre><code id="gen-zod">./node_modules/.bin/payloadproof generate zod fixtures/baseline.json</code></pre></div></section>
-<section id="cli"><h2>CLI</h2><p>Install the v0.2.0 GitHub archive with Node 24 or newer. Run the example from a checkout containing the fixtures. The verified break returns exit 1. A compatible result returns 0, invalid input returns 2, and incomplete analysis returns 3.</p><div class="snippet"><div><button type="button" data-copy="guide-cli">Copy CLI commands</button><span id="guide-cli-state" aria-live="polite"></span></div><pre><code id="guide-cli">npm install --no-save https://github.com/Abhitechdev/PayloadProof/releases/download/v0.2.0/payloadproof-cli-0.2.0.tgz
-./node_modules/.bin/payloadproof compare fixtures/baseline.json fixtures/candidate.json --direction response</code></pre></div></section>
-<section id="github-action"><h2>GitHub Action</h2><p>Save this workflow under <code>.github/workflows/</code> in a repository containing the two indicated contract files. Replace the paths for your project. The second checkout builds the tagged Action with read-only repository access.</p><div class="snippet"><div><button type="button" data-copy="guide-action">Copy workflow</button><span id="guide-action-state" aria-live="polite"></span></div><pre><code id="guide-action">name: Check contracts
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Usage guide · Contracts, CLI and CI · PayloadProof</title>
+		<link rel="canonical" href="https://payloadproof.vercel.app/guide/">
+		<meta property="og:type" content="website">
+		<meta property="og:url" content="https://payloadproof.vercel.app/guide/">
+		<meta
+			property="og:title"
+			content="Usage guide · Contracts, CLI and CI · PayloadProof"
+		>
+		<meta
+			property="og:description"
+			content="Choose a contract direction, inspect a witness, and export a reproducible regression fixture."
+		>
+		<meta
+			property="og:image"
+			content="https://payloadproof.vercel.app/social-preview.png"
+		>
+		<meta
+			name="description"
+			content="Compare schemas, validate payloads and export verified fixtures. Install the CLI or add contract checks to GitHub Actions."
+		>
+		<link rel="icon" href="/favicon.svg">
+		<link rel="stylesheet" href="/src/site.css">
+		<link rel="stylesheet" href="/src/navigation.css">
+	</head>
+	<body>
+		<!--site-header-->
+		<main class="docs-layout" id="main">
+			<aside>
+				<button
+					class="contents-toggle"
+					aria-expanded="false"
+					aria-controls="contents"
+				>
+					On this page
+				</button>
+				<nav id="contents" aria-label="Guide contents">
+					<strong>Usage guide</strong>
+					<a href="#getting-started">Getting started</a>
+					<a href="#schema-comparison">Schema comparison</a>
+					<a href="#direction">Request versus response</a>
+					<a href="#payload-validation">Payload validation</a>
+					<a href="#openapi">OpenAPI support</a>
+					<a href="#verified-proofs">Verified proofs</a>
+					<a href="#typescript">TypeScript generation</a>
+					<a href="#zod">Zod generation</a>
+					<a href="#cli">CLI</a>
+					<a href="#github-action">GitHub Action</a>
+					<a href="#offline">Offline usage</a>
+					<a href="#supported-schemas">Supported schema subset</a>
+					<a href="#troubleshooting">Troubleshooting</a>
+				</nav>
+			</aside>
+			<article class="docs-article">
+				<h1>Usage guide</h1>
+				<p class="lead">
+					Take a contract change from the browser to a release check.
+				</p>
+				<a href="/workspace/">Contract workspace →</a>
+				<section id="getting-started">
+					<h2>Getting started</h2>
+					<p>
+						Start with the payment webhook. Select
+						<strong>Analyze contracts</strong>, then choose the finding at
+						<code>/status</code>. The candidate can emit
+						<code>{"status":"refunded"}</code> and the existing consumer rejects
+						it.
+						<a href="/workspace/?demo=payment&amp;direction=response"
+							>Open the payment example →</a
+						>
+					</p>
+				</section>
+				<section id="schema-comparison">
+					<h2>Schema comparison</h2>
+					<p>
+						Choose <strong>Schema comparison</strong>. Paste a trusted baseline
+						on the left and its candidate on the right, or upload files of up to
+						1 MB each. Select a direction and analyze. For sample data, choose
+						<strong>Compare payload samples</strong> to inspect inferred shapes.
+						Samples alone cannot establish compatibility.
+					</p>
+				</section>
+				<section id="direction">
+					<h2>Request versus response</h2>
+					<p>
+						For requests, the candidate must accept every input the baseline
+						accepted. For responses and webhooks, the baseline must accept every
+						output the candidate can emit. Widening a status enum can therefore
+						break consumers while keeping existing requests valid.
+						<a href="/#direction">Try both directions →</a>
+					</p>
+				</section>
+				<section id="payload-validation">
+					<h2>Payload validation</h2>
+					<p>
+						Choose <strong>Validate payload</strong>, supply a JSON Schema and
+						one JSON value, then run validation. This answers whether that value
+						satisfies the schema. Use two explicit contracts to check a
+						regression.
+					</p>
+				</section>
+				<section id="openapi">
+					<h2>OpenAPI support</h2>
+					<p>
+						Upload JSON or YAML OpenAPI 3.0 or 3.1 documents. Select an
+						operation path, method, request or response body and response status
+						where applicable. For a 3.1 webhook, select its named POST delivery
+						body. The comparison covers inline
+						<code>application/json</code> schemas. Review authentication,
+						headers, parameters and routing separately.
+					</p>
+				</section>
+				<section id="verified-proofs">
+					<h2>Verified proofs</h2>
+					<p>
+						Select a breaking finding to inspect its rule ID, JSON Pointer,
+						complete witness and validator diagnostics.
+						<strong>Download fixture</strong> exports both contracts, the
+						payload and its expected results. The migration checklist records
+						affected paths.
+					</p>
+				</section>
+				<section id="typescript">
+					<h2>TypeScript generation</h2>
+					<p>
+						After analyzing supported contracts, expand
+						<strong>contract.ts</strong> in Artifacts. Copy or download the
+						candidate type. TypeScript describes the shape at compile time.
+					</p>
+					<div class="snippet">
+						<div>
+							<button type="button" data-copy="gen-ts">
+								Copy TypeScript command
+							</button><span id="gen-ts-state" aria-live="polite"></span>
+						</div>
+						<pre
+							tabindex="0"
+						><code id="gen-ts">./node_modules/.bin/payloadproof generate typescript fixtures/baseline.json</code></pre>
+					</div>
+				</section>
+				<section id="zod">
+					<h2>Zod generation</h2>
+					<p>
+						Expand <strong>validator.ts</strong> to export a runtime validator.
+						Generation reports unsupported shapes explicitly.
+					</p>
+					<div class="snippet">
+						<div>
+							<button type="button" data-copy="gen-zod">Copy Zod command</button
+							><span id="gen-zod-state" aria-live="polite"></span>
+						</div>
+						<pre
+							tabindex="0"
+						><code id="gen-zod">./node_modules/.bin/payloadproof generate zod fixtures/baseline.json</code></pre>
+					</div>
+				</section>
+				<section id="cli">
+					<h2>CLI</h2>
+					<p>
+						Install the v0.2.0 GitHub archive with Node 24 or newer. Run the
+						example from a checkout containing the fixtures. The verified break
+						returns exit 1. A compatible result returns 0, invalid input returns
+						2, and incomplete analysis returns 3.
+					</p>
+					<div class="snippet">
+						<div>
+							<button type="button" data-copy="guide-cli">
+								Copy CLI commands
+							</button><span id="guide-cli-state" aria-live="polite"></span>
+						</div>
+						<pre
+							tabindex="0"
+						><code id="guide-cli">npm install --no-save https://github.com/Abhitechdev/PayloadProof/releases/download/v0.2.0/payloadproof-cli-0.2.0.tgz
+./node_modules/.bin/payloadproof compare fixtures/baseline.json fixtures/candidate.json --direction response</code></pre>
+					</div>
+				</section>
+				<section id="github-action">
+					<h2>GitHub Action</h2>
+					<p>
+						Save this workflow under <code>.github/workflows/</code> in a
+						repository containing the two indicated contract files. Replace the
+						paths for your project. The second checkout builds the tagged Action
+						with read-only repository access.
+					</p>
+					<div class="snippet">
+						<div>
+							<button type="button" data-copy="guide-action">
+								Copy workflow
+							</button><span id="guide-action-state" aria-live="polite"></span>
+						</div>
+						<pre tabindex="0"><code id="guide-action">name: Check contracts
 on: [pull_request]
 permissions: { contents: read }
 jobs:
@@ -63,8 +218,54 @@ jobs:
         with:
           baseline: fixtures/baseline.json
           candidate: fixtures/candidate.json
-          direction: response</code></pre></div></section>
-<section id="offline"><h2>Offline usage</h2><p>Visit once online and allow the service worker to finish caching. Reload offline to analyze local files, open this guide and export generated artifacts. Inputs live in page memory and clear on reload. External GitHub pages and the initial CLI download require connectivity.</p></section>
-<section id="supported-schemas"><h2>Supported schema subset</h2><p>Primitive types and enums, object properties, required keys, boolean additional-property policies, homogeneous nested arrays, length constraints and inclusive numeric bounds are supported. References, composition and unknown keywords produce incomplete analysis. Bounded proof search can also return incomplete. <a href="https://github.com/Abhitechdev/PayloadProof/blob/master/docs/supported-schema-subset.md">Read the exact limits →</a></p></section>
-<section id="troubleshooting"><h2>Troubleshooting</h2><p>If analysis is incomplete, check the reported keyword or bound. For malformed input, fix the indicated document and analyze again. If offline reload fails, reconnect, open the site and wait for its worker to activate. <a href="https://github.com/Abhitechdev/PayloadProof/issues">Report a reproducible issue →</a></p></section>
-<section id="licenses"><h2>Third-party notices</h2><a href="/icon-license.txt">Icon license</a> · <a href="/web-notices.txt">Application licenses</a> · <a href="/worker-notices.txt">Analysis worker licenses</a></section></article></main><!--site-footer--><script type="module" src="/src/site.ts"></script></body></html>
+          direction: response</code></pre>
+					</div>
+				</section>
+				<section id="offline">
+					<h2>Offline usage</h2>
+					<p>
+						Visit once online and allow the service worker to finish caching.
+						Reload offline to analyze local files, open this guide and export
+						generated artifacts. Inputs live in page memory and clear on reload.
+						External GitHub pages and the initial CLI download require
+						connectivity.
+					</p>
+				</section>
+				<section id="supported-schemas">
+					<h2>Supported schema subset</h2>
+					<p>
+						Primitive types and enums, object properties, required keys, boolean
+						additional-property policies, homogeneous nested arrays, length
+						constraints and inclusive numeric bounds are supported. References,
+						composition and unknown keywords produce incomplete analysis.
+						Bounded proof search can also return incomplete.
+						<a
+							href="https://github.com/Abhitechdev/PayloadProof/blob/master/docs/supported-schema-subset.md"
+							>Read the exact limits →</a
+						>
+					</p>
+				</section>
+				<section id="troubleshooting">
+					<h2>Troubleshooting</h2>
+					<p>
+						If analysis is incomplete, check the reported keyword or bound. For
+						malformed input, fix the indicated document and analyze again. If
+						offline reload fails, reconnect, open the site and wait for its
+						worker to activate.
+						<a href="https://github.com/Abhitechdev/PayloadProof/issues"
+							>Report a reproducible issue →</a
+						>
+					</p>
+				</section>
+				<section id="licenses">
+					<h2>Third-party notices</h2>
+					<a href="/icon-license.txt">Icon license</a> ·
+					<a href="/web-notices.txt">Application licenses</a> ·
+					<a href="/worker-notices.txt">Analysis worker licenses</a>
+				</section>
+			</article>
+		</main>
+		<!--site-footer-->
+		<script type="module" src="/src/site.ts"></script>
+	</body>
+</html>

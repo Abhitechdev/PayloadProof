@@ -70,21 +70,13 @@ export default defineConfig({
 			name: "static-navigation",
 			transformIndexHtml: {
 				order: "pre",
-				handler(html, ctx) {
+				handler(html) {
 					const navigation = readFileSync(
 						new URL("./src/navigation.html", import.meta.url),
 						"utf8",
 					);
 					return html
-						.replace(
-							"<!--site-header-->",
-							navigation.replace(
-								'href="' + ctx.path.replace("index.html", "") + '"',
-								'aria-current="page" href="' +
-									ctx.path.replace("index.html", "") +
-									'"',
-							),
-						)
+						.replace("<!--site-header-->", navigation)
 						.replace(
 							"<!--site-footer-->",
 							readFileSync(
@@ -100,12 +92,18 @@ export default defineConfig({
 			name: "offline-shell",
 			enforce: "post",
 			generateBundle(_options, bundle) {
+				const publicFiles = [
+					"favicon.svg",
+					"icon-license.txt",
+					"social-preview.png",
+					"sitemap.xml",
+					"robots.txt",
+				];
 				const assets = [
 					"/",
-					"/favicon.svg",
 					"/guide/",
 					"/workspace/",
-					"/icon-license.txt",
+					...publicFiles.map((name) => "/" + name),
 					...Object.keys(bundle)
 						.sort()
 						.map((key) => "/" + key),
@@ -115,9 +113,10 @@ export default defineConfig({
 					const file = bundle[key];
 					hash.update(file.type === "chunk" ? file.code : file.source);
 				}
-				hash.update(
-					readFileSync(new URL("./public/favicon.svg", import.meta.url)),
-				);
+				for (const name of publicFiles)
+					hash.update(
+						readFileSync(new URL("./public/" + name, import.meta.url)),
+					);
 				const cache = "payloadproof-" + hash.digest("hex").slice(0, 16);
 				this.emitFile({
 					type: "asset",

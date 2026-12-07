@@ -30,7 +30,7 @@ html {
 .nav-tools .menu-toggle {
 	display: none;
 }
-.nav-inner .nav-cta {
+.nav-inner #site-nav .nav-cta {
 	background: var(--button);
 	color: var(--button-text);
 	border-radius: 4px;
@@ -91,7 +91,7 @@ html {
 	font-size: clamp(27px, 3vw, 42px);
 	max-width: 25ch;
 }
-.spread p,
+.spread > div:not(.demo) p,
 .use-list p,
 .docs-article p {
 	color: var(--muted);
@@ -358,7 +358,7 @@ html {
 		text-align: left;
 	}
 	.contents-toggle::after {
-		content: " ▾";
+		content: " \25be";
 	}
 	.contents-toggle[aria-expanded="false"] + #contents {
 		display: none;
@@ -392,5 +392,11 @@ html {
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
+	}
+}
+
+@media (max-width: 960px) {
+	.hero .ctas .text-link {
+		flex-basis: 100%;
 	}
 }
