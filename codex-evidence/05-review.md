@@ -1,5 +1,11 @@
 # Review evidence
 
+## Security maintenance on 2026-12-12
+
+The [initial CodeQL run](https://github.com/Abhitechdev/PayloadProof/actions/runs/48980518066) reported two findings in test infrastructure. The offline upgrade server now serves a snapshot of build files from memory. The integration test builds LF and CRLF fixtures by joining lines. The CI workflow pins the three external actions to the upstream commits for checkout v6.1.0, setup-node v6.5.0 and pnpm/action-setup v6.1.1.
+
+On the security branch based on `e7d99b7`, `npm run build` succeeded and `pnpm exec playwright test --grep 'isolated analysis|busy worker|new shell|accessibility audit|online analysis' --max-failures=3` passed 15/15 local checks across Chromium, Firefox and WebKit. The tests verify browser policies, worker recovery, offline upgrades, accessibility and local handling of input. The deployed cache before this update was `payloadproof-0322b6ba8014de9d`.
+
 ## Scope
 
 Independent local source and evidence audit performed on 2026-12-01.

@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { headers } from "../../vercel.json";
 
 function licenseNotices(fileName: string): Plugin {
 	return {
@@ -67,6 +68,21 @@ export default defineConfig({
 	plugins: [
 		react(),
 		{
+			name: "preview-security-headers",
+			configurePreviewServer(server) {
+				// Mirror the deployment's regex routes in the local browser suite.
+				server.middlewares.use((req, res, next) => {
+					const path = req.url?.split("?")[0] ?? "/";
+					for (const rule of headers) {
+						if (new RegExp("^" + rule.source + "$").test(path)) {
+							for (const { key, value } of rule.headers) res.setHeader(key, value);
+						}
+					}
+					next();
+				});
+			},
+		},
+		{
 			name: "static-navigation",
 			transformIndexHtml: {
 				order: "pre",
@@ -109,6 +125,8 @@ export default defineConfig({
 						.map((key) => "/" + key),
 				];
 				const hash = createHash("sha256").update(JSON.stringify(assets));
+				// Cached responses retain their original headers across deployments.
+				hash.update(JSON.stringify(headers));
 				for (const key of Object.keys(bundle).sort()) {
 					const file = bundle[key];
 					hash.update(file.type === "chunk" ? file.code : file.source);

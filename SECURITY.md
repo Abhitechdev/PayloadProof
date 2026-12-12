@@ -5,4 +5,8 @@ The JSON parser checks UTF-8 size, nesting, node count, duplicate decoded keys, 
 
 Report issues privately to the project maintainer using a synthetic fixture, version and observed result. Include neither real payloads nor credentials. The advisory audit is point-in-time evidence for the lockfile.
 
+The website restricts scripts and workers to the same origin and blocks framing. Only the analysis worker receives permission for dynamic compilation because AJV builds validators locally. Its policy denies network connections and nested workers. Deployment header changes rotate the offline cache so installed clients receive new response policies after their old tabs close.
+
+The public repository uses secret scanning, push protection, Dependabot security updates and CodeQL. Changes to master require a pull request and the six platform checks. Review dependency update proposals and verify upstream release commits before changing Action pins.
+
 A clean-export release run checked offline use, browser request destinations, sensitive input after reload and packaged CLI/Action exits. The process deadline check terminated a sleeping child after 10.1 seconds. The release lockfile audit reported zero advisories on 2026-12-01. [Threat model](docs/threat-model.md) · [Verification scope](codex-evidence/04-test.md)

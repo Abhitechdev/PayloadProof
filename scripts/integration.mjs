@@ -29,7 +29,8 @@ try {
 		['{"pattern":"a"}', 3],
 	]) {
 		for (const ending of ["\n", "\r\n"]) {
-			writeFileSync(file, candidate.replace("{", "{" + ending) + ending);
+			// Insert the requested line ending just after the fixture's opening brace.
+			writeFileSync(file, ["{", candidate.slice(1), ""].join(ending));
 			assert.equal(cli("compare", "fixtures/baseline.json", file).status, code);
 			const action = spawnSync(process.execPath, [actionEntry], {
 				env: {

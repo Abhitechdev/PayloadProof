@@ -1,4 +1,29 @@
 import { test, expect } from "@playwright/test";
+
+test("only the isolated analysis worker can compile validators", async ({ page }) => {
+	for (const route of ["/", "/guide/", "/workspace/"]) {
+		const response = await page.goto(route);
+		const headers = response!.headers();
+		expect(headers["x-content-type-options"]).toBe("nosniff");
+		expect(headers["x-frame-options"]).toBe("DENY");
+		expect(headers["referrer-policy"]).toBe("no-referrer");
+		expect(headers["permissions-policy"]).toContain("camera=()");
+		const policy = headers["content-security-policy"];
+		expect(policy).toContain("frame-ancestors 'none'");
+		expect(policy).toContain("script-src 'self'");
+		expect(policy).not.toContain("unsafe-");
+	}
+	const started = page.waitForEvent("worker");
+	await page.getByRole("button", { name: "Analyze contracts" }).click();
+	const worker = await started;
+	const response = await page.request.get(worker.url());
+	expect(response.ok()).toBe(true);
+	const policy = response.headers()["content-security-policy"];
+	expect(policy).toContain("script-src 'unsafe-eval'");
+	expect(policy).toContain("connect-src 'none'");
+	await expect(page.locator(".proof")).toBeVisible();
+});
+
 test("online analysis, keyboard navigation and clipboard export keep user strings local", async ({
 	page,
 	context,
