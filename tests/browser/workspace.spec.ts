@@ -4,24 +4,18 @@ import { readFileSync } from "node:fs";
 test("deadline terminates a busy worker and permits recovery", async ({
 	page,
 }) => {
+	await page.route("**/test-busy-worker.js", (route) =>
+		route.fulfill({
+			contentType: "application/javascript",
+			body: 'self.onmessage=()=>{const end=Date.now()+6000;while(Date.now()<end){};postMessage("late")}',
+		}),
+	);
 	await page.addInitScript(() => {
 		const Native = window.Worker;
 		let delayFirst = true;
 		window.Worker = class extends Native {
 			constructor(url: string | URL, options?: WorkerOptions) {
-				super(
-					delayFirst
-						? URL.createObjectURL(
-								new Blob(
-									[
-										'self.onmessage=()=>{const end=Date.now()+6000;while(Date.now()<end){};postMessage("late")}',
-									],
-									{ type: "application/javascript" },
-								),
-							)
-						: url,
-					options,
-				);
+				super(delayFirst ? "/test-busy-worker.js" : url, options);
 				delayFirst = false;
 			}
 			override terminate() {

@@ -1,8 +1,16 @@
 import { test, expect } from "@playwright/test";
 import { createServer } from "node:http";
-import { readFileSync } from "node:fs";
+import { globSync, readFileSync } from "node:fs";
+import { sep } from "node:path";
 import type { AddressInfo } from "node:net";
 test("new shell activates after previous tabs close", async ({ context }) => {
+	// Snapshot the build before serving requests. Only the map sees request paths.
+	const files = new Map<string, Buffer>();
+	for (const file of globSync(["*.html", "*/index.html", "*.svg", "*.png", "*.txt", "*.xml", "sw.js", "assets/*.{css,js}"], {
+		cwd: "apps/web/dist",
+	})) {
+		files.set(file.split(sep).join("/"), readFileSync("apps/web/dist/" + file));
+	}
 	let revision = 1;
 	let signalActivation!: () => void;
 	const activated = new Promise<void>((resolve) => {
@@ -22,11 +30,8 @@ test("new shell activates after previous tabs close", async ({ context }) => {
 					: req.url === "/guide/"
 						? "guide/index.html"
 						: (req.url ?? "").slice(1);
-		if (
-			!/^((?:(?:guide|workspace)\/)?index\.html|favicon\.svg|social-preview\.png|robots\.txt|sitemap\.xml|icon-license\.txt|(?:web|worker)-notices\.txt|sw\.js|assets\/[\w.-]+)$/.test(
-				path,
-			)
-		) {
+		const asset = files.get(path);
+		if (!asset) {
 			res.writeHead(404).end();
 			return;
 		}
@@ -34,10 +39,10 @@ test("new shell activates after previous tabs close", async ({ context }) => {
 			if (path === "social-preview.png") {
 				res
 					.writeHead(200, { "Content-Type": "image/png" })
-					.end(readFileSync("apps/web/dist/" + path));
+					.end(asset);
 				return;
 			}
-			let body = readFileSync("apps/web/dist/" + path, "utf8");
+			let body = asset.toString("utf8");
 			if (path === "sw.js") {
 				body = body.replace(
 					"payloadproof-",

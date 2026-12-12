@@ -140,7 +140,7 @@ test("responsive landing and local accessibility audit", async ({
 				await page.getByRole("button", { name: "Analyze contracts" }).click();
 				await expect(page.locator(".proof")).toBeVisible();
 			}
-			await page.addScriptTag({ content: axe.source });
+			await page.evaluate(axe.source);
 			for (const width of [320, 1440]) {
 				await page.setViewportSize({ width, height: 900 });
 				for (const dark of [false, true]) {
